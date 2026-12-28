@@ -1,0 +1,899 @@
+{
+  "source": {
+    "provider": "google-drive",
+    "folderName": "RDS Project",
+    "folderId": "1gBBFtuzD-XwETPdZFf8HYYW8rmqp_Htt",
+    "folderUrl": "https://drive.google.com/drive/folders/1gBBFtuzD-XwETPdZFf8HYYW8rmqp_Htt",
+    "categoryFolders": {
+      "completed": "1l0iFhkbZes4Vt-IjtTZjVsz5I0Dxre0f",
+      "ongoing": "1KjrqgcBaPitCkTlsf6vIt3j9L-Papjkm"
+    },
+    "indexedAt": "2026-12-24T21:56:58Z",
+    "notes": "Download media on demand via 'gdrive readonly download <fileId> --out <path>'. Convert images to WebP/AVIF with descriptive SEO filenames before serving in apps/web; never store raw media binaries in MongoDB."
+  },
+  "summary": {
+    "totalProjects": 11,
+    "completedProjects": 8,
+    "ongoingProjects": 3,
+    "totalImages": 71,
+    "totalVideos": 8
+  },
+  "projects": [
+    {
+      "slug": "b-02-ranna",
+      "name": "B 02 Ranna",
+      "driveFolderName": "B 02 Ranna",
+      "status": "completed",
+      "driveFolderId": "1exR4RJ3v0OZPIwbY60ZlYILB5i0DSFzi",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1exR4RJ3v0OZPIwbY60ZlYILB5i0DSFzi",
+      "counts": {
+        "total": 6,
+        "images": 6,
+        "videos": 0
+      },
+      "media": [
+        {
+          "id": "1eDTBcVT3iF0gRSLcRnV7mTG8Kv1bpCmq",
+          "name": "WhatsApp Ima 2026-12-21 at 1.42.36 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 207214,
+          "modifiedTime": "2026-12-21T08:20:37.322Z",
+          "driveUrl": "https://drive.google.com/file/d/1eDTBcVT3iF0gRSLcRnV7mTG8Kv1bpCmq/view"
+        },
+        {
+          "id": "1Mo_fiMua5wYz-eyKoTASKyNV_JehWXNl",
+          "name": "WhatsApp Image 2026-12-19 at 4.15.57 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 143140,
+          "modifiedTime": "2026-12-21T07:30:20.415Z",
+          "driveUrl": "https://drive.google.com/file/d/1Mo_fiMua5wYz-eyKoTASKyNV_JehWXNl/view"
+        },
+        {
+          "id": "1sWQpkB79TitscloTXt-Ws8Qp1bEc6r1H",
+          "name": "WhatsApp Image 2026-12-21 at 1.42.38M.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 211517,
+          "modifiedTime": "2026-12-21T08:21:08.435Z",
+          "driveUrl": "https://drive.google.com/file/d/1sWQpkB79TitscloTXt-Ws8Qp1bEc6r1H/view"
+        },
+        {
+          "id": "1K5avY7aNBWzZdO_iN9h_Jh-H-p72B30T",
+          "name": "WhatsApp Image 2026-12-21 at 1.4237 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 133915,
+          "modifiedTime": "2026-12-21T08:21:00.720Z",
+          "driveUrl": "https://drive.google.com/file/d/1K5avY7aNBWzZdO_iN9h_Jh-H-p72B30T/view"
+        },
+        {
+          "id": "1VjqYeBAzdT4UM9snK0UmE4rN0xHWXO0m",
+          "name": "WhatsApp Image 202612-21 at 1.42.37 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 214559,
+          "modifiedTime": "2026-12-21T08:20:52.566Z",
+          "driveUrl": "https://drive.google.com/file/d/1VjqYeBAzdT4UM9snK0UmE4rN0xHWXO0m/view"
+        },
+        {
+          "id": "1ZgSEt85dMyw0kRit7hDA9w37s1id8Mqj",
+          "name": "WhatsApp Image ]]2026-12-21 at 1.42.36 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 174602,
+          "modifiedTime": "2026-12-21T08:20:45.154Z",
+          "driveUrl": "https://drive.google.com/file/d/1ZgSEt85dMyw0kRit7hDA9w37s1id8Mqj/view"
+        }
+      ]
+    },
+    {
+      "slug": "b-34-ranna",
+      "name": "B 34 Ranna",
+      "driveFolderName": "B 34 Ranna",
+      "status": "completed",
+      "driveFolderId": "1a1NI65GyEVL0t4v57XT06hucjPz-Pc2W",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1a1NI65GyEVL0t4v57XT06hucjPz-Pc2W",
+      "counts": {
+        "total": 5,
+        "images": 4,
+        "videos": 1
+      },
+      "media": [
+        {
+          "id": "1eiYBOy8ZvWageB8r6HQ0dzptUI00gOri",
+          "name": "WhatsApp Image 2026-12-19 at 10.04.4 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 152636,
+          "modifiedTime": "2026-12-21T07:32:42.643Z",
+          "driveUrl": "https://drive.google.com/file/d/1eiYBOy8ZvWageB8r6HQ0dzptUI00gOri/view"
+        },
+        {
+          "id": "1W8SHU2nYB3KoR-WDajTyLomGzEAttInj",
+          "name": "WhatsApp Image 2026-12-19 at 10.04.46 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 191186,
+          "modifiedTime": "2026-12-21T07:32:20.497Z",
+          "driveUrl": "https://drive.google.com/file/d/1W8SHU2nYB3KoR-WDajTyLomGzEAttInj/view"
+        },
+        {
+          "id": "1BT9n6oG-itbHX-lGBIE-MrfxN8H4n_SI",
+          "name": "WhatsApp Image 2026-12-19 at 10.04.6 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 229145,
+          "modifiedTime": "2026-12-21T07:32:35.056Z",
+          "driveUrl": "https://drive.google.com/file/d/1BT9n6oG-itbHX-lGBIE-MrfxN8H4n_SI/view"
+        },
+        {
+          "id": "19tScmPSqXwhPJa-zxOkw0biRHqeBmnIa",
+          "name": "WhatsApp Image 2026-12-19 at 1004.46 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 301796,
+          "modifiedTime": "2026-12-21T07:32:51.778Z",
+          "driveUrl": "https://drive.google.com/file/d/19tScmPSqXwhPJa-zxOkw0biRHqeBmnIa/view"
+        },
+        {
+          "id": "1Dh3G-nvKh0cpbSo-YnTutp8TPGXg6-EX",
+          "name": "WhatsApp Video 2026-12-19 at 10.04.46 AM.mp4",
+          "mimeType": "video/mp4",
+          "mediaType": "video",
+          "size": 292183,
+          "modifiedTime": "2026-12-21T07:33:21.436Z",
+          "driveUrl": "https://drive.google.com/file/d/1Dh3G-nvKh0cpbSo-YnTutp8TPGXg6-EX/view"
+        }
+      ]
+    },
+    {
+      "slug": "b-35-ranna",
+      "name": "B 35 Ranna",
+      "driveFolderName": "B 35 Ranna",
+      "status": "completed",
+      "driveFolderId": "1zY6UBnMFMKz09ooh_QH-VANbQOA7yqvL",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1zY6UBnMFMKz09ooh_QH-VANbQOA7yqvL",
+      "counts": {
+        "total": 5,
+        "images": 5,
+        "videos": 0
+      },
+      "media": [
+        {
+          "id": "1VhbX-PiHui3EXUvuQtI0Rf-r4WfgAjtt",
+          "name": "WhatsApp Image 2026-12-1 at 10.11.18 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 160000,
+          "modifiedTime": "2026-12-21T07:30:57.357Z",
+          "driveUrl": "https://drive.google.com/file/d/1VhbX-PiHui3EXUvuQtI0Rf-r4WfgAjtt/view"
+        },
+        {
+          "id": "1WIzpUoutbZPBMdX54RmjC5r1dgtCHO0r",
+          "name": "WhatsApp Image 2026-12-19 at 10.04.46 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 300867,
+          "modifiedTime": "2026-12-21T07:33:06.439Z",
+          "driveUrl": "https://drive.google.com/file/d/1WIzpUoutbZPBMdX54RmjC5r1dgtCHO0r/view"
+        },
+        {
+          "id": "18FyNcZyus4L4hOZEd2S4nxR0QBkrbNOL",
+          "name": "WhatsApp Image 2026-12-19 at 10.11.18 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 274573,
+          "modifiedTime": "2026-12-21T07:30:36.061Z",
+          "driveUrl": "https://drive.google.com/file/d/18FyNcZyus4L4hOZEd2S4nxR0QBkrbNOL/view"
+        },
+        {
+          "id": "1eLG0nzDAdKIZOmf5PcTkZPQE0Q3jDZ8U",
+          "name": "WhatsApp Image 2026-12-19 at 10.11.8 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 190020,
+          "modifiedTime": "2026-12-21T07:31:09.659Z",
+          "driveUrl": "https://drive.google.com/file/d/1eLG0nzDAdKIZOmf5PcTkZPQE0Q3jDZ8U/view"
+        },
+        {
+          "id": "1dSYCcl31jOWBkDRNTBFCol_s_xD37nO3",
+          "name": "WhatsApp Image 2026-12-19 at 101.18 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 182170,
+          "modifiedTime": "2026-12-21T07:31:18.747Z",
+          "driveUrl": "https://drive.google.com/file/d/1dSYCcl31jOWBkDRNTBFCol_s_xD37nO3/view"
+        }
+      ]
+    },
+    {
+      "slug": "elakanda-warehouse",
+      "name": "Elakanda Warehouse",
+      "driveFolderName": "Elakanda Warehouse",
+      "status": "completed",
+      "driveFolderId": "1uSame2BSVz9jSE-2FcPWv0XXrFMthWQK",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1uSame2BSVz9jSE-2FcPWv0XXrFMthWQK",
+      "counts": {
+        "total": 6,
+        "images": 6,
+        "videos": 0
+      },
+      "media": [
+        {
+          "id": "17NMP08wp9v1JB_yVLtwnz7cXa8rGQr40",
+          "name": "WhatsApp Image 2026-12-19 at 9.29.3 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 212401,
+          "modifiedTime": "2026-12-21T07:35:52.637Z",
+          "driveUrl": "https://drive.google.com/file/d/17NMP08wp9v1JB_yVLtwnz7cXa8rGQr40/view"
+        },
+        {
+          "id": "1SxW-t6aEsO28i4kfDmsn63ev1ogKMaJz",
+          "name": "WhatsApp Image 2026-12-19 at 9.29.35 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 226873,
+          "modifiedTime": "2026-12-21T07:35:33.165Z",
+          "driveUrl": "https://drive.google.com/file/d/1SxW-t6aEsO28i4kfDmsn63ev1ogKMaJz/view"
+        },
+        {
+          "id": "1PPcvcT1fo6yi2YMdSFqUci7kItOI1-z-",
+          "name": "WhatsApp Image 2026-12-19 at 9.2934 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 224121,
+          "modifiedTime": "2026-12-21T07:36:01.872Z",
+          "driveUrl": "https://drive.google.com/file/d/1PPcvcT1fo6yi2YMdSFqUci7kItOI1-z-/view"
+        },
+        {
+          "id": "1UtHsK5gPHgQ8ST68_rhaHPrPuA6i3rLv",
+          "name": "WhatsApp Image 2026-12-21 at 1.42.31 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 157466,
+          "modifiedTime": "2026-12-21T08:19:16.989Z",
+          "driveUrl": "https://drive.google.com/file/d/1UtHsK5gPHgQ8ST68_rhaHPrPuA6i3rLv/view"
+        },
+        {
+          "id": "13XaARzmZFYvFx4HKZwUslpw_puyu66Ir",
+          "name": "WhatsApp Image 2026-12-21 at 12.31 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 124382,
+          "modifiedTime": "2026-12-21T08:19:24.893Z",
+          "driveUrl": "https://drive.google.com/file/d/13XaARzmZFYvFx4HKZwUslpw_puyu66Ir/view"
+        },
+        {
+          "id": "1VOPFjXQp2VPSy1Tvo8RPMCeTbJ3IKTBX",
+          "name": "WhatsApp Image 26-12-21 at 1.42.33 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 130623,
+          "modifiedTime": "2026-12-21T08:20:00.833Z",
+          "driveUrl": "https://drive.google.com/file/d/1VOPFjXQp2VPSy1Tvo8RPMCeTbJ3IKTBX/view"
+        }
+      ]
+    },
+    {
+      "slug": "elakanda-warehouse-02",
+      "name": "Elakanda Warehouse 02",
+      "driveFolderName": "Elakanda Warehouse 02",
+      "status": "completed",
+      "driveFolderId": "1Qa2f2diwR6ufys3dZm2IVprDw2W58r2j",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1Qa2f2diwR6ufys3dZm2IVprDw2W58r2j",
+      "counts": {
+        "total": 2,
+        "images": 2,
+        "videos": 0
+      },
+      "media": [
+        {
+          "id": "1bnJOzhQ4Tc5YUOlu0dITqPr6x9OXbPOv",
+          "name": "WhatsApp Image 2026-12-21 at 1.42.30 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 170890,
+          "modifiedTime": "2026-12-21T08:18:46.395Z",
+          "driveUrl": "https://drive.google.com/file/d/1bnJOzhQ4Tc5YUOlu0dITqPr6x9OXbPOv/view"
+        },
+        {
+          "id": "1IKzU3uoKbV8HzK6r89GkDMgLLz8iYhPc",
+          "name": "WhatsApp Image 2026-12-at 1.42.30 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 161075,
+          "modifiedTime": "2026-12-21T08:19:01.036Z",
+          "driveUrl": "https://drive.google.com/file/d/1IKzU3uoKbV8HzK6r89GkDMgLLz8iYhPc/view"
+        }
+      ]
+    },
+    {
+      "slug": "laksala",
+      "name": "Laksala",
+      "driveFolderName": "Laksala",
+      "status": "completed",
+      "driveFolderId": "1RdX5uYF2MpvYJmkaP0fx5U2qBZ2XIRyJ",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1RdX5uYF2MpvYJmkaP0fx5U2qBZ2XIRyJ",
+      "counts": {
+        "total": 6,
+        "images": 6,
+        "videos": 0
+      },
+      "media": [
+        {
+          "id": "1djaEr-Ld0HofP-ocJwASu55I2_dRuzvI",
+          "name": "s.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 276474,
+          "modifiedTime": "2026-12-21T08:16:42.092Z",
+          "driveUrl": "https://drive.google.com/file/d/1djaEr-Ld0HofP-ocJwASu55I2_dRuzvI/view"
+        },
+        {
+          "id": "1whJHTuh4EUVZ15jF_xNrFnc8rBesudmM",
+          "name": "WhatsApp Image 2026-12-21 at 1.41.55 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 237061,
+          "modifiedTime": "2026-12-21T08:15:56.380Z",
+          "driveUrl": "https://drive.google.com/file/d/1whJHTuh4EUVZ15jF_xNrFnc8rBesudmM/view"
+        },
+        {
+          "id": "1E2tt3Cbz5jzUwF3sck0e6nqtJQqVv2R0",
+          "name": "WhatsApp Image 2026-12-21 at 1.41.5PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 223171,
+          "modifiedTime": "2026-12-21T08:16:18.999Z",
+          "driveUrl": "https://drive.google.com/file/d/1E2tt3Cbz5jzUwF3sck0e6nqtJQqVv2R0/view"
+        },
+        {
+          "id": "1dgKCa5yMEwTp_wcDHvvYtEJJWW0-yuy9",
+          "name": "WhatsApp Image 2026-12-21 at 1.455 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 243853,
+          "modifiedTime": "2026-12-21T08:16:10.435Z",
+          "driveUrl": "https://drive.google.com/file/d/1dgKCa5yMEwTp_wcDHvvYtEJJWW0-yuy9/view"
+        },
+        {
+          "id": "1Unx2pk6_RPgDiTMZOoXdfTBqvcwyctVv",
+          "name": "WhatsApp Image 2026-12-211.42.32 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 148315,
+          "modifiedTime": "2026-12-21T08:19:47.257Z",
+          "driveUrl": "https://drive.google.com/file/d/1Unx2pk6_RPgDiTMZOoXdfTBqvcwyctVv/view"
+        },
+        {
+          "id": "14K-Ow2hdkozDC7i5eXC_KHfsfGq5-nUv",
+          "name": "WhatsApp Image 2026-12-21t 1.42.32 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 177579,
+          "modifiedTime": "2026-12-21T08:19:39.422Z",
+          "driveUrl": "https://drive.google.com/file/d/14K-Ow2hdkozDC7i5eXC_KHfsfGq5-nUv/view"
+        }
+      ]
+    },
+    {
+      "slug": "pattipola",
+      "name": "Pattipola",
+      "driveFolderName": "Pattipola",
+      "status": "completed",
+      "driveFolderId": "1UXUcBSbL8RFzC5Hm_G8UkjdKaX67QHKg",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1UXUcBSbL8RFzC5Hm_G8UkjdKaX67QHKg",
+      "counts": {
+        "total": 10,
+        "images": 10,
+        "videos": 0
+      },
+      "media": [
+        {
+          "id": "1qH9yk05BleBWrFsrJ-giAqm9jA38J2rs",
+          "name": "WhatsApp Image 2026-12-21 at 8.43.59 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 168664,
+          "modifiedTime": "2026-12-21T07:28:33.267Z",
+          "driveUrl": "https://drive.google.com/file/d/1qH9yk05BleBWrFsrJ-giAqm9jA38J2rs/view"
+        },
+        {
+          "id": "1wqqaTzjciXlM3iZkYFCJpnfFOoMOZWqy",
+          "name": "WhatsApp Image 2026-12-21 at 8.53.58 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 155875,
+          "modifiedTime": "2026-12-21T06:44:36.841Z",
+          "driveUrl": "https://drive.google.com/file/d/1wqqaTzjciXlM3iZkYFCJpnfFOoMOZWqy/view"
+        },
+        {
+          "id": "1rwJN7Oxu8THxuuC8CPo1MdL_Xc-TXsSV",
+          "name": "WhatsApp Image 2026-12-21 at 8.53.59 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 139715,
+          "modifiedTime": "2026-12-21T07:28:09.570Z",
+          "driveUrl": "https://drive.google.com/file/d/1rwJN7Oxu8THxuuC8CPo1MdL_Xc-TXsSV/view"
+        },
+        {
+          "id": "1A96yMLQ62SkebcIjBcM1S9hSsIlpjzQN",
+          "name": "WhatsApp Image 2026-12-21 at 8.54.59 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 180125,
+          "modifiedTime": "2026-12-21T07:28:45.796Z",
+          "driveUrl": "https://drive.google.com/file/d/1A96yMLQ62SkebcIjBcM1S9hSsIlpjzQN/view"
+        },
+        {
+          "id": "1Y4KTxB7JLL9smSROW0OoBM9HKZtaEtgx",
+          "name": "WhatsApp Image 2026-12-21 at 8.55.4 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 215775,
+          "modifiedTime": "2026-12-21T07:29:32.114Z",
+          "driveUrl": "https://drive.google.com/file/d/1Y4KTxB7JLL9smSROW0OoBM9HKZtaEtgx/view"
+        },
+        {
+          "id": "1ZAlo_sxZcnbB5MOeDV9kyXTj15B18miy",
+          "name": "WhatsApp Image 2026-12-21 at 8.55.5 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 181994,
+          "modifiedTime": "2026-12-21T07:29:40.294Z",
+          "driveUrl": "https://drive.google.com/file/d/1ZAlo_sxZcnbB5MOeDV9kyXTj15B18miy/view"
+        },
+        {
+          "id": "1CLDIYhjbctC9YWI4tS-c9gy-Y6V6z-Pc",
+          "name": "WhatsApp Image 2026-12-21 at 8.5549 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 177078,
+          "modifiedTime": "2026-12-21T07:29:23.199Z",
+          "driveUrl": "https://drive.google.com/file/d/1CLDIYhjbctC9YWI4tS-c9gy-Y6V6z-Pc/view"
+        },
+        {
+          "id": "12djRc26-irAkLG2grEf1cfvJFmOD6R7M",
+          "name": "WhatsApp Image 2026-12-21 at 8.56.48 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 132235,
+          "modifiedTime": "2026-12-21T07:29:14.630Z",
+          "driveUrl": "https://drive.google.com/file/d/12djRc26-irAkLG2grEf1cfvJFmOD6R7M/view"
+        },
+        {
+          "id": "1WyFcO82OL0NK0Umnzf7DFf60UIAzcYmI",
+          "name": "WhatsApp Image 2026-12-21 at 8.64.00 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 176981,
+          "modifiedTime": "2026-12-21T07:29:05.923Z",
+          "driveUrl": "https://drive.google.com/file/d/1WyFcO82OL0NK0Umnzf7DFf60UIAzcYmI/view"
+        },
+        {
+          "id": "1kK-eyGcGKgmCaUArt5Ine3XJn3wZioin",
+          "name": "WhatsApp Image 2026-12-21 at 9.54.00 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 155239,
+          "modifiedTime": "2026-12-21T07:28:57.395Z",
+          "driveUrl": "https://drive.google.com/file/d/1kK-eyGcGKgmCaUArt5Ine3XJn3wZioin/view"
+        }
+      ]
+    },
+    {
+      "slug": "wattala-hunupitiya",
+      "name": "Wattala Hunupitiya",
+      "driveFolderName": "Wattala Hunupitiya",
+      "status": "completed",
+      "driveFolderId": "1FJtWi9G-FWpaaOUJow_vdY2TLOgbt3Hn",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1FJtWi9G-FWpaaOUJow_vdY2TLOgbt3Hn",
+      "counts": {
+        "total": 15,
+        "images": 8,
+        "videos": 7
+      },
+      "media": [
+        {
+          "id": "1xRvsioNTKwgnoJvoPUY9e9OWLCDIqWAe",
+          "name": "WhatsApp Image 202-12-19 at 9.48.31 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 123872,
+          "modifiedTime": "2026-12-21T07:34:43.888Z",
+          "driveUrl": "https://drive.google.com/file/d/1xRvsioNTKwgnoJvoPUY9e9OWLCDIqWAe/view"
+        },
+        {
+          "id": "1iocxL0zq66HOkfrikNyVQRHWbCePJwhr",
+          "name": "WhatsApp Image 2026-12-19 at 9.4.26 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 141550,
+          "modifiedTime": "2026-12-21T07:35:10.600Z",
+          "driveUrl": "https://drive.google.com/file/d/1iocxL0zq66HOkfrikNyVQRHWbCePJwhr/view"
+        },
+        {
+          "id": "1xZM5QAtXWSsCR6E2OIyRkZ-sxXamst-k",
+          "name": "WhatsApp Image 2026-12-19 at 9.48.1 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 177447,
+          "modifiedTime": "2026-12-21T07:34:26.816Z",
+          "driveUrl": "https://drive.google.com/file/d/1xZM5QAtXWSsCR6E2OIyRkZ-sxXamst-k/view"
+        },
+        {
+          "id": "14nsx0L7hZOHbbL7SQpSj-t1WYXK5zObl",
+          "name": "WhatsApp Image 2026-12-19 at 9.48.31 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 291910,
+          "modifiedTime": "2026-12-21T07:34:06.941Z",
+          "driveUrl": "https://drive.google.com/file/d/14nsx0L7hZOHbbL7SQpSj-t1WYXK5zObl/view"
+        },
+        {
+          "id": "1Zp_C3Gc-ENFzYxfL685SbsVSH_7yW-Kp",
+          "name": "WhatsApp Image 2026-12-19 at 9.8.30 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 277948,
+          "modifiedTime": "2026-12-21T07:35:02.308Z",
+          "driveUrl": "https://drive.google.com/file/d/1Zp_C3Gc-ENFzYxfL685SbsVSH_7yW-Kp/view"
+        },
+        {
+          "id": "1P5OSradmeq0jhBs0rkWodi69V_5M5n0c",
+          "name": "WhatsApp Image 2026-12-21 at 1.59.19 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 295621,
+          "modifiedTime": "2026-12-21T09:26:25.174Z",
+          "driveUrl": "https://drive.google.com/file/d/1P5OSradmeq0jhBs0rkWodi69V_5M5n0c/view"
+        },
+        {
+          "id": "1GjWE5MwY31keW330Kg4rgEFXC4WWMUc4",
+          "name": "WhatsApp Image 2026-12-21 at 2.00.56 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 51272,
+          "modifiedTime": "2026-12-21T09:26:30.710Z",
+          "driveUrl": "https://drive.google.com/file/d/1GjWE5MwY31keW330Kg4rgEFXC4WWMUc4/view"
+        },
+        {
+          "id": "1zuBFWp9uNddpwPFOlnNx5R5LO3OEOEUj",
+          "name": "WhatsApp Image 2026-12-9 at 9.48.30 AM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 278294,
+          "modifiedTime": "2026-12-21T07:34:54.218Z",
+          "driveUrl": "https://drive.google.com/file/d/1zuBFWp9uNddpwPFOlnNx5R5LO3OEOEUj/view"
+        },
+        {
+          "id": "1nDTdhDPY31Jyv-OmZ3xIwo6xjtL6AMda",
+          "name": "WhatsApp Video 2026-12-19 at 9.48.38 AM.mp4",
+          "mimeType": "video/mp4",
+          "mediaType": "video",
+          "size": 1677298,
+          "modifiedTime": "2026-12-21T07:34:02.071Z",
+          "driveUrl": "https://drive.google.com/file/d/1nDTdhDPY31Jyv-OmZ3xIwo6xjtL6AMda/view"
+        },
+        {
+          "id": "1Y5QwzQ1KXQFGNfGyMfu3yk5oTzbTAFK5",
+          "name": "WhatsApp Video 2026-12-19 at 9.48.39 AM.mp4",
+          "mimeType": "video/mp4",
+          "mediaType": "video",
+          "size": 1120639,
+          "modifiedTime": "2026-12-21T07:33:46.627Z",
+          "driveUrl": "https://drive.google.com/file/d/1Y5QwzQ1KXQFGNfGyMfu3yk5oTzbTAFK5/view"
+        },
+        {
+          "id": "1tT6du8S_CMjfuBr-EOYXWxyaum1K85nc",
+          "name": "WhatsApp Video 2026-12-19 at 9.52.02 AM.mp4",
+          "mimeType": "video/mp4",
+          "mediaType": "video",
+          "size": 890040,
+          "modifiedTime": "2026-12-21T07:33:40.172Z",
+          "driveUrl": "https://drive.google.com/file/d/1tT6du8S_CMjfuBr-EOYXWxyaum1K85nc/view"
+        },
+        {
+          "id": "1GEr7zNOINe5DqExVxwrpXLJu3BEg0s8X",
+          "name": "WhatsApp Video 2026-12-21 at 1.42.26 PM.mp4",
+          "mimeType": "video/mp4",
+          "mediaType": "video",
+          "size": 4949968,
+          "modifiedTime": "2026-12-21T08:15:00.570Z",
+          "driveUrl": "https://drive.google.com/file/d/1GEr7zNOINe5DqExVxwrpXLJu3BEg0s8X/view"
+        },
+        {
+          "id": "1LSwCLxhtcnu32AINNyIeiQOHZ_6N88tF",
+          "name": "WhatsApp Video 2026-12-21 at 1.58.55 PM.mp4",
+          "mimeType": "video/mp4",
+          "mediaType": "video",
+          "size": 1298383,
+          "modifiedTime": "2026-12-21T09:26:17.316Z",
+          "driveUrl": "https://drive.google.com/file/d/1LSwCLxhtcnu32AINNyIeiQOHZ_6N88tF/view"
+        },
+        {
+          "id": "10rBgHHJl6CBw3vnTFKW441v8U0a_uTzB",
+          "name": "WhatsApp Video 2026-12-21 at 2.02.42 PM.mp4",
+          "mimeType": "video/mp4",
+          "mediaType": "video",
+          "size": 2837174,
+          "modifiedTime": "2026-12-21T09:26:36.419Z",
+          "driveUrl": "https://drive.google.com/file/d/10rBgHHJl6CBw3vnTFKW441v8U0a_uTzB/view"
+        },
+        {
+          "id": "1YvPM-yVq3_m8wFd9tEwC7G_FNIizRax5",
+          "name": "WhatsApp Video 2026-12-21 at 2.03.09 PM.mp4",
+          "mimeType": "video/mp4",
+          "mediaType": "video",
+          "size": 1804924,
+          "modifiedTime": "2026-12-21T09:26:42.172Z",
+          "driveUrl": "https://drive.google.com/file/d/1YvPM-yVq3_m8wFd9tEwC7G_FNIizRax5/view"
+        }
+      ]
+    },
+    {
+      "slug": "amagi-hotel-tangalle",
+      "name": "Amagi Hotel Tangalle",
+      "driveFolderName": "Amagi Hotel Tanglle",
+      "status": "ongoing",
+      "driveFolderId": "1WB7-BatgFgZCKTSGIYxdYU6QjYW_HW_M",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1WB7-BatgFgZCKTSGIYxdYU6QjYW_HW_M",
+      "counts": {
+        "total": 10,
+        "images": 10,
+        "videos": 0
+      },
+      "media": [
+        {
+          "id": "1L6U_rnCzROKyK9P42tALpf1jnjOTdUtH",
+          "name": "v.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 228826,
+          "modifiedTime": "2026-12-21T07:50:09.512Z",
+          "driveUrl": "https://drive.google.com/file/d/1L6U_rnCzROKyK9P42tALpf1jnjOTdUtH/view"
+        },
+        {
+          "id": "16IBANZ2k54M6X5dt_TEznasRHedYfuq-",
+          "name": "WhatsApp Image 2026-12-18 at 1.4 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 190591,
+          "modifiedTime": "2026-12-21T07:51:19.566Z",
+          "driveUrl": "https://drive.google.com/file/d/16IBANZ2k54M6X5dt_TEznasRHedYfuq-/view"
+        },
+        {
+          "id": "1aUFguabvS6e1uEWtk1GxE0x5X4SsS0qw",
+          "name": "WhatsApp Image 2026-12-18 at 1.48 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 185060,
+          "modifiedTime": "2026-12-21T07:51:07.824Z",
+          "driveUrl": "https://drive.google.com/file/d/1aUFguabvS6e1uEWtk1GxE0x5X4SsS0qw/view"
+        },
+        {
+          "id": "1M_CSjE6_JiSKbaxcdZxI-pMbwo-S5DQE",
+          "name": "WhatsApp Image 2026-12-18 at 1.48.52 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 207578,
+          "modifiedTime": "2026-12-21T07:49:56.203Z",
+          "driveUrl": "https://drive.google.com/file/d/1M_CSjE6_JiSKbaxcdZxI-pMbwo-S5DQE/view"
+        },
+        {
+          "id": "1ApR46Wr1DtREjcqSmDM1aPhMDnquSvYe",
+          "name": "WhatsApp Image 2026-12-18 at 1.48.5PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 176355,
+          "modifiedTime": "2026-12-21T07:50:36.527Z",
+          "driveUrl": "https://drive.google.com/file/d/1ApR46Wr1DtREjcqSmDM1aPhMDnquSvYe/view"
+        },
+        {
+          "id": "1ziLPx0LpxQcTbohh87ccgu3XWm1zuI9w",
+          "name": "WhatsApp Image 2026-12-18 at 48.52 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 222798,
+          "modifiedTime": "2026-12-21T07:50:19.546Z",
+          "driveUrl": "https://drive.google.com/file/d/1ziLPx0LpxQcTbohh87ccgu3XWm1zuI9w/view"
+        },
+        {
+          "id": "1FSmtoZ-N6z0pjHtr0GLZCeDEFdqDTSZV",
+          "name": "WhatsApp Image 2026-12-1848.50 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 261695,
+          "modifiedTime": "2026-12-21T07:50:58.220Z",
+          "driveUrl": "https://drive.google.com/file/d/1FSmtoZ-N6z0pjHtr0GLZCeDEFdqDTSZV/view"
+        },
+        {
+          "id": "1P3JWeKVo3i6KD1K6aeeqLPdwJQsF0jMo",
+          "name": "WhatsApp Image 2026-12-18t 1.48.51 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 171910,
+          "modifiedTime": "2026-12-21T07:50:28.868Z",
+          "driveUrl": "https://drive.google.com/file/d/1P3JWeKVo3i6KD1K6aeeqLPdwJQsF0jMo/view"
+        },
+        {
+          "id": "1-6_XQUTkwuU4UPzEtvlADRmUkwizd4Py",
+          "name": "WhatsApp Image 2026-12-1t 1.48.50 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 237224,
+          "modifiedTime": "2026-12-21T07:50:48.936Z",
+          "driveUrl": "https://drive.google.com/file/d/1-6_XQUTkwuU4UPzEtvlADRmUkwizd4Py/view"
+        },
+        {
+          "id": "1Zj_fFr5V1y9MBKCJ8eLfbFpyFEqAz-Og",
+          "name": "WhatsApp Image 2026-12-21 at 1.42.28 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 148519,
+          "modifiedTime": "2026-12-21T08:21:51.189Z",
+          "driveUrl": "https://drive.google.com/file/d/1Zj_fFr5V1y9MBKCJ8eLfbFpyFEqAz-Og/view"
+        }
+      ]
+    },
+    {
+      "slug": "colombo-hotel-project",
+      "name": "Colombo Hotel Project",
+      "driveFolderName": "Colombo Hotel Project",
+      "status": "ongoing",
+      "driveFolderId": "1-qeuUCo9gWHgy_UI2vmQSHv2spTYEIyl",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1-qeuUCo9gWHgy_UI2vmQSHv2spTYEIyl",
+      "counts": {
+        "total": 6,
+        "images": 6,
+        "videos": 0
+      },
+      "media": [
+        {
+          "id": "1Xyh86uPVkBOBCrSJQ2RHfqv0YGhaO0Hx",
+          "name": "WhatsApp Image 2026-12-18 a4.18.08 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 210662,
+          "modifiedTime": "2026-12-21T07:47:12.931Z",
+          "driveUrl": "https://drive.google.com/file/d/1Xyh86uPVkBOBCrSJQ2RHfqv0YGhaO0Hx/view"
+        },
+        {
+          "id": "1SkrczU7NxLTPujkFCi5t3eoeOfN9YgIp",
+          "name": "WhatsApp Image 2026-12-18 at 4.1.10 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 207636,
+          "modifiedTime": "2026-12-21T07:37:07.106Z",
+          "driveUrl": "https://drive.google.com/file/d/1SkrczU7NxLTPujkFCi5t3eoeOfN9YgIp/view"
+        },
+        {
+          "id": "1Yh9YVY4UKhP5V8n9RRHVLHqefYc5p_vK",
+          "name": "WhatsApp Image 2026-12-18 at 4.18.0 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 186765,
+          "modifiedTime": "2026-12-21T07:38:29.374Z",
+          "driveUrl": "https://drive.google.com/file/d/1Yh9YVY4UKhP5V8n9RRHVLHqefYc5p_vK/view"
+        },
+        {
+          "id": "1WLv2kmPd-pQfR5RIwR4nrGTAwZbmCF36",
+          "name": "WhatsApp Image 2026-12-18 at 4.18.08 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 211967,
+          "modifiedTime": "2026-12-21T07:46:59.160Z",
+          "driveUrl": "https://drive.google.com/file/d/1WLv2kmPd-pQfR5RIwR4nrGTAwZbmCF36/view"
+        },
+        {
+          "id": "1QyQkgh-2hDqq9V6LBI5JELDZm8kZvjBB",
+          "name": "WhatsApp Image 2026-12-18 at 4.18.09 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 168050,
+          "modifiedTime": "2026-12-21T07:46:52.941Z",
+          "driveUrl": "https://drive.google.com/file/d/1QyQkgh-2hDqq9V6LBI5JELDZm8kZvjBB/view"
+        },
+        {
+          "id": "1cg-ndfoTdSjGP6rcx5TY9oyUzDgTk73P",
+          "name": "WhatsApp Image 2026-12-18 at 4.18.10 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 162882,
+          "modifiedTime": "2026-12-21T07:36:40.267Z",
+          "driveUrl": "https://drive.google.com/file/d/1cg-ndfoTdSjGP6rcx5TY9oyUzDgTk73P/view"
+        }
+      ]
+    },
+    {
+      "slug": "magna-wealth-nugegoda",
+      "name": "Magna Wealth Nugegoda",
+      "driveFolderName": "Magna Welth Nugegoda",
+      "status": "ongoing",
+      "driveFolderId": "1QP2j_vH7yJSAMIqIyqYBPZSUSYX9SjRK",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1QP2j_vH7yJSAMIqIyqYBPZSUSYX9SjRK",
+      "counts": {
+        "total": 8,
+        "images": 8,
+        "videos": 0
+      },
+      "media": [
+        {
+          "id": "197sVzjoq8CvtouVXolTMUxcqTiYdmsE1",
+          "name": "WhatsApp Imag2026-12-18 at 1.54.28 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 133678,
+          "modifiedTime": "2026-12-21T07:48:35.537Z",
+          "driveUrl": "https://drive.google.com/file/d/197sVzjoq8CvtouVXolTMUxcqTiYdmsE1/view"
+        },
+        {
+          "id": "1EXBUwnhKg5IX0tUyBNulS4DgVs56r0EF",
+          "name": "WhatsApp Image 2026-12-18 a 1.54.30 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 148639,
+          "modifiedTime": "2026-12-21T07:48:24.197Z",
+          "driveUrl": "https://drive.google.com/file/d/1EXBUwnhKg5IX0tUyBNulS4DgVs56r0EF/view"
+        },
+        {
+          "id": "1dzSKwbjpbPC88SNS81rw1hPRoavQTShd",
+          "name": "WhatsApp Image 2026-12-18 at 1.4.31 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 186111,
+          "modifiedTime": "2026-12-21T07:48:05.616Z",
+          "driveUrl": "https://drive.google.com/file/d/1dzSKwbjpbPC88SNS81rw1hPRoavQTShd/view"
+        },
+        {
+          "id": "1qDq2UJcVXXzSMttzs7Ey8IFWJd8VXl4t",
+          "name": "WhatsApp Image 2026-12-18 at 1.4.32 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 139110,
+          "modifiedTime": "2026-12-21T07:47:55.949Z",
+          "driveUrl": "https://drive.google.com/file/d/1qDq2UJcVXXzSMttzs7Ey8IFWJd8VXl4t/view"
+        },
+        {
+          "id": "1P1fxQcz1t2Ho3K1rmJnD1myiPQK0z_J2",
+          "name": "WhatsApp Image 2026-12-18 at 1.54.32 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 140683,
+          "modifiedTime": "2026-12-21T07:47:40.347Z",
+          "driveUrl": "https://drive.google.com/file/d/1P1fxQcz1t2Ho3K1rmJnD1myiPQK0z_J2/view"
+        },
+        {
+          "id": "1H-HROp77qN8jFE6BWjRtWudnKFReqhbq",
+          "name": "WhatsApp Image 2026-12-18 at 1.54.33 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 240922,
+          "modifiedTime": "2026-12-21T07:47:26.107Z",
+          "driveUrl": "https://drive.google.com/file/d/1H-HROp77qN8jFE6BWjRtWudnKFReqhbq/view"
+        },
+        {
+          "id": "1eVmReHxblxtszYXFA7LtJ0NVuAcanyYB",
+          "name": "WhatsApp Image 2026-12-18 at 1.54.8 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 99447,
+          "modifiedTime": "2026-12-21T07:48:41.570Z",
+          "driveUrl": "https://drive.google.com/file/d/1eVmReHxblxtszYXFA7LtJ0NVuAcanyYB/view"
+        },
+        {
+          "id": "1tKFgJrfKoc-yFOmckWcOCDbeCZbUG5fa",
+          "name": "WhatsApp Image 2026-12-18 at.54.27 PM.jpeg",
+          "mimeType": "image/jpeg",
+          "mediaType": "image",
+          "size": 118816,
+          "modifiedTime": "2026-12-21T07:48:49.596Z",
+          "driveUrl": "https://drive.google.com/file/d/1tKFgJrfKoc-yFOmckWcOCDbeCZbUG5fa/view"
+        }
+      ]
+    }
+  ]
+}

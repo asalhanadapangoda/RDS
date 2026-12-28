@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  argon2: true
+  esbuild: true
+  sharp: true
+  "@tailwindcss/oxide": true
+  "@scarf/scarf": false

@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "sourceDocument": "documents/avlora-interior-solutions-profile.md",
+    "note": "Extracted from the Avlora / Avelora Interior Solutions brochure. Placeholder template text ('www.reallygreatsite.com', 'Imagine Interiors') was excluded from production fields."
+  },
+  "brand": {
+    "name": "Avlora Interior Solutions",
+    "alternateNames": ["Avelora Interior Solutions"],
+    "groupAffiliation": "RDS Group of Companies",
+    "tagline": "Premium, Affordable, & Hassle-Free Interior Design",
+    "pillars": ["Focused", "Competent", "Inspired"],
+    "about": [
+      "At Avlora Interior Solutions, we believe exceptional interior design should be accessible, affordable, and effortless. We are passionate about transforming ordinary spaces into extraordinary environments that combine modern aesthetics, functionality, and timeless elegance.",
+      "Specializing in both residential and commercial interiors, our team brings together creative vision, expert craftsmanship, and innovative technology to deliver customized solutions that reflect your personality, lifestyle, and unique requirements.",
+      "From complete interior transformations and bespoke furniture designs to intelligent space planning and modern design concepts, we approach every project with attention to detail and a commitment to excellence.",
+      "Driven by transparency, quality, timely delivery, and customer satisfaction, we make the entire design journey seamless and stress-free. We don't just design spaces — we create experiences, inspire lifestyles, and bring your vision to life."
+    ],
+    "philosophy": "We believe in designing more than just spaces — we craft experiences that blend aesthetics, functionality, and comfort to elevate everyday living.",
+    "approach": "We combine your vision with our expertise to create tailored, functional, and beautiful spaces. From understanding your needs to seamless execution, we ensure transparency, quality, and timely delivery at every step.",
+    "designStatement": "Our opportunity as designers is not to shy away from complexity, but to embrace it, understand it, and transform it into simplicity. Because the true art of design lies in making the complicated feel effortless.",
+    "highlights": [
+      "Free Consultation",
+      "Quick Deals",
+      "Affordable Pricing",
+      "Hassle-Free Service",
+      "24/7 Support",
+      "Satisfaction Guaranteed"
+    ],
+    "contact": {
+      "address": "10th Mile Post Road, Werahera, Boralesgamuwa, Sri Lanka",
+      "phones": ["071 9843413", "077 2177729"],
+      "phonesE164": ["+94719843413", "+94772177729"],
+      "email": "rdsyashodha@gmail.com"
+    }
+  },
+  "services": {
+    "projectAnalysis": [
+      "Design Concept",
+      "Design Development",
+      "3D Visuals",
+      "Design Implementation",
+      "Schedule Design Work"
+    ],
+    "interiorDesign": [
+      "Home Design",
+      "Office Design",
+      "Restaurant Design",
+      "Hotel Design",
+      "Resort Design",
+      "Hospital Design",
+      "Showroom Design",
+      "Auditorium Design"
+    ],
+    "customFurniture": [
+      "Custom Sofa",
+      "Custom Bed",
+      "Custom Chair",
+      "Custom Kitchen",
+      "Custom Cabinet",
+      "Custom Table",
+      "Custom Reception",
+      "Custom Door",
+      "Custom Workstation"
+    ]
+  },
+  "whyChooseUs": [
+    {
+      "number": 1,
+      "title": "Reliable Sourcing",
+      "description": "Our team is vastly experienced in planning and tracking materials and accessories needed in interior design. Our purchase team liaises with quality vendors to provide top quality materials."
+    },
+    {
+      "number": 2,
+      "title": "Project Management",
+      "description": "Architects and designers are part of the team, making it easy to coordinate planning and designing to stay consistent with the agreed design concept."
+    },
+    {
+      "number": 3,
+      "title": "Single Point of Contact",
+      "description": "You don't need to coordinate separately with interior designers, decorators, architects, and vendors — we handle everything for you."
+    },
+    {
+      "number": 4,
+      "title": "Customized Solutions",
+      "description": "We pride ourselves on completing interior design projects on time and within the agreed budget, delivering durable and timeless quality."
+    }
+  ],
+  "designStyles": [
+    {
+      "slug": "luxury-residence",
+      "name": "Luxury Residence Interior Design",
+      "description": "A sophisticated modern duplex designed to redefine contemporary living. Featuring spacious bedrooms, elegant interiors, thoughtfully planned layouts, and refined finishes, every detail is carefully curated to create a perfect balance of comfort, functionality, and luxury."
+    },
+    {
+      "slug": "modern-classic",
+      "name": "Modern Classic Interior Design",
+      "description": "A beautifully crafted modern duplex that embodies elegance, sophistication, and contemporary luxury. Designed with spacious bedrooms, refined interiors, premium finishes, and thoughtfully curated details, every space offers a harmonious balance of comfort, functionality, and timeless style."
+    },
+    {
+      "slug": "modern-and-elegant",
+      "name": "Modern & Elegant Interior Design",
+      "description": "A modern duplex where elegance meets functionality. Thoughtfully designed spaces, luxurious finishes, and sophisticated details come together to create a home that is both visually stunning and effortlessly comfortable."
+    },
+    {
+      "slug": "modern-contemporary",
+      "name": "Modern Contemporary Interior Design",
+      "description": "Where modern architecture meets refined interior elegance. Thoughtfully designed to maximize space, natural flow, and everyday comfort, reflecting a lifestyle of understated luxury and contemporary charm."
+    },
+    {
+      "slug": "modern-minimalist",
+      "name": "Modern Minimalist Interior Design",
+      "description": "An exquisite duplex interior that celebrates the art of contemporary living — a fusion of creative design, luxurious textures, elegant colour palettes, and practical functionality finished with timeless elegance."
+    }
+  ]
+}

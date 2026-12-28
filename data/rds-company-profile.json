@@ -1,0 +1,435 @@
+{
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      "RDS Building Constructors (Pvt) Ltd — Corporate Profile (19 pages)",
+      "RDS Building Constructors (Pvt) Ltd — Project Experience and Contract Value Statement (Reporting Date: 02-Oct-2026)",
+      "RDS Building Constructors (Pvt) Ltd — Individual Ongoing Project Details (Projects 01–03)"
+    ],
+    "linkedMediaCatalog": "data/rds-projects-drive.json",
+    "note": "All figures, names, and dates are extracted directly from official RDS Building Constructors (Pvt) Ltd documents. Minor spelling typos in source PDFs (e.g., 'Boautique', 'Welth', 'Diaries', 'Jhon Keels') are normalized in display fields with original source notes preserved where helpful."
+  },
+  "company": {
+    "legalName": "RDS Building Constructors (Pvt) Ltd",
+    "groupName": "RDS Group of Companies",
+    "businessType": "Steel building / warehouse / commercial construction",
+    "country": "Sri Lanka",
+    "taglines": [
+      "Engineering Strength. Building Excellence.",
+      "Total Steel Building Solutions",
+      "Build with Confidence. Build with RDS."
+    ],
+    "pillars": [
+      "Design",
+      "Fabrication",
+      "Construction",
+      "Roofing",
+      "Heavy Lifting"
+    ],
+    "overview": {
+      "headline": "Building the future with steel",
+      "whoWeAre": "RDS provides customised structural steel, pre-engineered building, civil construction, roofing and cladding solutions in Sri Lanka.",
+      "ourApproach": "From concept and design through fabrication, erection and handover, we focus on quality, cost efficiency and dependable project execution."
+    },
+    "purpose": {
+      "vision": "To become a trusted leader in innovative steel building and engineering solutions in Sri Lanka.",
+      "mission": "To deliver high-quality, cost-effective construction solutions through professional engineering, efficient fabrication and responsible project management.",
+      "coreValues": [
+        "Quality excellence",
+        "Integrity",
+        "Safety",
+        "Innovation",
+        "Timely delivery",
+        "Customer satisfaction"
+      ]
+    },
+    "leadership": {
+      "managingDirector": {
+        "name": "Mr. Dimantha Chanu Ruwan",
+        "title": "Managing Director",
+        "message": "We believe that every successful building begins with a clear understanding of our client's needs. Our aim is to provide reliable engineering and construction services through technical expertise, teamwork and attention to quality."
+      }
+    },
+    "registration": {
+      "companyRegistrationNumber": "PV 00213594",
+      "taxRegistrationNumber": "103097215-7000",
+      "bankingPartners": [
+        "Hatton National Bank",
+        "Sampath Bank"
+      ]
+    },
+    "contact": {
+      "registeredOffice": "No. 494/1/D, 10th Mile Post Road, Werahera, Boralesgamuwa, Sri Lanka",
+      "phone": "077 2177729",
+      "phoneE164": "+94772177729",
+      "email": "rdsconstructionpvt@gmail.com"
+    },
+    "workshop": {
+      "address": "No. 245, Moragahahena Gonapola Road, Thalagala, Sri Lanka",
+      "areaSqFt": 14000,
+      "processes": [
+        "Cutting",
+        "Drilling",
+        "Welding",
+        "Grinding",
+        "Surface preparation",
+        "Painting"
+      ]
+    },
+    "brandColors": {
+      "primaryRed": "#C81E2B",
+      "navy": "#0F2740",
+      "charcoal": "#181A1F",
+      "surface": "#FFFFFF",
+      "mutedSurface": "#F4F5F7"
+    }
+  },
+  "divisions": [
+    {
+      "slug": "rds-building-constructors",
+      "name": "RDS Building Constructors",
+      "summary": "Structural steel and civil construction."
+    },
+    {
+      "slug": "rds-roofing",
+      "name": "RDS Roofing",
+      "summary": "Roofing, cladding and accessories."
+    },
+    {
+      "slug": "rds-heavy-solutions",
+      "name": "RDS Heavy Solutions",
+      "summary": "Heavy machinery, lifting and transport services."
+    }
+  ],
+  "services": [
+    {
+      "slug": "pre-engineered-steel-buildings",
+      "name": "Pre-engineered steel buildings",
+      "category": "Steel Buildings",
+      "applications": "Factories, warehouses, logistics facilities and commercial buildings.",
+      "scope": "Structural framing, roof and wall systems, fabrication and erection in accordance with approved project requirements."
+    },
+    {
+      "slug": "structural-steel-fabrication",
+      "name": "Structural steel fabrication",
+      "category": "Construction",
+      "scope": "Columns, rafters, trusses, beams, platforms and multi-storey steel structures."
+    },
+    {
+      "slug": "roofing-and-wall-cladding",
+      "name": "Roofing & wall cladding",
+      "category": "Building Envelope",
+      "materials": "Colour-coated zinc aluminium sheets, insulated roofing and wall panels.",
+      "accessories": "Purlins, gutters, downpipes, ridge capping, flashings and related accessories."
+    },
+    {
+      "slug": "mezzanine-floors-and-staircases",
+      "name": "Mezzanine floors & staircases",
+      "category": "Structural Steel",
+      "scope": "Custom structural steel mezzanine floors, industrial platforms, and staircases."
+    },
+    {
+      "slug": "civil-and-turnkey-construction",
+      "name": "Civil & turnkey construction",
+      "category": "Construction",
+      "scope": "Earthworks, reinforced concrete foundations, floor slabs, masonry and associated building works."
+    },
+    {
+      "slug": "crane-erection-and-logistics",
+      "name": "Crane, erection & logistics",
+      "category": "Heavy Solutions",
+      "scope": "Heavy lifting equipment, transport vehicles, chain blocks, and on-site steel erection services."
+    }
+  ],
+  "capabilities": {
+    "engineering": {
+      "engineeringServices": "Structural design coordination, shop drawings, quantity take-offs and material schedules.",
+      "technicalCoordination": "Site measurements, construction planning, drawing approvals and coordination with consultants and clients."
+    },
+    "equipment": {
+      "workshopEquipment": [
+        "Welding plants",
+        "MIG welding",
+        "Gas cutters",
+        "Grinders",
+        "Magnetic drills",
+        "Hydraulic punching equipment"
+      ],
+      "siteResources": [
+        "Lifting equipment",
+        "Transport vehicles",
+        "Chain blocks",
+        "Erection tools"
+      ]
+    },
+    "qualityAndSafety": {
+      "qualityAssurance": "Material verification, dimensional checks, welding inspections, coating checks and final inspections as specified.",
+      "safetyManagement": "Site risk assessments, PPE, lifting plans, safe work procedures and supervision appropriate to each project."
+    }
+  },
+  "deliveryProcess": [
+    { "step": 1, "title": "Client consultation & site inspection" },
+    { "step": 2, "title": "Engineering design & estimation" },
+    { "step": 3, "title": "Material procurement" },
+    { "step": 4, "title": "Steel fabrication" },
+    { "step": 5, "title": "Surface preparation & painting" },
+    { "step": 6, "title": "Quality inspection" },
+    { "step": 7, "title": "Transportation & site erection" },
+    { "step": 8, "title": "Final inspection & handover" }
+  ],
+  "contractValueStatement": {
+    "reportingDate": "2026-10-02",
+    "currency": "LKR",
+    "submittedFor": "Tender Evaluation Committee",
+    "basisOfPresentation": "Amounts are project contract values in LKR. The schedules summarise the company's project experience and ongoing commitments.",
+    "summary": {
+      "completedProjectsCount": 9,
+      "completedProjectsValueLKR": 538000000,
+      "ongoingProjectsCount": 3,
+      "ongoingProjectsValueLKR": 141000000,
+      "totalProjectsCount": 12,
+      "totalContractValueLKR": 679000000
+    },
+    "completedMajorProjectsLast12Months": [
+      {
+        "no": 1,
+        "name": "Warehouse Building - Hunupitiya",
+        "client": "RG Brothers",
+        "location": "Hunupitiya, Wattala",
+        "contractValueLKR": 140000000,
+        "durationMonths": 8,
+        "consultant": "Mr. D.T. Rajasekaran",
+        "areaSqFt": 35000,
+        "driveProjectSlug": "wattala-hunupitiya"
+      },
+      {
+        "no": 2,
+        "name": "Ella Laksala Building",
+        "client": "Thilaka Engineering",
+        "location": "Ella",
+        "contractValueLKR": 32000000,
+        "durationMonths": 5,
+        "consultant": "Thilaka Engineering (Pvt) Ltd",
+        "driveProjectSlug": "laksala"
+      },
+      {
+        "no": 3,
+        "name": "Warehouse Building - Elakanda",
+        "client": "Mr. Srimal",
+        "location": "Elakanda, Wattala",
+        "contractValueLKR": 45000000,
+        "durationMonths": 6,
+        "consultant": "Mr. Thilina Karunachandra",
+        "driveProjectSlug": "elakanda-warehouse-02"
+      },
+      {
+        "no": 4,
+        "name": "Warehouse Building - Elakanda",
+        "client": "RG Brothers",
+        "location": "Elakanda, Wattala",
+        "contractValueLKR": 56000000,
+        "durationMonths": 3,
+        "consultant": "Mr. Kiribaran",
+        "description": "Prefabricated steel building for food storage purposes, Elakanda, Wattala",
+        "driveProjectSlug": "elakanda-warehouse"
+      },
+      {
+        "no": 5,
+        "name": "Warehouse Building - Ranna B35",
+        "client": "David Pieris Motor Company (Lanka) Ltd",
+        "location": "Ranna, Hambantota",
+        "contractValueLKR": 100000000,
+        "durationMonths": 6,
+        "consultant": "Mr. L.S. Perera",
+        "driveProjectSlug": "b-35-ranna"
+      },
+      {
+        "no": 6,
+        "name": "Warehouse Building - Ranna B34",
+        "client": "David Pieris Motor Company (Lanka) Ltd",
+        "location": "Ranna, Hambantota",
+        "contractValueLKR": 50000000,
+        "durationMonths": 6,
+        "consultant": "Mr. L.S. Perera",
+        "driveProjectSlug": "b-34-ranna"
+      },
+      {
+        "no": 7,
+        "name": "ABANS GAC Car Showroom",
+        "client": "ABANS",
+        "contractValueLKR": 35000000,
+        "durationMonths": 6,
+        "consultant": "Prasanna Peiris",
+        "driveProjectSlug": null
+      },
+      {
+        "no": 8,
+        "name": "Warehouse Building - Ranna B-02",
+        "client": "David Pieris Motor Company (Lanka) Ltd",
+        "location": "Ranna, Hambantota",
+        "contractValueLKR": 35000000,
+        "durationMonths": 4,
+        "consultant": "Mr. L.S. Perera",
+        "driveProjectSlug": "b-02-ranna"
+      },
+      {
+        "no": 9,
+        "name": "Hotel Building - Colombo 01",
+        "client": "Senura Engineering",
+        "location": "Colombo 01",
+        "contractValueLKR": 45000000,
+        "durationMonths": 10,
+        "consultant": "K.D.S Consultant",
+        "driveProjectSlug": null
+      }
+    ],
+    "ongoingProjectPortfolio": [
+      {
+        "no": 1,
+        "name": "Hotel Building - Tangalla",
+        "client": "Amagi Secret Tangalle (Pvt) Ltd",
+        "location": "Tangalle",
+        "contractValueLKR": 40000000,
+        "durationMonths": 6,
+        "consultant": "Synergo Consultants",
+        "driveProjectSlug": "amagi-hotel-tangalle"
+      },
+      {
+        "no": 2,
+        "name": "Exclusive Cafeteria - Nuwara Eliya",
+        "client": "SIEM (Pvt) Ltd",
+        "location": "Nuwara Eliya",
+        "contractValueLKR": 20000000,
+        "durationMonths": 3,
+        "consultant": "DCL",
+        "driveProjectSlug": null
+      },
+      {
+        "no": 3,
+        "name": "Office Building - Nugegoda",
+        "client": "Magna Wealth (Pvt) Ltd",
+        "location": "No. 04, Jayasinghe Road, Nugegoda / Colombo 05",
+        "contractValueLKR": 81000000,
+        "durationMonths": 3,
+        "consultant": "Mr. Wasantha",
+        "driveProjectSlug": "magna-wealth-nugegoda"
+      }
+    ]
+  },
+  "individualOngoingProjectDetails": [
+    {
+      "projectNo": "01",
+      "projectName": "Proposed Boutique Villas",
+      "sourceProjectName": "Proposed Boautique Villas",
+      "client": "Amagi Secret Tangalle (PVT) Ltd",
+      "location": "Tangalle",
+      "consultant": "Synergo Consultants (PVT) Ltd",
+      "contractValueLKR": 40152760.2,
+      "commencementDate": "2026-03-28",
+      "expectedCompletionDate": "2026-12-31",
+      "driveProjectSlug": "amagi-hotel-tangalle"
+    },
+    {
+      "projectNo": "02",
+      "projectName": "Construction of Steel Super Structure at No 04, Jayasinghe Rd, Colombo 05",
+      "client": "Magna Wealth (Pvt) Ltd",
+      "sourceClient": "Magna Welth (Pvt) Ltd",
+      "location": "No 04, Jayasinghe Rd, Colombo 05",
+      "consultant": "Mr. Wasantha",
+      "contractValueLKR": 68979596.07,
+      "commencementDate": "2026-07-31",
+      "expectedCompletionDate": "2026-12-31",
+      "driveProjectSlug": "magna-wealth-nugegoda"
+    },
+    {
+      "projectNo": "03",
+      "projectName": "Proposed Boutique Hotel",
+      "client": "Mr. Rohan Paulas",
+      "location": "Mudalige Mw, Colombo 01",
+      "consultant": "CLEF Consultants (Pvt) Ltd",
+      "contractValueLKR": 86000000,
+      "commencementDate": "2025-07-01",
+      "expectedCompletionDate": "2026-12-30",
+      "driveProjectSlug": "colombo-hotel-project"
+    }
+  ],
+  "corporateProfilePortfolioHighlights": [
+    {
+      "category": "Industrial & Warehouse",
+      "client": "RG Brothers",
+      "title": "RG Brothers Warehouse Complex",
+      "description": "35,000 sq.ft. warehouse complex, Hunupitiya, Wattala",
+      "areaSqFt": 35000,
+      "location": "Hunupitiya, Wattala",
+      "driveProjectSlug": "wattala-hunupitiya"
+    },
+    {
+      "category": "Industrial & Warehouse",
+      "client": "DPMC Lanka Ltd",
+      "title": "DPMC Lanka Ltd Crate & Vehicle Storage Buildings",
+      "description": "44,500 sq.ft. B34, B35 & B02 Crate & Vehicle Storage Building at Ranna, Hambantota",
+      "areaSqFt": 44500,
+      "location": "Ranna, Hambantota",
+      "driveProjectSlugs": ["b-34-ranna", "b-35-ranna", "b-02-ranna"]
+    },
+    {
+      "category": "Industrial & Warehouse",
+      "client": "John Keells Logistics",
+      "title": "John Keells Logistics Prefabricated Steel Building",
+      "description": "15,000 sq.ft. prefabricated steel building, Seeduwa",
+      "areaSqFt": 15000,
+      "location": "Seeduwa",
+      "driveProjectSlug": null
+    },
+    {
+      "category": "Factory & Commercial",
+      "client": "Mr. Rohan Paulas",
+      "title": "Colombo Hotel Project",
+      "description": "Prefabricated 4-storey steel building, Colombo",
+      "storeys": 4,
+      "location": "Mudalige Mw, Colombo 01",
+      "driveProjectSlug": "colombo-hotel-project"
+    },
+    {
+      "category": "Factory & Commercial",
+      "client": "Magna Wealth (Pvt) Ltd",
+      "title": "Magna Wealth Commercial Steel Building",
+      "description": "Prefabricated 4-storey steel building, No. 04 Jayasinghe Road, Nugegoda",
+      "storeys": 4,
+      "location": "No. 04, Jayasinghe Road, Nugegoda / Colombo 05",
+      "driveProjectSlug": "magna-wealth-nugegoda"
+    },
+    {
+      "category": "Factory & Commercial",
+      "client": "Amagi Secret Tangalle (Pvt) Ltd",
+      "title": "Amagi Hotel Project",
+      "description": "Fabrication and erection of steel buildings, Tangalle",
+      "location": "Tangalle",
+      "driveProjectSlug": "amagi-hotel-tangalle"
+    },
+    {
+      "category": "Industrial & Agricultural",
+      "client": "United Lanka Dairies",
+      "title": "United Lanka Dairies Modern Dairy Farm Facilities",
+      "description": "Prefabricated steel building for modern dairy farm facilities, Pattipola",
+      "location": "Pattipola",
+      "driveProjectSlug": "pattipola"
+    },
+    {
+      "category": "Infrastructure",
+      "client": "Uma Oya Control Building",
+      "title": "Uma Oya Control Building",
+      "description": "Prefabricated steel building",
+      "location": "Uma Oya",
+      "driveProjectSlug": null
+    },
+    {
+      "category": "Industrial & Warehouse",
+      "client": "RG Brothers",
+      "title": "RG Brothers Food Storage Facility",
+      "description": "Prefabricated steel building for food storage purposes, Elakanda, Wattala",
+      "location": "Elakanda, Wattala",
+      "driveProjectSlug": "elakanda-warehouse"
+    }
+  ]
+}
