@@ -1,6 +1,5 @@
 import type { PublicationStatus } from "@rds/shared-types";
 import type { Request } from "express";
-import type { FilterQuery } from "mongoose";
 import { generateSignedUploadParams, isCloudinaryConfigured } from "../../config/cloudinary.js";
 import type { AuthUser } from "../../middleware/auth.js";
 import { AppError } from "../../middleware/error-handler.js";
@@ -92,7 +91,7 @@ export async function listAdminProjects(
   user: AuthUser,
   query: { page: number; limit: number; status?: string; publicationStatus?: PublicationStatus; search?: string }
 ) {
-  const filter: FilterQuery<IProject> = {};
+  const filter: Record<string, unknown> = {};
   if (user.role === "business_manager") {
     filter.businessId = { $in: user.assignedBusinessIds };
   } else if (user.role === "project_manager") {
@@ -345,7 +344,7 @@ export async function deleteAdminMedia(req: Request, mediaId: string) {
 }
 
 export async function listAdminInquiries(page: number, limit: number, status?: string) {
-  const filter = status ? { status } : {};
+  const filter: Record<string, unknown> = status ? { status } : {};
   const skip = (page - 1) * limit;
   const [items, total] = await Promise.all([
     InquiryModel.find(filter)
@@ -421,10 +420,14 @@ export async function updateAdminExperienceStat(
 
 export async function upsertAdminPage(req: Request, payload: Record<string, unknown>) {
   const page = await PageModel.findOneAndUpdate(
-    { slug: payload.slug },
+    { slug: String(payload.slug) },
     { ...payload, updatedBy: req.authUser?.id },
     { upsert: true, new: true, runValidators: true }
   );
+
+  if (!page) {
+    throw new AppError(500, "PAGE_UPSERT_FAILED", "Failed to save CMS page");
+  }
 
   await recordAuditLog({
     req,

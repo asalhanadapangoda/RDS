@@ -1,5 +1,5 @@
 import type { ProjectFilterQuery } from "@rds/validation";
-import type { FilterQuery, SortOrder } from "mongoose";
+import type { SortOrder } from "mongoose";
 import { AppError } from "../../middleware/error-handler.js";
 import {
   ArticleModel,
@@ -19,23 +19,19 @@ import {
   ServiceModel,
   SiteSettingsModel,
   TeamMemberModel,
-  type IProject,
 } from "../../models/index.js";
 
-function sanitizePublicProject(project: Record<string, unknown>): Record<string, unknown> {
-  const {
-    contractValueLKR,
-    showContractValue,
-    sourceReferences: _sourceReferences,
-    createdBy: _createdBy,
-    updatedBy: _updatedBy,
-    ...rest
-  } = project;
-
-  return {
-    ...rest,
-    ...(showContractValue ? { contractValueLKR } : {}),
-  };
+function sanitizePublicProject(project: unknown): Record<string, unknown> {
+  const copy = { ...(project as Record<string, unknown>) };
+  const showContractValue = Boolean(copy.showContractValue);
+  delete copy.showContractValue;
+  delete copy.sourceReferences;
+  delete copy.createdBy;
+  delete copy.updatedBy;
+  if (!showContractValue) {
+    delete copy.contractValueLKR;
+  }
+  return copy;
 }
 
 export async function listPublishedBusinesses() {
@@ -69,7 +65,7 @@ export async function getPublishedBusinessBySlug(slug: string) {
 
   return {
     ...business,
-    projects: projects.map((p) => sanitizePublicProject(p as Record<string, unknown>)),
+    projects: projects.map((p) => sanitizePublicProject(p)),
   };
 }
 
@@ -122,17 +118,13 @@ export async function getPublishedCorePillarBySlug(slug: string) {
 
   return {
     ...pillar,
-    completedProjects: completedProjects.map((p) =>
-      sanitizePublicProject(p as Record<string, unknown>)
-    ),
-    ongoingProjects: ongoingProjects.map((p) =>
-      sanitizePublicProject(p as Record<string, unknown>)
-    ),
+    completedProjects: completedProjects.map((p) => sanitizePublicProject(p)),
+    ongoingProjects: ongoingProjects.map((p) => sanitizePublicProject(p)),
   };
 }
 
 export async function listPublishedProjects(query: ProjectFilterQuery) {
-  const filter: FilterQuery<IProject> = { publicationStatus: "published" };
+  const filter: Record<string, unknown> = { publicationStatus: "published" };
 
   if (query.status) {
     filter.status = query.status;
@@ -208,7 +200,7 @@ export async function listPublishedProjects(query: ProjectFilterQuery) {
   ]);
 
   return {
-    items: items.map((p) => sanitizePublicProject(p as Record<string, unknown>)),
+    items: items.map((p) => sanitizePublicProject(p)),
     total,
   };
 }
@@ -243,8 +235,8 @@ export async function getPublishedProjectBySlug(slug: string) {
     .lean();
 
   return {
-    ...sanitizePublicProject(project as Record<string, unknown>),
-    relatedProjects: related.map((p) => sanitizePublicProject(p as Record<string, unknown>)),
+    ...sanitizePublicProject(project),
+    relatedProjects: related.map((p) => sanitizePublicProject(p)),
   };
 }
 

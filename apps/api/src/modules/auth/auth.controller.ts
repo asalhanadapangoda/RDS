@@ -3,7 +3,9 @@ import { env } from "../../config/env.js";
 import { AppError } from "../../middleware/error-handler.js";
 import { UserModel } from "../../models/index.js";
 import {
+  confirmPasswordReset,
   loginWithEmailPassword,
+  requestPasswordReset,
   revokeRefreshToken,
   rotateRefreshToken,
 } from "./auth.service.js";
@@ -109,6 +111,42 @@ export async function meHandler(req: Request, res: Response, next: NextFunction)
         assignedProjectIds: user.assignedProjectIds,
         mfaEnabled: user.mfaEnabled,
       },
+      requestId: req.requestId,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function forgotPasswordHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const { email } = req.body as { email: string };
+    await requestPasswordReset(email, req);
+    res.status(200).json({
+      success: true,
+      data: { message: "If an account exists for that email, a reset link has been sent." },
+      requestId: req.requestId,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function resetPasswordHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const { token, newPassword } = req.body as { token: string; newPassword: string };
+    await confirmPasswordReset(token, newPassword, req);
+    res.status(200).json({
+      success: true,
+      data: { message: "Password updated successfully. Please sign in again." },
       requestId: req.requestId,
     });
   } catch (err) {

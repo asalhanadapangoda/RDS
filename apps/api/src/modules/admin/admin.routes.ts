@@ -3,6 +3,7 @@ import { Router, type NextFunction, type Request, type Response } from "express"
 import { z } from "zod";
 import { requireAuth, requirePermission } from "../../middleware/auth.js";
 import { validateRequest } from "../../middleware/validate.js";
+import { adminCmsRouter } from "./admin-cms.routes.js";
 import {
   createAdminProject,
   createAdminProjectUpdate,
@@ -41,6 +42,7 @@ const projectIdParamSchema = z.object({ projectId: objectIdSchema });
 export const adminRouter = Router();
 
 adminRouter.use(requireAuth);
+adminRouter.use(adminCmsRouter);
 
 adminRouter.get("/dashboard", async (req: Request, res: Response, next: NextFunction) => {
   try {

@@ -1,5 +1,5 @@
 import { PUBLICATION_STATUSES, type PublicationStatus } from "@rds/shared-types";
-import mongoose, { Schema, type Document, type Types } from "mongoose";
+import mongoose, { Schema, type Document, type Model, type Types } from "mongoose";
 import { cmsBlockSubSchema, seoSubSchema } from "./common.js";
 
 export interface IMedia extends Document {
@@ -209,18 +209,24 @@ const downloadSchema = new Schema<IDownload>(
   { timestamps: true, collection: "downloads" }
 );
 
-export const MediaModel =
-  mongoose.models.Media ?? mongoose.model<IMedia>("Media", mediaSchema);
-export const PageModel =
-  mongoose.models.Page ?? mongoose.model<IPage>("Page", pageSchema);
-export const ExperienceStatModel =
-  mongoose.models.ExperienceStat ??
+export const MediaModel: Model<IMedia> =
+  (mongoose.models.Media as Model<IMedia> | undefined) ??
+  mongoose.model<IMedia>("Media", mediaSchema);
+export const PageModel: Model<IPage> =
+  (mongoose.models.Page as Model<IPage> | undefined) ??
+  mongoose.model<IPage>("Page", pageSchema);
+export const ExperienceStatModel: Model<IExperienceStat> =
+  (mongoose.models.ExperienceStat as Model<IExperienceStat> | undefined) ??
   mongoose.model<IExperienceStat>("ExperienceStat", experienceStatSchema);
-export const FacilityModel =
-  mongoose.models.Facility ?? mongoose.model<IFacility>("Facility", facilitySchema);
-export const EquipmentModel =
-  mongoose.models.Equipment ?? mongoose.model<IEquipment>("Equipment", equipmentSchema);
-export const ArticleModel =
-  mongoose.models.Article ?? mongoose.model<IArticle>("Article", articleSchema);
-export const DownloadModel =
-  mongoose.models.Download ?? mongoose.model<IDownload>("Download", downloadSchema);
+export const FacilityModel: Model<IFacility> =
+  (mongoose.models.Facility as Model<IFacility> | undefined) ??
+  mongoose.model<IFacility>("Facility", facilitySchema);
+export const EquipmentModel: Model<IEquipment> =
+  (mongoose.models.Equipment as Model<IEquipment> | undefined) ??
+  mongoose.model<IEquipment>("Equipment", equipmentSchema);
+export const ArticleModel: Model<IArticle> =
+  (mongoose.models.Article as Model<IArticle> | undefined) ??
+  mongoose.model<IArticle>("Article", articleSchema);
+export const DownloadModel: Model<IDownload> =
+  (mongoose.models.Download as Model<IDownload> | undefined) ??
+  mongoose.model<IDownload>("Download", downloadSchema);

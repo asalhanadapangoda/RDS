@@ -1,5 +1,5 @@
 import { USER_ROLES, type UserRole } from "@rds/shared-types";
-import mongoose, { Schema, type Document, type Types } from "mongoose";
+import mongoose, { Schema, type Document, type Model, type Types } from "mongoose";
 
 export interface IRole extends Document {
   name: UserRole;
@@ -121,7 +121,10 @@ auditLogSchema.index({ createdAt: -1 });
 auditLogSchema.index({ actorId: 1, createdAt: -1 });
 auditLogSchema.index({ entityType: 1, entityId: 1, createdAt: -1 });
 
-export const RoleModel = mongoose.models.Role ?? mongoose.model<IRole>("Role", roleSchema);
-export const UserModel = mongoose.models.User ?? mongoose.model<IUser>("User", userSchema);
-export const AuditLogModel =
-  mongoose.models.AuditLog ?? mongoose.model<IAuditLog>("AuditLog", auditLogSchema);
+export const RoleModel: Model<IRole> =
+  (mongoose.models.Role as Model<IRole> | undefined) ?? mongoose.model<IRole>("Role", roleSchema);
+export const UserModel: Model<IUser> =
+  (mongoose.models.User as Model<IUser> | undefined) ?? mongoose.model<IUser>("User", userSchema);
+export const AuditLogModel: Model<IAuditLog> =
+  (mongoose.models.AuditLog as Model<IAuditLog> | undefined) ??
+  mongoose.model<IAuditLog>("AuditLog", auditLogSchema);

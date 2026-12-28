@@ -2,7 +2,9 @@ import crypto from "node:crypto";
 import argon2 from "argon2";
 import type { Request } from "express";
 import jwt, { type SignOptions } from "jsonwebtoken";
+import { Resend } from "resend";
 import { env } from "../../config/env.js";
+import { logger } from "../../config/logger.js";
 import type { AuthUser } from "../../middleware/auth.js";
 import { AppError } from "../../middleware/error-handler.js";
 import { UserModel, type IUser } from "../../models/index.js";
@@ -31,7 +33,7 @@ export async function verifyPassword(hash: string, password: string): Promise<bo
 
 function buildAuthPayload(user: IUser): AuthUser {
   return {
-    id: user.id,
+    id: user._id.toString(),
     email: user.email,
     role: user.role,
     assignedBusinessIds: user.assignedBusinessIds.map((id) => id.toString()),
@@ -192,5 +194,77 @@ export async function revokeRefreshToken(rawRefreshToken: string | undefined, re
     entityType: "user",
     entityId: req.authUser?.id,
     outcome: "success",
+  });
+}
+
+export async function requestPasswordReset(email: string, req: Request): Promise<void> {
+  const normalizedEmail = email.trim().toLowerCase();
+  const user = await UserModel.findOne({ email: normalizedEmail, isActive: true });
+  if (!user) {
+    return;
+  }
+
+  const rawToken = crypto.randomBytes(32).toString("hex");
+  user.passwordResetTokenHash = hashToken(rawToken);
+  user.passwordResetExpiresAt = new Date(Date.now() + 30 * 60 * 1000);
+  await user.save();
+
+  if (env.RESEND_API_KEY) {
+    try {
+      const resend = new Resend(env.RESEND_API_KEY);
+      await resend.emails.send({
+        from: "RDS Group CMS <noreply@rdsgroup.lk>",
+        to: user.email,
+        subject: "RDS Group CMS — Password Reset Request",
+        text: `Use this reset token within 30 minutes to reset your password: ${rawToken}`,
+      });
+    } catch (err) {
+      logger.warn({ err, userId: user._id.toString() }, "Failed to send password reset email");
+    }
+  }
+
+  await recordAuditLog({
+    req,
+    actorId: user._id.toString(),
+    actorEmail: user.email,
+    actorRole: user.role,
+    action: "auth.password_reset_requested",
+    entityType: "user",
+    entityId: user._id.toString(),
+  });
+}
+
+export async function confirmPasswordReset(
+  rawToken: string,
+  newPassword: string,
+  req: Request
+): Promise<void> {
+  const tokenHash = hashToken(rawToken);
+  const user = await UserModel.findOne({
+    passwordResetTokenHash: tokenHash,
+    passwordResetExpiresAt: { $gt: new Date() },
+    isActive: true,
+  }).select("+passwordHash +refreshTokens +passwordResetTokenHash +passwordResetExpiresAt");
+
+  if (!user) {
+    throw new AppError(400, "INVALID_RESET_TOKEN", "Reset token is invalid or has expired");
+  }
+
+  user.passwordHash = await hashPassword(newPassword);
+  user.passwordResetTokenHash = undefined;
+  user.passwordResetExpiresAt = undefined;
+  user.failedLoginAttempts = 0;
+  user.lockUntil = undefined;
+  user.refreshTokens = [];
+  await user.save();
+
+  await recordAuditLog({
+    req,
+    actorId: user._id.toString(),
+    actorEmail: user.email,
+    actorRole: user.role,
+    action: "auth.password_reset_completed",
+    entityType: "user",
+    entityId: user._id.toString(),
   });
 }

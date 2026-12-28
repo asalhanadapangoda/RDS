@@ -1,5 +1,5 @@
 import { INQUIRY_STATUSES, type InquiryStatus } from "@rds/shared-types";
-import mongoose, { Schema, type Document, type Types } from "mongoose";
+import mongoose, { Schema, type Document, type Model, type Types } from "mongoose";
 
 export interface IInquiry extends Document {
   fullName: string;
@@ -140,12 +140,15 @@ const redirectSchema = new Schema<IRedirect>(
   { timestamps: true, collection: "redirects" }
 );
 
-export const InquiryModel =
-  mongoose.models.Inquiry ?? mongoose.model<IInquiry>("Inquiry", inquirySchema);
-export const NavigationModel =
-  mongoose.models.Navigation ?? mongoose.model<INavigation>("Navigation", navigationSchema);
-export const SiteSettingsModel =
-  mongoose.models.SiteSettings ??
+export const InquiryModel: Model<IInquiry> =
+  (mongoose.models.Inquiry as Model<IInquiry> | undefined) ??
+  mongoose.model<IInquiry>("Inquiry", inquirySchema);
+export const NavigationModel: Model<INavigation> =
+  (mongoose.models.Navigation as Model<INavigation> | undefined) ??
+  mongoose.model<INavigation>("Navigation", navigationSchema);
+export const SiteSettingsModel: Model<ISiteSettings> =
+  (mongoose.models.SiteSettings as Model<ISiteSettings> | undefined) ??
   mongoose.model<ISiteSettings>("SiteSettings", siteSettingsSchema);
-export const RedirectModel =
-  mongoose.models.Redirect ?? mongoose.model<IRedirect>("Redirect", redirectSchema);
+export const RedirectModel: Model<IRedirect> =
+  (mongoose.models.Redirect as Model<IRedirect> | undefined) ??
+  mongoose.model<IRedirect>("Redirect", redirectSchema);

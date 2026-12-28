@@ -76,4 +76,51 @@ describe("Security, Argon2id Auth & RBAC enforcement", () => {
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe("VALIDATION_ERROR");
   });
+
+  it("blocks non-super_admin roles from /api/v1/admin/users (403 FORBIDDEN)", async () => {
+    const groupAdminToken = jwt.sign(
+      {
+        id: "507f1f77bcf86cd799439011",
+        email: "groupadmin@rdsgroup.lk",
+        role: "group_admin",
+        assignedBusinessIds: [],
+        assignedProjectIds: [],
+      },
+      env.JWT_ACCESS_SECRET,
+      { expiresIn: "10m" }
+    );
+
+    const res = await request(app)
+      .get("/api/v1/admin/users")
+      .set("Cookie", [`rds_access_token=${groupAdminToken}`]);
+
+    expect(res.status).toBe(403);
+    expect(res.body.error.code).toBe("FORBIDDEN");
+  });
+
+  it("rejects arbitrary/unknown CMS block types on PUT /api/v1/admin/pages (400)", async () => {
+    const adminToken = jwt.sign(
+      {
+        id: "507f1f77bcf86cd799439011",
+        email: "admin@rdsgroup.lk",
+        role: "super_admin",
+        assignedBusinessIds: [],
+        assignedProjectIds: [],
+      },
+      env.JWT_ACCESS_SECRET,
+      { expiresIn: "10m" }
+    );
+
+    const res = await request(app)
+      .put("/api/v1/admin/pages")
+      .set("Cookie", [`rds_access_token=${adminToken}`])
+      .send({
+        title: "Injected",
+        slug: "injected",
+        contentBlocks: [{ id: "1", type: "raw_script", visible: true, order: 0, data: {} }],
+      });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe("VALIDATION_ERROR");
+  });
 });

@@ -4,7 +4,7 @@ import {
   type ProjectStatus,
   type PublicationStatus,
 } from "@rds/shared-types";
-import mongoose, { Schema, type Document, type Types } from "mongoose";
+import mongoose, { Schema, type Document, type Model, type Types } from "mongoose";
 import { seoSubSchema, sourceReferenceSubSchema } from "./common.js";
 
 export interface IProjectMilestone {
@@ -155,8 +155,9 @@ const projectUpdateSchema = new Schema<IProjectUpdate>(
 
 projectUpdateSchema.index({ projectId: 1, publicationStatus: 1, date: -1 });
 
-export const ProjectModel =
-  mongoose.models.Project ?? mongoose.model<IProject>("Project", projectSchema);
-export const ProjectUpdateModel =
-  mongoose.models.ProjectUpdate ??
+export const ProjectModel: Model<IProject> =
+  (mongoose.models.Project as Model<IProject> | undefined) ??
+  mongoose.model<IProject>("Project", projectSchema);
+export const ProjectUpdateModel: Model<IProjectUpdate> =
+  (mongoose.models.ProjectUpdate as Model<IProjectUpdate> | undefined) ??
   mongoose.model<IProjectUpdate>("ProjectUpdate", projectUpdateSchema);

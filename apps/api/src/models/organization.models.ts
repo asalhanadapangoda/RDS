@@ -1,5 +1,5 @@
 import { PUBLICATION_STATUSES, type PublicationStatus } from "@rds/shared-types";
-import mongoose, { Schema, type Document, type Types } from "mongoose";
+import mongoose, { Schema, type Document, type Model, type Types } from "mongoose";
 import { cmsBlockSubSchema, seoSubSchema } from "./common.js";
 
 export interface IBusiness extends Document {
@@ -238,17 +238,24 @@ const teamMemberSchema = new Schema<ITeamMember>(
   { timestamps: true, collection: "teamMembers" }
 );
 
-export const BusinessModel =
-  mongoose.models.Business ?? mongoose.model<IBusiness>("Business", businessSchema);
-export const CorePillarModel =
-  mongoose.models.CorePillar ?? mongoose.model<ICorePillar>("CorePillar", corePillarSchema);
-export const ServiceModel =
-  mongoose.models.Service ?? mongoose.model<IService>("Service", serviceSchema);
-export const IndustryModel =
-  mongoose.models.Industry ?? mongoose.model<IIndustry>("Industry", industrySchema);
-export const ClientModel =
-  mongoose.models.Client ?? mongoose.model<IClient>("Client", clientSchema);
-export const CoreValueModel =
-  mongoose.models.CoreValue ?? mongoose.model<ICoreValue>("CoreValue", coreValueSchema);
-export const TeamMemberModel =
-  mongoose.models.TeamMember ?? mongoose.model<ITeamMember>("TeamMember", teamMemberSchema);
+export const BusinessModel: Model<IBusiness> =
+  (mongoose.models.Business as Model<IBusiness> | undefined) ??
+  mongoose.model<IBusiness>("Business", businessSchema);
+export const CorePillarModel: Model<ICorePillar> =
+  (mongoose.models.CorePillar as Model<ICorePillar> | undefined) ??
+  mongoose.model<ICorePillar>("CorePillar", corePillarSchema);
+export const ServiceModel: Model<IService> =
+  (mongoose.models.Service as Model<IService> | undefined) ??
+  mongoose.model<IService>("Service", serviceSchema);
+export const IndustryModel: Model<IIndustry> =
+  (mongoose.models.Industry as Model<IIndustry> | undefined) ??
+  mongoose.model<IIndustry>("Industry", industrySchema);
+export const ClientModel: Model<IClient> =
+  (mongoose.models.Client as Model<IClient> | undefined) ??
+  mongoose.model<IClient>("Client", clientSchema);
+export const CoreValueModel: Model<ICoreValue> =
+  (mongoose.models.CoreValue as Model<ICoreValue> | undefined) ??
+  mongoose.model<ICoreValue>("CoreValue", coreValueSchema);
+export const TeamMemberModel: Model<ITeamMember> =
+  (mongoose.models.TeamMember as Model<ITeamMember> | undefined) ??
+  mongoose.model<ITeamMember>("TeamMember", teamMemberSchema);
