@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getPublicProjects } from "@/lib/public-data";
 
 const STATIC_ROUTES = [
   "",
@@ -36,14 +37,24 @@ const STATIC_ROUTES = [
   "/terms-and-conditions",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const now = new Date();
+  const projects = await getPublicProjects("?limit=100");
 
-  return STATIC_ROUTES.map((route) => ({
+  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${siteUrl}${route}`,
     lastModified: now,
     changeFrequency: route === "" || route.startsWith("/projects") ? "weekly" : "monthly",
     priority: route === "" ? 1.0 : route.startsWith("/core-pillars") ? 0.9 : 0.7,
   }));
+
+  const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({
+    url: `${siteUrl}/projects/${project.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticEntries, ...projectEntries];
 }

@@ -1,7 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+
+const SteelFrame3DCanvas = dynamic(
+  () => import("./SteelFrame3DCanvas").then((mod) => mod.SteelFrame3DCanvas),
+  { ssr: false }
+);
 
 const STAGES = [
   { step: "01", title: "Client Consultation & Site Inspection", detail: "Understanding operational loads, clear-span requirements, site topography, and schedules." },
@@ -16,6 +22,7 @@ const STAGES = [
 
 export function ConceptToHandoverProcess() {
   const [active, setActive] = useState(0);
+  const [mode, setMode] = useState<"2d" | "3d">("2d");
   const current = STAGES[active] ?? STAGES[0];
 
   return (
@@ -43,15 +50,35 @@ export function ConceptToHandoverProcess() {
         ))}
       </div>
 
-      {/* Progressive Architectural Steel Frame Blueprint */}
+      {/* Progressive Architectural Steel Frame Blueprint / Interactive 3D */}
       <div className="border border-rds-silver/20 bg-rds-graphite p-8 lg:col-span-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-rds-gold">
-          Stage {current.step} of 08
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-rds-gold">
+            Stage {current.step} of 08
+          </p>
+          <div className="inline-flex border border-rds-silver/30 text-[11px] font-semibold uppercase">
+            <button
+              type="button"
+              onClick={() => setMode("2d")}
+              className={cn("px-2.5 py-1", mode === "2d" ? "bg-rds-gold text-rds-carbon" : "text-rds-silver")}
+            >
+              2D Blueprint
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("3d")}
+              className={cn("px-2.5 py-1", mode === "3d" ? "bg-rds-gold text-rds-carbon" : "text-rds-silver")}
+            >
+              3D Orbit
+            </button>
+          </div>
+        </div>
         <h3 className="mt-2 font-heading text-2xl font-semibold text-white">{current.title}</h3>
         <p className="mt-3 text-sm leading-relaxed text-rds-silver">{current.detail}</p>
 
-        {/* Lightweight SVG progressive steel structure (accessible, zero 3D JS overhead) */}
+        {mode === "3d" ? (
+          <SteelFrame3DCanvas stageIndex={active} />
+        ) : (
         <svg
           viewBox="0 0 360 180"
           role="img"
@@ -88,6 +115,7 @@ export function ConceptToHandoverProcess() {
             />
           )}
         </svg>
+        )}
       </div>
     </div>
   );

@@ -29,7 +29,7 @@ async function syncDriveCovers(): Promise<void> {
   let synced = 0;
 
   try {
-    const projects = await ProjectModel.find({ driveProjectSlug: { $exists: true, $ne: null } });
+    const projects = await ProjectModel.find();
 
     for (const proj of projects) {
       if (!proj.driveProjectSlug) continue;

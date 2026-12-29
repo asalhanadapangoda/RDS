@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import {
   FALLBACK_PROJECTS,
   getPublicProjectBySlug,
@@ -43,6 +44,13 @@ export default async function ProjectDetailPage({
 
   return (
     <div>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+          { name: project.title, path: `/projects/${project.slug}` },
+        ]}
+      />
       <section className="bg-rds-carbon py-20 text-white">
         <div className="container-rds">
           <nav aria-label="Breadcrumb" className="text-xs text-rds-silver">

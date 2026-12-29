@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { PillarExperienceModule } from "@/features/pillars/PillarExperienceModule";
 import {
   FALLBACK_PILLARS,
@@ -62,6 +63,13 @@ export default async function CorePillarDetailPage({
 
   return (
     <div className={isAvelora ? "theme-avelora bg-avelora-ivory text-avelora-walnut" : ""}>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Core Pillars", path: "/core-pillars" },
+          { name: pillar.name, path: `/core-pillars/${pillar.slug}` },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

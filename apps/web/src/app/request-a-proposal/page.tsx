@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { TurnstileWidget } from "@/components/forms/TurnstileWidget";
 import { Button } from "@/components/ui/button";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { FALLBACK_DIVISIONS, FALLBACK_PILLARS } from "@/lib/public-data";
@@ -30,6 +31,7 @@ export default function RequestProposalPage() {
   const [expectedTimeline, setExpectedTimeline] = useState("");
   const [projectDescription, setProjectDescription] = useState("");
   const [privacyConsent, setPrivacyConsent] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | undefined>(undefined);
 
   const [submitting, setSubmitting] = useState(false);
   const [submittedId, setSubmittedId] = useState<string | null>(null);
@@ -54,6 +56,7 @@ export default function RequestProposalPage() {
         expectedTimeline: expectedTimeline || undefined,
         projectDescription,
         privacyConsent: privacyConsent === true ? true : false,
+        ...(turnstileToken ? { turnstileToken } : {}),
       });
       setSubmittedId(res.data.id);
     } catch (err) {
@@ -263,6 +266,8 @@ export default function RequestProposalPage() {
                 details to respond to this proposal request in accordance with the Privacy Policy.
               </span>
             </label>
+
+            <TurnstileWidget onVerify={setTurnstileToken} />
 
             {error && (
               <p role="alert" className="border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-700">
