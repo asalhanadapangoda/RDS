@@ -38,7 +38,7 @@ async function seed(): Promise<void> {
     const doc = await RoleModel.findOneAndUpdate(
       { name: r.name },
       { ...r, permissions: [...ROLE_PERMISSIONS[r.name]] },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: "after" }
     );
     roleMap.set(r.name, doc.id);
   }
@@ -124,7 +124,7 @@ async function seed(): Promise<void> {
   for (const b of businessDefs) {
     const doc = await BusinessModel.findOneAndUpdate({ slug: b.slug }, b, {
       upsert: true,
-      new: true,
+      returnDocument: "after",
     });
     businessMap.set(b.slug, doc.id);
   }
@@ -222,7 +222,7 @@ async function seed(): Promise<void> {
     const doc = await CorePillarModel.findOneAndUpdate(
       { slug: p.slug },
       { ...p, publicationStatus: "published" },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: "after" }
     );
     pillarMap.set(p.slug, doc.id);
   }
@@ -268,7 +268,7 @@ async function seed(): Promise<void> {
     const doc = await IndustryModel.findOneAndUpdate(
       { slug: ind.slug },
       { ...ind, publicationStatus: "published" },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: "after" }
     );
     industryMap.set(ind.slug, doc.id);
   }
@@ -290,7 +290,7 @@ async function seed(): Promise<void> {
   for (const c of clientDefs) {
     const doc = await ClientModel.findOneAndUpdate({ slug: c.slug }, c, {
       upsert: true,
-      new: true,
+      returnDocument: "after",
     });
     clientMap.set(c.slug, doc.id);
   }
@@ -306,7 +306,7 @@ async function seed(): Promise<void> {
     { key: "workshop-area", label: "Fabrication Workshop Area (Thalagala)", value: "14,000 sq.ft", numericValue: 14000, unit: "sq.ft", reportingPeriod: "Corporate Profile (2026)", verificationDate, sourceDocument: "RDS Corporate Profile p.11", displayOrder: 6 },
   ];
   for (const s of stats) {
-    await ExperienceStatModel.findOneAndUpdate({ key: s.key }, s, { upsert: true, new: true });
+    await ExperienceStatModel.findOneAndUpdate({ key: s.key }, s, { upsert: true, returnDocument: "after" });
   }
 
   // 8. Core Values, Leadership, Facilities & Equipment
@@ -322,7 +322,7 @@ async function seed(): Promise<void> {
     await CoreValueModel.findOneAndUpdate(
       { slug: v.slug },
       { ...v, publicationStatus: "published" },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: "after" }
     );
   }
 
@@ -338,7 +338,7 @@ async function seed(): Promise<void> {
       displayOrder: 1,
       publicationStatus: "published",
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   await FacilityModel.findOneAndUpdate(
@@ -352,7 +352,7 @@ async function seed(): Promise<void> {
       processes: ["Cutting", "Drilling", "Welding", "Grinding", "Surface preparation", "Painting"],
       publicationStatus: "published",
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   const equipmentDefs = [
@@ -371,7 +371,7 @@ async function seed(): Promise<void> {
     await EquipmentModel.findOneAndUpdate(
       { name: eq.name },
       { ...eq, publicationStatus: "published" },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: "after" }
     );
   }
 
@@ -391,7 +391,7 @@ async function seed(): Promise<void> {
     await ServiceModel.findOneAndUpdate(
       { slug: svc.slug },
       { ...svc, publicationStatus: "published" },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: "after" }
     );
   }
 
@@ -645,7 +645,7 @@ async function seed(): Promise<void> {
   for (const proj of projectDefs) {
     await ProjectModel.findOneAndUpdate({ slug: proj.slug }, proj, {
       upsert: true,
-      new: true,
+      returnDocument: "after",
     });
   }
 
@@ -667,7 +667,7 @@ async function seed(): Promise<void> {
       defaultSeoDescription:
         "Sri Lanka's integrated steel engineering, pre-engineered buildings, roofing, heavy lifting, civil turnkey construction, and Avelora Interior Solutions group.",
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   await NavigationModel.findOneAndUpdate(
@@ -685,7 +685,7 @@ async function seed(): Promise<void> {
         { label: "Contact Us", href: "/contact", order: 8, visible: true },
       ],
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   logger.info("MongoDB seed completed successfully");

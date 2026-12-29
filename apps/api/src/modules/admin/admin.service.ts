@@ -401,7 +401,9 @@ export async function updateAdminExperienceStat(
   statId: string,
   payload: Record<string, unknown>
 ) {
-  const stat = await ExperienceStatModel.findByIdAndUpdate(statId, payload, { new: true });
+  const stat = await ExperienceStatModel.findByIdAndUpdate(statId, payload, {
+    returnDocument: "after",
+  });
   if (!stat) {
     throw new AppError(404, "NOT_FOUND", "Experience statistic not found");
   }
@@ -422,7 +424,7 @@ export async function upsertAdminPage(req: Request, payload: Record<string, unkn
   const page = await PageModel.findOneAndUpdate(
     { slug: String(payload.slug) },
     { ...payload, updatedBy: req.authUser?.id },
-    { upsert: true, new: true, runValidators: true }
+    { upsert: true, returnDocument: "after", runValidators: true }
   );
 
   if (!page) {

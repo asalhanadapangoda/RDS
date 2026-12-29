@@ -112,9 +112,35 @@ export function createApp(): Express {
     });
   });
 
-  v1Router.use("/auth", authRouter);
-  v1Router.use("/admin", adminRouter);
-  v1Router.use(publicRouter);
+  v1Router.use("/auth", (_req, res, next) => {
+    res.setHeader("Cache-Control", "private, no-store");
+    next();
+  }, authRouter);
+
+  v1Router.use("/admin", (req, res, next) => {
+    res.setHeader("Cache-Control", "private, no-store");
+    const method = req.method.toUpperCase();
+    if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+      const origin = req.header("origin");
+      if (origin && !corsOrigins.includes(origin)) {
+        res.status(403).json({
+          success: false,
+          error: { code: "CSRF_ORIGIN_MISMATCH", message: "Cross-origin state-changing request blocked" },
+          requestId: req.requestId,
+        });
+        return;
+      }
+    }
+    next();
+  }, adminRouter);
+
+  v1Router.use((req, res, next) => {
+    if (req.method === "GET") {
+      res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
+    }
+    next();
+  }, publicRouter);
+
   v1Router.use(inquiryPublicRouter);
 
   app.use("/api/v1", v1Router);

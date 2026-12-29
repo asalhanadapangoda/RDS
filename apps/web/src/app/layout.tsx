@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
+import { PublicShell } from "@/components/layout/PublicShell";
 import "@/styles/globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -78,7 +79,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <main id="main-content">{children}</main>
+        <PublicShell>{children}</PublicShell>
       </body>
     </html>
   );

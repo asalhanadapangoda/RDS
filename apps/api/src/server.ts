@@ -17,6 +17,9 @@ async function bootstrap(): Promise<void> {
   const server = app.listen(env.PORT, () => {
     logger.info({ port: env.PORT, env: env.NODE_ENV }, "RDS Group API listening");
   });
+  server.requestTimeout = 30_000;
+  server.headersTimeout = 15_000;
+  server.keepAliveTimeout = 65_000;
 
   const shutdown = async (signal: string): Promise<void> => {
     logger.info({ signal }, "Graceful shutdown initiated");
