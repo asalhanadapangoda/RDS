@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  ArrowUpRight,
   Building2,
   Clock,
   Mail,
@@ -132,72 +131,6 @@ export default function ContactPage() {
               <span>{email}</span>
             </a>
           </div>
-        </div>
-      </section>
-
-      {/* Quick Contact Channels Strip */}
-      <section className="border-b border-[#E5E3DC] bg-[#F4F3EF] py-12">
-        <div className="container-architectural grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              href: `tel:${phoneE164}`,
-              icon: Phone,
-              label: 'Direct Hotline',
-              value: phone,
-              valueClass: 'tabular-nums-engineering font-heading text-lg font-bold text-[#17191D]',
-              external: false,
-            },
-            {
-              href: `mailto:${email}`,
-              icon: Mail,
-              label: 'Engineering Desk',
-              value: email,
-              valueClass: 'truncate font-heading text-sm font-bold text-[#17191D]',
-              external: false,
-            },
-            {
-              href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rawOfficeAddress)}`,
-              icon: MapPin,
-              label: 'Registered Office',
-              value: 'Werahera, Boralesgamuwa, Sri\u00A0Lanka',
-              valueClass: 'text-sm leading-snug font-semibold text-[#17191D]',
-              external: true,
-            },
-            {
-              href: WORKSHOP_MAP_URL,
-              icon: Building2,
-              label: 'Workshop',
-              value: 'Thalagala, Sri\u00A0Lanka',
-              valueClass: 'text-sm leading-snug font-semibold text-[#17191D]',
-              external: true,
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noreferrer' : undefined}
-                className="group flex flex-col justify-between rounded-2xl border border-[#E5E3DC] bg-white p-6 shadow-[0_14px_34px_-18px_rgba(23,25,29,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-[#253B55]/35 hover:shadow-[0_22px_46px_-18px_rgba(23,25,29,0.2)]"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#253B55]/10 text-[#253B55] transition-colors duration-300 group-hover:bg-[#253B55] group-hover:text-[#D4AF37]">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E3DC] bg-[#FAF9F6] text-[#7E8899] transition-all duration-300 group-hover:border-[#253B55] group-hover:text-[#253B55]">
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </div>
-                <div className="mt-6">
-                  <p className="text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
-                    {item.label}
-                  </p>
-                  <p className={`mt-1.5 ${item.valueClass}`}>{item.value}</p>
-                </div>
-              </a>
-            );
-          })}
         </div>
       </section>
 

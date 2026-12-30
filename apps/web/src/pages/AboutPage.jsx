@@ -287,36 +287,66 @@ export default function AboutPage() {
           {!isStory && !isVision && md ? (
             <ScrollReveal>
               <div className="rounded-3xl border border-[#E5E3DC] bg-white p-8 shadow-[0_18px_46px_-22px_rgba(23,25,29,0.14)] sm:p-11">
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-                  <div className="space-y-4 lg:col-span-4">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-[#F4F3EF] px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
-                      Executive Leadership
-                    </span>
-                    <div className="flex items-center gap-4 pt-1">
-                      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#253B55] font-heading text-lg font-bold text-[#D4AF37]">
-                        {(md.name || 'MD')
-                          .replace(/^Mr\.?\s*/i, '')
-                          .split(' ')
-                          .slice(0, 2)
-                          .map((w) => w[0])
-                          .join('')}
-                      </span>
-                      <div>
-                        <h2 className="font-heading text-xl font-bold text-[#17191D]">{md.name}</h2>
-                        <p className="text-xs font-semibold text-[#253B55]">{md.role}</p>
-                      </div>
+                <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+                  {/* Executive Portrait Frame */}
+                  <div className="lg:col-span-4 xl:col-span-3">
+                    <div className="h-full overflow-hidden rounded-2xl border border-[#E5E3DC] bg-gradient-to-br from-[#17191D] via-[#1F2937] to-[#253B55] p-1.5 shadow-sm">
+                      {md.photo?.secureUrl || md.photo?.url ? (
+                        <img
+                          src={md.photo.secureUrl || md.photo.url}
+                          alt={md.name}
+                          loading="lazy"
+                          className="h-full min-h-[280px] w-full rounded-xl object-cover object-top"
+                        />
+                      ) : (
+                        <div className="flex h-full min-h-[280px] w-full flex-col items-center justify-center rounded-xl bg-gradient-to-b from-[#1E2633] to-[#17191D] px-4 text-center">
+                          <span className="flex h-20 w-20 items-center justify-center rounded-2xl border border-[#D4AF37]/35 bg-[#D4AF37]/12 font-heading text-2xl font-bold text-[#D4AF37]">
+                            {(md.name || 'MD')
+                              .replace(/^Mr\.?\s*/i, '')
+                              .split(' ')
+                              .slice(0, 2)
+                              .map((w) => w[0])
+                              .join('')}
+                          </span>
+                          <p className="mt-4 text-[10px] font-semibold tracking-[0.2em] text-[#CBD3DD]/75 uppercase">
+                            Executive Portrait
+                          </p>
+                        </div>
+                      )}
                     </div>
-                    <p className="text-sm leading-relaxed text-[#5B6470]">{md.bio}</p>
                   </div>
 
-                  <div className="relative rounded-2xl border border-[#ECE4CE] bg-gradient-to-br from-[#FEFDF9] to-[#F7F2E4] p-7 lg:col-span-8 sm:p-9">
-                    <Quote className="h-8 w-8 text-[#D4AF37]/50" />
-                    <p className="mt-3 text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
-                      Managing Director&apos;s Message
-                    </p>
-                    <blockquote className="mt-3 font-heading text-xl leading-relaxed font-semibold text-[#17191D] sm:text-2xl">
-                      &ldquo;{md.messageQuote}&rdquo;
-                    </blockquote>
+                  {/* Executive Profile & Message */}
+                  <div className="flex flex-col justify-between gap-6 lg:col-span-8 xl:col-span-9">
+                    <div className="space-y-3">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-[#F4F3EF] px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
+                        Executive Leadership
+                      </span>
+                      <div className="border-b border-[#ECEAE4] pb-4">
+                        <h2 className="font-heading text-2xl leading-tight font-extrabold tracking-tight text-[#17191D] sm:text-3xl">
+                          {md.name}
+                        </h2>
+                        <p className="mt-1.5 text-sm font-bold tracking-wide text-[#8C6D14]">
+                          {md.role}
+                        </p>
+                        <p className="mt-1 text-xs font-semibold text-[#253B55]">
+                          RDS Group of Companies
+                        </p>
+                      </div>
+                      <p className="text-sm leading-relaxed text-[#4C5562] sm:text-base">
+                        {md.bio}
+                      </p>
+                    </div>
+
+                    <div className="relative rounded-2xl border border-[#ECE4CE] bg-gradient-to-br from-[#FEFDF9] to-[#F7F2E4] p-6 sm:p-8">
+                      <Quote className="h-7 w-7 text-[#D4AF37]/50" />
+                      <p className="mt-2.5 text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
+                        Managing Director&apos;s Message
+                      </p>
+                      <blockquote className="mt-2.5 font-heading text-lg leading-relaxed font-semibold text-[#17191D] sm:text-xl">
+                        &ldquo;{md.messageQuote}&rdquo;
+                      </blockquote>
+                    </div>
                   </div>
                 </div>
               </div>
