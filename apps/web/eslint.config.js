@@ -24,7 +24,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['vite.config.js', 'eslint.config.js', 'scripts/**/*.js'],
+    files: ['vite.config.js', 'eslint.config.js', 'playwright.config.js', 'scripts/**/*.js', 'e2e/**/*.js'],
     extends: [js.configs.recommended],
     languageOptions: {
       ecmaVersion: 'latest',

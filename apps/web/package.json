@@ -6,7 +6,7 @@
   "description": "RDS Group Public Corporate Website, Avelora Interior Solutions & Integrated Lazy-Loaded Admin CMS",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.js",
     "lint": "eslint .",
     "test": "vitest run",
     "preview": "vite preview"

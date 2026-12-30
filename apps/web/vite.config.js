@@ -4,6 +4,9 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  esbuild: {
+    jsx: 'automatic',
+  },
   server: {
     port: 5173,
     proxy: {
@@ -35,5 +38,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
+    setupFiles: ['./src/test-setup.js'],
+    exclude: ['e2e/**', 'node_modules/**'],
   },
 });

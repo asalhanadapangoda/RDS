@@ -65,15 +65,11 @@ export const publicEnquirySchema = z.object({
     .min(7, 'Please provide a valid phone number')
     .max(30)
     .regex(/^[+\d\s\-()]+$/, 'Phone contains invalid characters'),
-  country: z.string().trim().min(2, 'Country is required').max(80).default('Sri Lanka'),
-  businessUnitSlug: z.string().trim().min(2, 'Please select a business unit').max(80),
-  serviceCategory: z.string().trim().min(2, 'Please select a service category').max(120),
+  country: z.string().trim().max(80).optional().default('Sri Lanka'),
+  businessUnitSlug: z.string().trim().max(80).optional().default('rds-building-constructors'),
+  serviceCategory: z.string().trim().max(120).optional().default('General Enquiry'),
   projectLocation: z.string().trim().min(2, 'Project location is required').max(160),
-  projectDescription: z
-    .string()
-    .trim()
-    .min(15, 'Please provide at least 15 characters describing your project')
-    .max(4000),
+  projectDescription: z.string().trim().max(4000).optional().default(''),
   estimatedSize: z.string().trim().max(120).optional().default(''),
   sourcePage: z.string().trim().max(200).optional().default(''),
   website: z.string().max(0, 'Invalid submission').optional().default(''), // Honeypot

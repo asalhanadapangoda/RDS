@@ -14,6 +14,12 @@
     "seed": "node src/scripts/seed.js",
     "sync:media": "node src/scripts/sync-drive-media.js"
   },
+  "config": {
+    "mongodbMemoryServer": {
+      "version": "7.0.24",
+      "downloadDir": "../../node_modules/.cache/mongodb-memory-server"
+    }
+  },
   "dependencies": {
     "@rds/shared": "workspace:*",
     "bcryptjs": "^3.0.3",

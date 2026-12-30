@@ -2,6 +2,7 @@ packages:
   - 'apps/api'
   - 'apps/web'
   - 'packages/*'
+verifyDepsBeforeRun: false
 allowBuilds:
   '@scarf/scarf': false
   esbuild: true

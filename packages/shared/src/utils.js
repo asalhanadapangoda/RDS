@@ -36,7 +36,7 @@ export function buildOrganizationJsonLd(siteUrl, settings = {}) {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: settings.siteName || 'RDS Group of Companies',
-    legalName: 'RDS Building Constructors (Pvt) Ltd',
+    legalName: 'RDS Building Constructors',
     url: siteUrl,
     telephone: settings.phoneE164 || '+94772177729',
     email: settings.email || 'rdsconstructionpvt@gmail.com',
@@ -47,7 +47,7 @@ export function buildOrganizationJsonLd(siteUrl, settings = {}) {
       addressCountry: 'LK',
     },
     subOrganization: [
-      { '@type': 'Organization', name: 'RDS Building Constructors (Pvt) Ltd' },
+      { '@type': 'Organization', name: 'RDS Building Constructors' },
       { '@type': 'Organization', name: 'RDS Roofing' },
       { '@type': 'Organization', name: 'RDS Heavy Solutions' },
       { '@type': 'Organization', name: 'Avelora Interior Solutions' },
@@ -100,7 +100,7 @@ export function buildProjectJsonLd(siteUrl, project = {}) {
       : undefined,
     creator: {
       '@type': 'Organization',
-      name: project.company?.name || 'RDS Building Constructors (Pvt) Ltd',
+      name: project.company?.name || 'RDS Building Constructors',
     },
     image: project.coverMedia?.secureUrl || undefined,
   };

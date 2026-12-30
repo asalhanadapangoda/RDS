@@ -1,0 +1,259 @@
+import { Link, useParams } from 'react-router-dom';
+import { ArrowUpRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
+import ArchitecturalMediaFrame from '../components/media/ArchitecturalMediaFrame.jsx';
+import SeoHead from '../components/seo/SeoHead.jsx';
+import Button from '../components/ui/Button.jsx';
+import { useCompanies, useCompany } from '../lib/queries.js';
+
+export default function GroupPage() {
+  const { slug } = useParams();
+  const { data: companies = [] } = useCompanies();
+  const { data: businessDetail } = useCompany(slug);
+
+  if (slug && businessDetail) {
+    return (
+      <>
+        <SeoHead
+          title={`${businessDetail.name} | RDS Group`}
+          description={businessDetail.shortDescription}
+          path={`/businesses/${businessDetail.slug}`}
+        />
+
+        <section className="bg-architectural-grid-dark bg-[#17191D] py-20 text-white">
+          <div className="container-architectural space-y-5">
+            <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase">
+              <Link to="/our-group" className="hover:underline">
+                RDS Group Companies
+              </Link>
+              <span>/</span>
+              <span>Business Unit</span>
+            </div>
+            <h1 className="max-w-3xl font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl">
+              {businessDetail.name}
+            </h1>
+            <p className="max-w-2xl text-base leading-relaxed text-[#A7ADB4] sm:text-lg">
+              {businessDetail.tagline || businessDetail.shortDescription}
+            </p>
+          </div>
+        </section>
+
+        <section className="section-spacing bg-white">
+          <div className="container-architectural space-y-14">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+              <div className="space-y-5 lg:col-span-7">
+                <h2 className="font-heading text-3xl font-semibold text-[#17191D]">
+                  Division Overview
+                </h2>
+                <p className="text-base leading-relaxed text-[#3E4652]">
+                  {businessDetail.overview || businessDetail.shortDescription}
+                </p>
+
+                {businessDetail.coreValues?.length ? (
+                  <div className="grid grid-cols-2 gap-3 pt-3 sm:grid-cols-3">
+                    {businessDetail.coreValues.map((val) => (
+                      <div
+                        key={val}
+                        className="flex items-center gap-2 border border-[#DDDBD4] bg-[#F4F3EF] px-4 py-3 text-xs font-semibold text-[#17191D]"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#253B55]" />
+                        <span>{val}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="border border-[#DDDBD4] bg-[#F4F3EF] p-8 lg:col-span-5">
+                <p className="text-xs font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
+                  Division Contact
+                </p>
+                <ul className="mt-5 space-y-3 text-sm text-[#3E4652]">
+                  {businessDetail.contact?.address ? (
+                    <li className="flex items-start gap-2.5">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#253B55]" />
+                      <span>{businessDetail.contact.address}</span>
+                    </li>
+                  ) : null}
+                  {businessDetail.contact?.phones?.length ? (
+                    <li className="flex items-center gap-2.5">
+                      <Phone className="h-4 w-4 shrink-0 text-[#253B55]" />
+                      <span className="font-semibold text-[#17191D]">
+                        {businessDetail.contact.phones.join(' / ')}
+                      </span>
+                    </li>
+                  ) : null}
+                  {businessDetail.contact?.email ? (
+                    <li className="flex items-center gap-2.5">
+                      <Mail className="h-4 w-4 shrink-0 text-[#253B55]" />
+                      <span className="font-semibold text-[#17191D]">
+                        {businessDetail.contact.email}
+                      </span>
+                    </li>
+                  ) : null}
+                </ul>
+                <div className="mt-6">
+                  <Button to="/contact" withArrow className="w-full">
+                    Enquire With This Division
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {businessDetail.services?.length ? (
+              <div className="space-y-6">
+                <h2 className="font-heading text-2xl font-semibold text-[#17191D]">
+                  Core Services
+                </h2>
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  {businessDetail.services.map((svc) => (
+                    <Link
+                      key={svc.slug}
+                      to={svc.pillarNumber ? `/core-pillars/${svc.slug}` : '/contact'}
+                      className="group border border-[#DDDBD4] bg-[#F4F3EF] p-6 transition hover:border-[#253B55] hover:bg-white"
+                    >
+                      <h3 className="font-heading text-lg font-semibold text-[#17191D] group-hover:text-[#253B55]">
+                        {svc.title}
+                      </h3>
+                      <p className="mt-2 text-sm text-[#5B6470]">{svc.summary}</p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {businessDetail.featuredProjects?.length ? (
+              <div className="space-y-6">
+                <div className="flex items-end justify-between">
+                  <h2 className="font-heading text-2xl font-semibold text-[#17191D]">
+                    Division Portfolio
+                  </h2>
+                  <Link
+                    to={`/projects?company=${businessDetail.slug}`}
+                    className="text-xs font-semibold tracking-[0.14em] text-[#253B55] uppercase hover:underline"
+                  >
+                    Filter All &rarr;
+                  </Link>
+                </div>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                  {businessDetail.featuredProjects.map((proj) => (
+                    <Link
+                      key={proj.slug}
+                      to={`/projects/${proj.slug}`}
+                      className="group border border-[#DDDBD4] bg-white transition hover:border-[#253B55]"
+                    >
+                      <ArchitecturalMediaFrame
+                        media={proj.coverMedia}
+                        title={proj.title}
+                        subtitle={proj.location}
+                        badge={proj.projectState}
+                        aspect="aspect-[16/10]"
+                      />
+                      <div className="p-5">
+                        <h3 className="font-heading text-base font-semibold text-[#17191D] group-hover:text-[#253B55]">
+                          {proj.title}
+                        </h3>
+                        <p className="mt-1 text-xs text-[#5B6470]">{proj.location}</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </section>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <SeoHead
+        title="Our Group Companies | RDS Group Ecosystem"
+        description="Explore all four specialist businesses under RDS Group: RDS Building Constructors, RDS Roofing, RDS Heavy Solutions, and Avelora Interior Solutions."
+        path="/our-group"
+      />
+
+      <section className="bg-architectural-grid-dark bg-[#17191D] py-20 text-white">
+        <div className="container-architectural space-y-5">
+          <p className="text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
+            RDS Group of Companies
+          </p>
+          <h1 className="max-w-3xl font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Four Specialist Businesses. One Integrated Group.
+          </h1>
+          <p className="max-w-2xl text-base leading-relaxed text-[#A7ADB4] sm:text-lg">
+            Each division brings dedicated technical mastery and operational leadership while
+            sharing RDS Group&apos;s commitment to engineering quality and client trust.
+          </p>
+        </div>
+      </section>
+
+      <section className="section-spacing bg-white">
+        <div className="container-architectural space-y-8">
+          {companies.map((unit, idx) => {
+            const isAvelora = unit.slug === 'avelora';
+            return (
+              <div
+                key={unit.slug}
+                className={`grid grid-cols-1 border lg:grid-cols-12 ${
+                  isAvelora
+                    ? 'border-[#D8CEC0] bg-[#F7F3EC]'
+                    : 'border-[#DDDBD4] bg-[#F4F3EF]'
+                }`}
+              >
+                <div className="flex flex-col justify-between p-8 sm:p-10 lg:col-span-7">
+                  <div className="space-y-4">
+                    <span
+                      className={`tabular-nums-engineering text-xs font-semibold tracking-[0.18em] uppercase ${
+                        isAvelora ? 'text-[#7D5E22]' : 'text-[#8C6D14]'
+                      }`}
+                    >
+                      0{idx + 1} · {isAvelora ? 'Interior Architecture Division' : 'Engineering Division'}
+                    </span>
+                    <h2
+                      className={`font-heading text-3xl font-semibold ${
+                        isAvelora ? 'text-[#261E19]' : 'text-[#17191D]'
+                      }`}
+                    >
+                      {unit.name}
+                    </h2>
+                    <p
+                      className={`text-base leading-relaxed ${
+                        isAvelora ? 'text-[#3C312A]' : 'text-[#3E4652]'
+                      }`}
+                    >
+                      {unit.shortDescription}
+                    </p>
+                  </div>
+                  <div className="mt-8">
+                    <Link
+                      to={`/businesses/${unit.slug}`}
+                      className={`inline-flex items-center gap-2 rounded-xl px-6 py-3 font-heading text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 ${
+                        isAvelora
+                          ? 'bg-[#6E4F3A] hover:bg-[#583E2C]'
+                          : 'bg-[#253B55] hover:bg-[#1D2F45]'
+                      }`}
+                    >
+                      <span>{isAvelora ? 'Explore Avelora Studio' : 'Explore Business Unit'}</span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </div>
+                <div className="lg:col-span-5">
+                  <ArchitecturalMediaFrame
+                    media={unit.heroMedia}
+                    variant={isAvelora ? 'avelora' : 'rds'}
+                    title={unit.name}
+                    subtitle={unit.tagline}
+                    badge={isAvelora ? 'Interior Design' : 'RDS Engineering'}
+                    aspect="h-full min-h-[260px]"
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </>
+  );
+}
