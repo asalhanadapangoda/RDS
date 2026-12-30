@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Building2, FileDown, Mail, MapPin, Phone } from 'lucide-react';
+import { Building2, Mail, MapPin, Phone } from 'lucide-react';
 import { useSiteSettings } from '../../lib/queries.js';
 import BrandLogo from '../ui/BrandLogo.jsx';
 
@@ -52,26 +52,6 @@ export default function SiteFooter({ isAvelora = false }) {
                   </Link>
                 </li>
               ))}
-              <li className="pt-1">
-                <a
-                  href={
-                    isAvelora
-                      ? '/downloads/avelora-interior-solutions-profile.pdf'
-                      : '/downloads/rds-group-company-profile.pdf'
-                  }
-                  download={
-                    isAvelora
-                      ? 'Avelora-Interior-Solutions-Profile.pdf'
-                      : 'RDS-Group-Company-Profile.pdf'
-                  }
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-white/90 transition hover:text-[#D4AF37]"
-                >
-                  <FileDown className="h-3.5 w-3.5 text-[#D4AF37]" />
-                  <span>{isAvelora ? 'Avelora Profile (PDF)' : 'Company Profile (PDF)'}</span>
-                </a>
-              </li>
             </ul>
           </div>
 
