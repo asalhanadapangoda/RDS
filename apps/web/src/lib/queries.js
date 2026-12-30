@@ -190,10 +190,25 @@ export function useProjects(params = {}) {
       try {
         const res = await apiClient.get('/projects', { params });
         if (res?.data?.success) {
-          return {
-            items: (res.data.data || []).map(normalizeProject),
-            meta: res.data.meta,
-          };
+          let items = (res.data.data || []).map(normalizeProject);
+          const hasUserFilter = Boolean(
+            params.search || params.category || params.company || params.location || params.projectState
+          );
+          if (!hasUserFilter && !params.featured && Number(params.page || 1) === 1) {
+            const existingSlugs = new Set(items.map((p) => p.slug));
+            const missing = FALLBACK_PROJECTS.filter((p) => !existingSlugs.has(p.slug));
+            if (missing.length > 0) {
+              items = [...items, ...missing];
+            }
+          }
+          if (items.length > 0 || hasUserFilter) {
+            return {
+              items,
+              meta: res.data.meta
+                ? { ...res.data.meta, total: Math.max(res.data.meta.total || 0, items.length) }
+                : { page: 1, limit: items.length, total: items.length, totalPages: 1 },
+            };
+          }
         }
       } catch {
         // Fallback filter
