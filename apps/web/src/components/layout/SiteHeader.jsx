@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, Phone, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import BrandLogo from '../ui/BrandLogo.jsx';
 
 const SERVICE_LINKS = [
@@ -234,17 +234,10 @@ export default function SiteHeader({ isAvelora = false }) {
               </Link>
             ))}
 
-            <div className="flex items-center justify-between gap-4 pt-2">
-              <a
-                href="tel:+94772177729"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#253B55]"
-              >
-                <Phone className="h-4 w-4 text-[#8C6D14]" />
-                <span>077 2177729</span>
-              </a>
+            <div className="pt-2">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center rounded-xl bg-[#D4AF37] px-5 py-2 text-xs font-semibold text-[#17191D]"
+                className="inline-flex w-full items-center justify-center rounded-xl bg-[#D4AF37] px-5 py-3 text-sm font-semibold text-[#17191D] transition hover:bg-[#C49E29]"
               >
                 Contact
               </Link>

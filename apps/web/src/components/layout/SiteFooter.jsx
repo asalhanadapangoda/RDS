@@ -77,7 +77,7 @@ export default function SiteFooter({ isAvelora = false }) {
                 </Link>
               </li>
               <li>
-                <Link to="/businesses/avelora" className="font-medium text-[#E8D5A8] transition hover:text-white">
+                <Link to="/businesses/avelora" className="transition hover:text-white">
                   Avelora Interior Solutions
                 </Link>
               </li>
