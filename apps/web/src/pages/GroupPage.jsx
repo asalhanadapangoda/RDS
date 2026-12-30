@@ -45,23 +45,23 @@ export default function GroupPage() {
           </div>
         </section>
 
-        <section className="section-spacing bg-white">
-          <div className="container-architectural space-y-14">
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-              <div className="space-y-5 lg:col-span-7">
-                <h2 className="font-heading text-3xl font-semibold text-[#17191D]">
+        <section className="section-spacing bg-[#F4F3EF]">
+          <div className="container-architectural space-y-12">
+            <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12">
+              <div className="space-y-5 rounded-3xl border border-[#E5E3DC] bg-white p-8 shadow-[0_18px_46px_-22px_rgba(23,25,29,0.14)] sm:p-10 lg:col-span-7">
+                <h2 className="font-heading text-2xl font-bold tracking-tight text-[#17191D] sm:text-3xl">
                   Division Overview
                 </h2>
-                <p className="text-base leading-relaxed text-[#3E4652]">
+                <p className="text-base leading-relaxed text-[#4C5562]">
                   {businessDetail.overview || businessDetail.shortDescription}
                 </p>
 
                 {businessDetail.coreValues?.length ? (
-                  <div className="grid grid-cols-2 gap-3 pt-3 sm:grid-cols-3">
+                  <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
                     {businessDetail.coreValues.map((val) => (
                       <div
                         key={val}
-                        className="flex items-center gap-2 border border-[#DDDBD4] bg-[#F4F3EF] px-4 py-3 text-xs font-semibold text-[#17191D]"
+                        className="flex items-center gap-2.5 rounded-xl border border-[#ECEAE4] bg-[#FAF9F6] px-4 py-3 text-xs font-semibold text-[#17191D]"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#253B55]" />
                         <span>{val}</span>
@@ -71,35 +71,45 @@ export default function GroupPage() {
                 ) : null}
               </div>
 
-              <div className="border border-[#DDDBD4] bg-[#F4F3EF] p-8 lg:col-span-5">
-                <p className="text-xs font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
-                  Division Contact
-                </p>
-                <ul className="mt-5 space-y-3 text-sm text-[#3E4652]">
-                  {businessDetail.contact?.address ? (
-                    <li className="flex items-start gap-2.5">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#253B55]" />
-                      <span>{businessDetail.contact.address}</span>
-                    </li>
-                  ) : null}
-                  {businessDetail.contact?.phones?.length ? (
-                    <li className="flex items-center gap-2.5">
-                      <Phone className="h-4 w-4 shrink-0 text-[#253B55]" />
-                      <span className="font-semibold text-[#17191D]">
-                        {businessDetail.contact.phones.join(' / ')}
-                      </span>
-                    </li>
-                  ) : null}
-                  {businessDetail.contact?.email ? (
-                    <li className="flex items-center gap-2.5">
-                      <Mail className="h-4 w-4 shrink-0 text-[#253B55]" />
-                      <span className="font-semibold text-[#17191D]">
-                        {businessDetail.contact.email}
-                      </span>
-                    </li>
-                  ) : null}
-                </ul>
-                <div className="mt-6">
+              <div className="flex flex-col justify-between rounded-3xl border border-[#DCE4F2] bg-gradient-to-br from-white via-[#FAFCFF] to-[#EEF3FB] p-8 shadow-[0_18px_46px_-22px_rgba(23,25,29,0.14)] sm:p-10 lg:col-span-5">
+                <div>
+                  <p className="text-xs font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
+                    Division Contact
+                  </p>
+                  <ul className="mt-6 space-y-4 text-sm text-[#4C5562]">
+                    {businessDetail.contact?.address ? (
+                      <li className="flex items-start gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#253B55]/10 text-[#253B55]">
+                          <MapPin className="h-4 w-4" />
+                        </span>
+                        <span className="pt-1 leading-relaxed">
+                          {businessDetail.contact.address}
+                        </span>
+                      </li>
+                    ) : null}
+                    {businessDetail.contact?.phones?.length ? (
+                      <li className="flex items-center gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#253B55]/10 text-[#253B55]">
+                          <Phone className="h-4 w-4" />
+                        </span>
+                        <span className="tabular-nums-engineering font-semibold text-[#17191D]">
+                          {businessDetail.contact.phones.join(' / ')}
+                        </span>
+                      </li>
+                    ) : null}
+                    {businessDetail.contact?.email ? (
+                      <li className="flex items-center gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#253B55]/10 text-[#253B55]">
+                          <Mail className="h-4 w-4" />
+                        </span>
+                        <span className="truncate font-semibold text-[#17191D]">
+                          {businessDetail.contact.email}
+                        </span>
+                      </li>
+                    ) : null}
+                  </ul>
+                </div>
+                <div className="mt-8">
                   <Button to="/contact" withArrow className="w-full">
                     Enquire With This Division
                   </Button>
@@ -109,7 +119,7 @@ export default function GroupPage() {
 
             {businessDetail.services?.length ? (
               <div className="space-y-6">
-                <h2 className="font-heading text-2xl font-semibold text-[#17191D]">
+                <h2 className="font-heading text-2xl font-bold tracking-tight text-[#17191D]">
                   Core Services
                 </h2>
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -117,12 +127,12 @@ export default function GroupPage() {
                     <Link
                       key={svc.slug}
                       to={svc.pillarNumber ? `/services/${svc.slug}` : '/contact'}
-                      className="group border border-[#DDDBD4] bg-[#F4F3EF] p-6 transition hover:border-[#253B55] hover:bg-white"
+                      className="group rounded-2xl border border-[#E5E3DC] bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#253B55]/35 hover:shadow-md"
                     >
-                      <h3 className="font-heading text-lg font-semibold text-[#17191D] group-hover:text-[#253B55]">
+                      <h3 className="font-heading text-lg font-bold text-[#17191D] transition-colors group-hover:text-[#253B55]">
                         {svc.title}
                       </h3>
-                      <p className="mt-2 text-sm text-[#5B6470]">{svc.summary}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-[#5B6470]">{svc.summary}</p>
                     </Link>
                   ))}
                 </div>
@@ -132,7 +142,7 @@ export default function GroupPage() {
             {businessDetail.featuredProjects?.length ? (
               <div className="space-y-6">
                 <div className="flex items-end justify-between">
-                  <h2 className="font-heading text-2xl font-semibold text-[#17191D]">
+                  <h2 className="font-heading text-2xl font-bold tracking-tight text-[#17191D]">
                     Division Portfolio
                   </h2>
                   <Link
@@ -147,17 +157,17 @@ export default function GroupPage() {
                     <Link
                       key={proj.slug}
                       to={`/projects/${proj.slug}`}
-                      className="group border border-[#DDDBD4] bg-white transition hover:border-[#253B55]"
+                      className="group overflow-hidden rounded-2xl border border-[#E5E3DC] bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#253B55]/35 hover:shadow-lg"
                     >
                       <ArchitecturalMediaFrame
                         media={proj.coverMedia}
                         title={proj.title}
                         subtitle={proj.location}
                         badge={proj.projectState}
-                        aspect="aspect-[16/10]"
+                        aspect="h-[210px] sm:h-[230px]"
                       />
                       <div className="p-5">
-                        <h3 className="font-heading text-base font-semibold text-[#17191D] group-hover:text-[#253B55]">
+                        <h3 className="font-heading text-base font-bold text-[#17191D] transition-colors group-hover:text-[#253B55]">
                           {proj.title}
                         </h3>
                         <p className="mt-1 text-xs text-[#5B6470]">{proj.location}</p>
@@ -205,14 +215,14 @@ export default function GroupPage() {
         </div>
       </section>
 
-      <section className="section-spacing bg-white">
+      <section className="section-spacing bg-[#F4F3EF]">
         <div className="container-architectural space-y-8">
           {companies.map((unit, idx) => {
             const isAvelora = unit.slug === 'avelora';
             return (
               <div
                 key={unit.slug}
-                className={`grid grid-cols-1 overflow-hidden rounded-3xl border shadow-[0_18px_46px_-22px_rgba(23,25,29,0.14)] lg:grid-cols-12 ${
+                className={`grid grid-cols-1 overflow-hidden rounded-3xl border shadow-[0_18px_46px_-22px_rgba(23,25,29,0.14)] transition-all duration-300 hover:shadow-[0_24px_56px_-22px_rgba(23,25,29,0.2)] lg:grid-cols-12 ${
                   isAvelora
                     ? 'border-[#D8CEC0] bg-[#F7F3EC]'
                     : 'border-[#E5E3DC] bg-white'
@@ -228,7 +238,7 @@ export default function GroupPage() {
                       0{idx + 1} · {isAvelora ? 'Interior Architecture Division' : 'Engineering Division'}
                     </span>
                     <h2
-                      className={`font-heading text-3xl font-semibold ${
+                      className={`font-heading text-3xl font-bold tracking-tight ${
                         isAvelora ? 'text-[#261E19]' : 'text-[#17191D]'
                       }`}
                     >
@@ -236,7 +246,7 @@ export default function GroupPage() {
                     </h2>
                     <p
                       className={`text-base leading-relaxed ${
-                        isAvelora ? 'text-[#3C312A]' : 'text-[#3E4652]'
+                        isAvelora ? 'text-[#3C312A]' : 'text-[#4C5562]'
                       }`}
                     >
                       {unit.shortDescription}

@@ -87,13 +87,21 @@ export default function AveloraPage() {
 
       {/* Avelora Warm Luxury Studio Hero */}
       <section className="page-subhero border-b border-[#463A32] bg-[#261E19] text-[#FCFBF8]">
-        <div className="container-architectural space-y-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#6E4F3A]/35 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-[#B8924A]/15 blur-3xl"
+        />
+        <div className="container-architectural relative z-10 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-[#B8924A] uppercase">
-              <span className="h-[1px] w-10 bg-[#B8924A]" />
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#B8924A]/35 bg-[#B8924A]/10 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#D8B46C] uppercase backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B8924A]" />
               <span>Avelora Interior Solutions</span>
             </div>
-            <div className="inline-flex items-center gap-2 rounded-[2px] bg-[#F7F3EC] px-3 py-1.5">
+            <div className="inline-flex items-center gap-2 rounded-xl bg-[#F7F3EC] px-3.5 py-1.5 shadow-sm">
               <img
                 src="/media/logos/avelora-logo.png"
                 alt="Avelora Official Emblem"
@@ -103,7 +111,7 @@ export default function AveloraPage() {
               />
             </div>
           </div>
-          <h1 className="max-w-3xl font-heading text-4xl leading-[1.08] font-semibold tracking-[-0.025em] text-[#FCFBF8] sm:text-5xl lg:text-6xl">
+          <h1 className="max-w-3xl font-heading text-4xl leading-[1.08] font-bold tracking-tight text-[#FCFBF8] sm:text-5xl lg:text-6xl">
             Transforming Spaces Into Timeless Living &amp; Working Experiences.
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-[#C9BFB3] sm:text-lg">
@@ -113,33 +121,37 @@ export default function AveloraPage() {
           </p>
 
           {/* Architectural Material Palette Strip */}
-          <div className="flex flex-wrap items-center gap-4 pt-2 text-[11px] tracking-[0.14em] text-[#C9BFB3] uppercase">
+          <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] tracking-[0.14em] text-[#C9BFB3] uppercase">
             <span className="inline-flex items-center gap-2">
-              <span className="h-3 w-3 border border-white/20 bg-[#F7F3EC]" /> Warm Cream
+              <span className="h-3 w-3 rounded-full border border-white/20 bg-[#F7F3EC]" /> Warm
+              Cream
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="h-3 w-3 border border-white/20 bg-[#EAE2D6]" /> Travertine
+              <span className="h-3 w-3 rounded-full border border-white/20 bg-[#EAE2D6]" />{' '}
+              Travertine
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="h-3 w-3 border border-white/20 bg-[#6E4F3A]" /> Natural Walnut
+              <span className="h-3 w-3 rounded-full border border-white/20 bg-[#6E4F3A]" /> Natural
+              Walnut
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="h-3 w-3 border border-white/20 bg-[#B8924A]" /> Brushed Brass
+              <span className="h-3 w-3 rounded-full border border-white/20 bg-[#B8924A]" /> Brushed
+              Brass
             </span>
           </div>
 
           {/* Avelora Sub-Navigation */}
-          <nav aria-label="Avelora studio sections" className="flex flex-wrap gap-2 pt-4">
+          <nav aria-label="Avelora studio sections" className="flex flex-wrap gap-2 pt-2">
             {AVELORA_TABS.map((tab) => {
               const active = path === tab.to;
               return (
                 <Link
                   key={tab.to}
                   to={tab.to}
-                  className={`border px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition ${
+                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                     active
-                      ? 'border-[#B8924A] bg-[#B8924A] text-[#261E19]'
-                      : 'border-[#463A32] text-[#C9BFB3] hover:border-[#FCFBF8] hover:text-[#FCFBF8]'
+                      ? 'bg-[#B8924A] text-[#261E19] shadow-sm'
+                      : 'border border-white/15 bg-white/5 text-[#D8CFC5] hover:border-white/40 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -152,42 +164,42 @@ export default function AveloraPage() {
 
       {/* Main Content Area (Warm Cream Canvas) */}
       <section className="section-spacing bg-[#F7F3EC] text-[#3C312A]">
-        <div className="container-architectural space-y-20">
+        <div className="container-architectural space-y-16">
           {/* ABOUT / PHILOSOPHY SECTION */}
-          {(section === 'home' || section === 'about') ? (
-            <div className="space-y-12">
-              <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {section === 'home' || section === 'about' ? (
+            <div className="space-y-10">
+              <div className="grid grid-cols-1 gap-10 rounded-3xl border border-[#DFD5C7] bg-[#FCFBF8] p-8 shadow-[0_18px_46px_-22px_rgba(38,30,25,0.14)] sm:p-10 lg:grid-cols-12">
                 <div className="space-y-5 lg:col-span-6">
                   <p className="text-xs font-semibold tracking-[0.18em] text-[#7D5E22] uppercase">
                     Focused · Competent · Inspired
                   </p>
-                  <h2 className="font-heading text-3xl font-semibold text-[#261E19] sm:text-4xl">
+                  <h2 className="font-heading text-3xl font-bold tracking-tight text-[#261E19] sm:text-4xl">
                     Where Architectural Clarity Meets Warm Everyday Comfort
                   </h2>
-                  <p className="text-base leading-relaxed text-[#3C312A]">
-                    {avelora?.overview}
-                  </p>
+                  <p className="text-base leading-relaxed text-[#3C312A]">{avelora?.overview}</p>
                   {meta.designStatement ? (
-                    <blockquote className="border-l-2 border-[#B8924A] pl-5 font-heading text-lg leading-relaxed text-[#261E19] italic">
+                    <blockquote className="rounded-2xl border border-[#E6DAC8] bg-[#F7F3EC] p-5 font-heading text-lg leading-relaxed text-[#261E19] italic">
                       &ldquo;{meta.designStatement}&rdquo;
                     </blockquote>
                   ) : null}
                 </div>
 
-                <div className="space-y-6 lg:col-span-6">
-                  <ArchitecturalMediaFrame
-                    media={avelora?.heroMedia}
-                    variant="avelora"
-                    title="Avelora Interior Architecture"
-                    subtitle="Residential · Commercial · Hospitality · Custom Furniture"
-                    badge="Interior Studio"
-                    aspect="aspect-[16/10]"
-                  />
+                <div className="space-y-5 lg:col-span-6">
+                  <div className="overflow-hidden rounded-2xl border border-[#DFD5C7]">
+                    <ArchitecturalMediaFrame
+                      media={avelora?.heroMedia}
+                      variant="avelora"
+                      title="Avelora Interior Architecture"
+                      subtitle="Residential · Commercial · Hospitality · Custom Furniture"
+                      badge="Interior Studio"
+                      aspect="h-[240px] sm:h-[290px]"
+                    />
+                  </div>
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {(avelora?.highlights || []).map((item) => (
                       <div
                         key={item}
-                        className="flex items-center gap-2 border border-[#D8CEC0] bg-[#FCFBF8] px-3.5 py-2.5 text-xs font-semibold text-[#261E19]"
+                        className="flex items-center gap-2 rounded-xl border border-[#E6DAC8] bg-[#F7F3EC] px-3.5 py-2.5 text-xs font-semibold text-[#261E19]"
                       >
                         <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#7D5E22]" />
                         <span>{item}</span>
@@ -199,16 +211,16 @@ export default function AveloraPage() {
 
               {/* 4 Pillars: Why Use Our Design Service */}
               {whyChooseUs.length > 0 ? (
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
                   {whyChooseUs.map((pillar) => (
                     <div
                       key={pillar.title}
-                      className="border border-[#D8CEC0] bg-[#FCFBF8] p-7"
+                      className="rounded-2xl border border-[#DFD5C7] bg-[#FCFBF8] p-7 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B8924A]/60 hover:shadow-md"
                     >
                       <span className="tabular-nums-engineering text-xs font-semibold text-[#7D5E22]">
                         0{pillar.number}
                       </span>
-                      <h3 className="mt-3 font-heading text-lg font-semibold text-[#261E19]">
+                      <h3 className="mt-3 font-heading text-lg font-bold text-[#261E19]">
                         {pillar.title}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-[#63564B]">
@@ -222,23 +234,23 @@ export default function AveloraPage() {
           ) : null}
 
           {/* SERVICES SECTION */}
-          {(section === 'home' || section === 'services') ? (
-            <div className="space-y-10">
+          {section === 'home' || section === 'services' ? (
+            <div className="space-y-8">
               <div className="max-w-2xl space-y-3">
                 <p className="text-xs font-semibold tracking-[0.18em] text-[#7D5E22] uppercase">
                   Interior Design Services
                 </p>
-                <h2 className="font-heading text-3xl font-semibold text-[#261E19] sm:text-4xl">
+                <h2 className="font-heading text-3xl font-bold tracking-tight text-[#261E19] sm:text-4xl">
                   End-to-End Interior Architecture &amp; Implementation
                 </h2>
               </div>
 
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                <div className="border border-[#D8CEC0] bg-[#FCFBF8] p-8">
+                <div className="rounded-2xl border border-[#DFD5C7] bg-[#FCFBF8] p-8 shadow-xs">
                   <p className="text-xs font-semibold tracking-[0.16em] text-[#7D5E22] uppercase">
                     01 / Project Analysis &amp; Process
                   </p>
-                  <h3 className="mt-2 font-heading text-xl font-semibold text-[#261E19]">
+                  <h3 className="mt-2 font-heading text-xl font-bold text-[#261E19]">
                     Concept to Implementation
                   </h3>
                   <ul className="mt-5 space-y-2.5 text-sm text-[#3C312A]">
@@ -251,34 +263,36 @@ export default function AveloraPage() {
                   </ul>
                 </div>
 
-                <div className="border border-[#D8CEC0] bg-[#FCFBF8] p-8">
+                <div className="rounded-2xl border border-[#DFD5C7] bg-[#FCFBF8] p-8 shadow-xs">
                   <p className="text-xs font-semibold tracking-[0.16em] text-[#7D5E22] uppercase">
                     02 / Residential &amp; Commercial
                   </p>
-                  <h3 className="mt-2 font-heading text-xl font-semibold text-[#261E19]">
+                  <h3 className="mt-2 font-heading text-xl font-bold text-[#261E19]">
                     Interior Design Spaces
                   </h3>
                   <ul className="mt-5 grid grid-cols-2 gap-2.5 text-sm text-[#3C312A]">
                     {(catalog.interiorDesign || []).map((item) => (
                       <li key={item} className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 shrink-0 bg-[#6E4F3A]" />
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#6E4F3A]" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="border border-[#6E4F3A] bg-[#261E19] p-8 text-[#FCFBF8]">
-                  <p className="text-xs font-semibold tracking-[0.16em] text-[#B8924A] uppercase">
-                    03 / Bespoke Joinery
-                  </p>
-                  <h3 className="mt-2 font-heading text-xl font-semibold text-[#FCFBF8]">
-                    Custom Furniture Studio
-                  </h3>
-                  <p className="mt-2 text-xs text-[#C9BFB3]">
-                    Tailored proportions, fabrics, and natural timber finishes crafted exclusively
-                    for your interior scheme.
-                  </p>
+                <div className="flex flex-col justify-between rounded-2xl border border-[#6E4F3A] bg-gradient-to-br from-[#261E19] via-[#31251E] to-[#4A3528] p-8 text-[#FCFBF8] shadow-sm">
+                  <div>
+                    <p className="text-xs font-semibold tracking-[0.16em] text-[#B8924A] uppercase">
+                      03 / Bespoke Joinery
+                    </p>
+                    <h3 className="mt-2 font-heading text-xl font-bold text-[#FCFBF8]">
+                      Custom Furniture Studio
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#C9BFB3]">
+                      Tailored proportions, fabrics, and natural timber finishes crafted exclusively
+                      for your interior scheme.
+                    </p>
+                  </div>
                   <Link
                     to="/businesses/avelora/furniture"
                     className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#B8924A] uppercase hover:underline"
@@ -292,14 +306,14 @@ export default function AveloraPage() {
           ) : null}
 
           {/* SIGNATURE STYLES & PORTFOLIO */}
-          {(section === 'home' || section === 'projects') ? (
-            <div className="space-y-10">
+          {section === 'home' || section === 'projects' ? (
+            <div className="space-y-8">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div className="space-y-2">
                   <p className="text-xs font-semibold tracking-[0.18em] text-[#7D5E22] uppercase">
                     Signature Aesthetics &amp; Portfolio
                   </p>
-                  <h2 className="font-heading text-3xl font-semibold text-[#261E19] sm:text-4xl">
+                  <h2 className="font-heading text-3xl font-bold tracking-tight text-[#261E19] sm:text-4xl">
                     Curated Interior Design Directions
                   </h2>
                 </div>
@@ -319,7 +333,7 @@ export default function AveloraPage() {
                     <Link
                       key={proj.slug}
                       to={`/projects/${proj.slug}`}
-                      className="group border border-[#D8CEC0] bg-[#FCFBF8] transition hover:border-[#6E4F3A]"
+                      className="group overflow-hidden rounded-2xl border border-[#DFD5C7] bg-[#FCFBF8] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#6E4F3A] hover:shadow-lg"
                     >
                       <ArchitecturalMediaFrame
                         media={proj.coverMedia}
@@ -327,10 +341,10 @@ export default function AveloraPage() {
                         title={proj.title}
                         subtitle={proj.location}
                         badge="Avelora Project"
-                        aspect="aspect-[4/3]"
+                        aspect="h-[220px]"
                       />
                       <div className="p-6">
-                        <h3 className="font-heading text-lg font-semibold text-[#261E19] group-hover:text-[#6E4F3A]">
+                        <h3 className="font-heading text-lg font-bold text-[#261E19] group-hover:text-[#6E4F3A]">
                           {proj.title}
                         </h3>
                         <p className="mt-2 line-clamp-2 text-sm text-[#63564B]">{proj.overview}</p>
@@ -345,17 +359,17 @@ export default function AveloraPage() {
                 {designStyles.map((style, idx) => (
                   <div
                     key={style.slug}
-                    className="flex flex-col justify-between border border-[#D8CEC0] bg-[#FCFBF8]"
+                    className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DFD5C7] bg-[#FCFBF8] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                   >
                     <ArchitecturalMediaFrame
                       variant="avelora"
                       title={style.name}
-                      subtitle="Avelora Signature Direction · Approved gallery managed via CMS"
+                      subtitle="Avelora Signature Direction"
                       badge={`Style 0${idx + 1}`}
-                      aspect="aspect-[16/10]"
+                      aspect="h-[190px]"
                     />
                     <div className="space-y-2 p-6">
-                      <h3 className="font-heading text-lg font-semibold text-[#261E19]">
+                      <h3 className="font-heading text-lg font-bold text-[#261E19]">
                         {style.name}
                       </h3>
                       <p className="text-sm leading-relaxed text-[#63564B]">{style.description}</p>
@@ -367,13 +381,13 @@ export default function AveloraPage() {
           ) : null}
 
           {/* BESPOKE CUSTOM FURNITURE PORTFOLIO */}
-          {(section === 'home' || section === 'furniture') ? (
-            <div className="space-y-8 border-t border-[#D8CEC0] pt-14">
+          {section === 'home' || section === 'furniture' ? (
+            <div className="space-y-8 border-t border-[#D8CEC0] pt-12">
               <div className="max-w-2xl space-y-3">
                 <p className="text-xs font-semibold tracking-[0.18em] text-[#7D5E22] uppercase">
                   Bespoke Craftsmanship
                 </p>
-                <h2 className="font-heading text-3xl font-semibold text-[#261E19] sm:text-4xl">
+                <h2 className="font-heading text-3xl font-bold tracking-tight text-[#261E19] sm:text-4xl">
                   Custom Furniture &amp; Tailored Joinery
                 </h2>
                 <p className="text-base text-[#63564B]">
@@ -385,13 +399,13 @@ export default function AveloraPage() {
                 {(catalog.customFurniture || []).map((piece, idx) => (
                   <div
                     key={piece}
-                    className="flex items-center justify-between border border-[#D8CEC0] bg-[#FCFBF8] px-6 py-5"
+                    className="flex items-center justify-between rounded-2xl border border-[#DFD5C7] bg-[#FCFBF8] px-6 py-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6E4F3A]/50 hover:shadow-md"
                   >
                     <div>
                       <span className="tabular-nums-engineering text-[11px] font-semibold text-[#7D5E22]">
                         0{idx + 1}
                       </span>
-                      <h3 className="mt-1 font-heading text-base font-semibold text-[#261E19]">
+                      <h3 className="mt-1 font-heading text-base font-bold text-[#261E19]">
                         {piece}
                       </h3>
                     </div>
@@ -408,12 +422,12 @@ export default function AveloraPage() {
           ) : null}
 
           {/* UNIFIED CONTACT CTA */}
-          <div className="flex flex-col items-start justify-between gap-6 border-t border-[#D8CEC0] pt-14 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#DFD5C7] bg-[#FCFBF8] p-8 shadow-[0_18px_46px_-22px_rgba(38,30,25,0.12)] sm:flex-row sm:items-center sm:p-10">
             <div className="max-w-xl space-y-2">
               <p className="text-xs font-semibold tracking-[0.18em] text-[#7D5E22] uppercase">
                 Start Your Interior Project
               </p>
-              <h2 className="font-heading text-2xl font-semibold text-[#261E19] sm:text-3xl">
+              <h2 className="font-heading text-2xl font-bold text-[#261E19] sm:text-3xl">
                 Begin Your Interior Transformation
               </h2>
               <p className="text-sm leading-relaxed text-[#63564B]">
@@ -422,7 +436,7 @@ export default function AveloraPage() {
             </div>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#6E4F3A] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#FCFBF8] uppercase transition hover:bg-[#583E2C]"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-[#6E4F3A] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#FCFBF8] uppercase transition hover:-translate-y-0.5 hover:bg-[#583E2C]"
             >
               <span>Contact Us</span>
               <ArrowUpRight className="h-4 w-4" />
