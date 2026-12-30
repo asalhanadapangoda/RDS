@@ -1,5 +1,19 @@
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, Sparkles } from 'lucide-react';
+import {
+  Armchair,
+  ArrowUpRight,
+  BedDouble,
+  Building2,
+  CheckCircle2,
+  DoorOpen,
+  FileDown,
+  LayoutGrid,
+  Monitor,
+  Sofa,
+  Sparkles,
+  Table2,
+  UtensilsCrossed,
+} from 'lucide-react';
 import { BUSINESS_UNIT_SLUGS } from '@rds/shared';
 import ArchitecturalMediaFrame from '../components/media/ArchitecturalMediaFrame.jsx';
 import SeoHead from '../components/seo/SeoHead.jsx';
@@ -29,10 +43,59 @@ const AVELORA_STYLE_MEDIA = {
   },
 };
 
+const FURNITURE_META = {
+  'Custom Sofa': {
+    icon: Sofa,
+    tag: 'Living',
+    spec: 'Kiln-dried timber frame · Tailored upholstery',
+  },
+  'Custom Bed': {
+    icon: BedDouble,
+    tag: 'Bedroom',
+    spec: 'Upholstered & solid-wood headboard joinery',
+  },
+  'Custom Chair': {
+    icon: Armchair,
+    tag: 'Seating',
+    spec: 'Ergonomic dining, accent & lounge profiles',
+  },
+  'Custom Kitchen': {
+    icon: UtensilsCrossed,
+    tag: 'Culinary',
+    spec: 'Modular cabinetry · Stone countertops & soft-close',
+  },
+  'Custom Cabinet': {
+    icon: LayoutGrid,
+    tag: 'Storage',
+    spec: 'Built-in wardrobes, credenzas & display units',
+  },
+  'Custom Table': {
+    icon: Table2,
+    tag: 'Dining & Living',
+    spec: 'Sculpted walnut, oak & honed stone tops',
+  },
+  'Custom Reception': {
+    icon: Building2,
+    tag: 'Hospitality & Office',
+    spec: 'Statement front desks with integrated lighting',
+  },
+  'Custom Door': {
+    icon: DoorOpen,
+    tag: 'Architectural',
+    spec: 'Precision-milled timber & brass hardware',
+  },
+  'Custom Workstation': {
+    icon: Monitor,
+    tag: 'Workspace',
+    spec: 'Cable-managed executive desks & studio systems',
+  },
+};
+
 const AVELORA_TABS = [
   { to: '/businesses/avelora', label: 'Studio Overview' },
   { to: '/businesses/avelora/about', label: 'About Avelora' },
   { to: '/businesses/avelora/services', label: 'Interior Services' },
+  { to: '/businesses/avelora/design-directions', label: 'Design Directions' },
   { to: '/businesses/avelora/projects', label: 'Projects' },
   { to: '/businesses/avelora/furniture', label: 'Custom Furniture' },
   { to: '/contact', label: 'Contact' },
@@ -90,16 +153,19 @@ export default function AveloraPage() {
     ? 'about'
     : path.endsWith('/services')
       ? 'services'
-      : path.endsWith('/projects')
-        ? 'projects'
-        : path.endsWith('/furniture')
-          ? 'furniture'
-          : 'home';
+      : path.endsWith('/design-directions')
+        ? 'design-directions'
+        : path.endsWith('/projects')
+          ? 'projects'
+          : path.endsWith('/furniture')
+            ? 'furniture'
+            : 'home';
 
   const titles = {
     home: 'Avelora Interior Solutions | Luxury Interior Architecture & Bespoke Furniture',
     about: 'About Avelora Interior Solutions | Philosophy & Craft',
     services: 'Interior Design Services | Avelora Interior Solutions',
+    'design-directions': 'Curated Interior Design Directions | Avelora Interior Solutions',
     projects: 'Interior Design Projects | Avelora Interior Solutions',
     furniture: 'Custom Furniture & Bespoke Kitchens | Avelora Interior Solutions',
   };
@@ -197,6 +263,18 @@ export default function AveloraPage() {
                       &ldquo;{meta.designStatement}&rdquo;
                     </blockquote>
                   ) : null}
+                  <div className="pt-1">
+                    <a
+                      href="/downloads/avelora-interior-solutions-profile.pdf"
+                      download="Avelora-Interior-Solutions-Profile.pdf"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2.5 rounded-xl bg-[#6E4F3A] px-5 py-3 font-heading text-sm font-semibold text-[#FCFBF8] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#583E2C]"
+                    >
+                      <FileDown className="h-4 w-4 text-[#D8B46C]" />
+                      <span>Download Avelora Profile (PDF)</span>
+                    </a>
+                  </div>
                 </div>
 
                 <div className="space-y-5 lg:col-span-6">
@@ -376,16 +454,74 @@ export default function AveloraPage() {
             </div>
           ) : null}
 
-          {/* SIGNATURE STYLES & PORTFOLIO */}
-          {section === 'home' || section === 'projects' ? (
+          {/* SIGNATURE INTERIOR DESIGN DIRECTIONS */}
+          {section === 'home' || section === 'design-directions' ? (
             <div className="space-y-8">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div className="space-y-2">
                   <p className="text-xs font-semibold tracking-[0.18em] text-[#7D5E22] uppercase">
-                    Signature Aesthetics &amp; Portfolio
+                    Signature Interior Design
                   </p>
                   <h2 className="font-heading text-3xl font-bold tracking-tight text-[#261E19] sm:text-4xl">
                     Curated Interior Design Directions
+                  </h2>
+                </div>
+                {section === 'home' ? (
+                  <Link
+                    to="/businesses/avelora/design-directions"
+                    className="text-xs font-semibold tracking-[0.14em] text-[#6E4F3A] uppercase hover:underline"
+                  >
+                    View All Design Directions &rarr;
+                  </Link>
+                ) : null}
+              </div>
+
+              {/* Verified Avelora Design Style Showcases */}
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
+                {designStyles.map((style, idx) => {
+                  const styleMedia = style.coverMedia?.secureUrl
+                    ? style.coverMedia
+                    : AVELORA_STYLE_MEDIA[style.slug] || null;
+                  const spanClass =
+                    designStyles.length === 5 && idx >= 3 ? 'lg:col-span-3' : 'lg:col-span-2';
+                  return (
+                    <div
+                      key={style.slug}
+                      className={`group flex flex-col justify-start overflow-hidden rounded-2xl border border-[#DFD5C7] bg-[#FCFBF8] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#B8924A]/60 hover:shadow-lg ${spanClass}`}
+                    >
+                      <ArchitecturalMediaFrame
+                        media={styleMedia}
+                        variant="avelora"
+                        title={style.name}
+                        subtitle="Avelora Interior Design"
+                        badge={`Style 0${idx + 1}`}
+                        aspect={designStyles.length === 5 && idx >= 3 ? 'h-[230px] sm:h-[260px]' : 'h-[210px] sm:h-[230px]'}
+                      />
+                      <div className="space-y-2 p-6">
+                        <h3 className="font-heading text-lg font-bold text-[#261E19] transition-colors group-hover:text-[#6E4F3A]">
+                          {style.name}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-[#63564B]">
+                          {style.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+
+          {/* AVELORA PROJECTS SECTION (populated via /admin/avelora-projects) */}
+          {section === 'projects' || (section === 'home' && aveloraProjects.length > 0) ? (
+            <div className="space-y-8">
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div className="space-y-2">
+                  <p className="text-xs font-semibold tracking-[0.18em] text-[#7D5E22] uppercase">
+                    Avelora Portfolio
+                  </p>
+                  <h2 className="font-heading text-3xl font-bold tracking-tight text-[#261E19] sm:text-4xl">
+                    Interior Design Projects
                   </h2>
                 </div>
                 {section === 'home' ? (
@@ -423,81 +559,68 @@ export default function AveloraPage() {
                     </Link>
                   ))}
                 </div>
-              ) : null}
-
-              {/* Verified Avelora Design Style Showcases */}
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
-                {designStyles.map((style, idx) => {
-                  const styleMedia = style.coverMedia?.secureUrl
-                    ? style.coverMedia
-                    : AVELORA_STYLE_MEDIA[style.slug] || null;
-                  const spanClass =
-                    designStyles.length === 5 && idx >= 3 ? 'lg:col-span-3' : 'lg:col-span-2';
-                  return (
-                    <div
-                      key={style.slug}
-                      className={`group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DFD5C7] bg-[#FCFBF8] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#B8924A]/60 hover:shadow-lg ${spanClass}`}
-                    >
-                      <ArchitecturalMediaFrame
-                        media={styleMedia}
-                        variant="avelora"
-                        title={style.name}
-                        subtitle="Avelora Signature Direction"
-                        badge={`Style 0${idx + 1}`}
-                        aspect={designStyles.length === 5 && idx >= 3 ? 'h-[230px] sm:h-[260px]' : 'h-[210px] sm:h-[230px]'}
-                      />
-                      <div className="space-y-2 p-6">
-                        <h3 className="font-heading text-lg font-bold text-[#261E19] transition-colors group-hover:text-[#6E4F3A]">
-                          {style.name}
-                        </h3>
-                        <p className="text-sm leading-relaxed text-[#63564B]">
-                          {style.description}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+              ) : (
+                <div className="rounded-3xl border border-[#DFD5C7] bg-[#FCFBF8] p-10 text-center shadow-xs">
+                  <p className="text-xs font-semibold tracking-[0.18em] text-[#7D5E22] uppercase">
+                    Avelora Interior Solutions
+                  </p>
+                  <h3 className="mt-2 font-heading text-2xl font-bold text-[#261E19]">
+                    Featured Interior Projects Coming Soon
+                  </h3>
+                  <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[#63564B]">
+                    Our curated residential, commercial, and hospitality interior case studies are
+                    being documented and published. Contact our studio to review our private design
+                    lookbook.
+                  </p>
+                </div>
+              )}
             </div>
           ) : null}
 
           {/* BESPOKE CUSTOM FURNITURE PORTFOLIO */}
           {section === 'home' || section === 'furniture' ? (
-            <div className="space-y-8 border-t border-[#D8CEC0] pt-12">
-              <div className="max-w-2xl space-y-3">
+            <div className="space-y-8">
+              <div className="max-w-2xl space-y-2.5">
                 <p className="text-xs font-semibold tracking-[0.18em] text-[#7D5E22] uppercase">
                   Bespoke Craftsmanship
                 </p>
                 <h2 className="font-heading text-3xl font-bold tracking-tight text-[#261E19] sm:text-4xl">
                   Custom Furniture &amp; Tailored Joinery
                 </h2>
-                <p className="text-base text-[#63564B]">
+                <p className="text-sm leading-relaxed text-[#63564B] sm:text-base">
                   Every piece is engineered and finished to match your exact room dimensions,
                   ergonomics, and material palette.
                 </p>
               </div>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {(catalog.customFurniture || []).map((piece, idx) => (
-                  <div
-                    key={piece}
-                    className="flex items-center justify-between rounded-2xl border border-[#DFD5C7] bg-[#FCFBF8] px-6 py-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6E4F3A]/50 hover:shadow-md"
-                  >
-                    <div>
-                      <span className="tabular-nums-engineering text-[11px] font-semibold text-[#7D5E22]">
-                        0{idx + 1}
-                      </span>
-                      <h3 className="mt-1 font-heading text-base font-bold text-[#261E19]">
-                        {piece}
-                      </h3>
-                    </div>
+
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                {(catalog.customFurniture || []).map((piece) => {
+                  const metaInfo = FURNITURE_META[piece] || {
+                    icon: Sparkles,
+                    spec: 'Tailored dimensions & curated finishes',
+                  };
+                  const PieceIcon = metaInfo.icon;
+                  return (
                     <Link
+                      key={piece}
                       to="/contact"
-                      className="text-xs font-semibold text-[#6E4F3A] hover:underline"
+                      className="group flex items-center gap-4 rounded-2xl border border-[#E5DACB] bg-[#FCFBF8] px-5 py-4 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B8924A] hover:bg-[#261E19] hover:shadow-md"
                     >
-                      Enquire &rarr;
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F4EDE2] text-[#6E4F3A] transition-colors duration-200 group-hover:bg-[#B8924A]/20 group-hover:text-[#D8B46C]">
+                        <PieceIcon className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="truncate font-heading text-base font-bold text-[#261E19] transition-colors duration-200 group-hover:text-[#FCFBF8]">
+                          {piece}
+                        </h3>
+                        <p className="mt-0.5 truncate text-xs text-[#63564B] transition-colors duration-200 group-hover:text-[#D8CFC5]">
+                          {metaInfo.spec}
+                        </p>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#8C7A6B] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D8B46C]" />
                     </Link>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           ) : null}

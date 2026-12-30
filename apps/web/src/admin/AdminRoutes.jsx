@@ -37,6 +37,10 @@ export default function AdminRoutes() {
             <Route path="dashboard" element={<AdminDashboardPage />} />
             <Route path="companies" element={<AdminCompaniesPage />} />
             <Route path="projects" element={<AdminProjectsPage />} />
+            <Route
+              path="avelora-projects"
+              element={<AdminProjectsPage divisionSlug="avelora" />}
+            />
             <Route path="services" element={<AdminServicesPage />} />
             <Route path="media" element={<AdminMediaPage />} />
             <Route path="enquiries" element={<AdminEnquiriesPage />} />

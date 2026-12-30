@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   Building2,
   Clock,
+  FileDown,
   Mail,
   MapPin,
   MessageCircle,
@@ -204,6 +205,19 @@ export default function ContactPage() {
                     </span>
                   </li>
                 </ul>
+
+                <div className="mt-6 border-t border-white/10 pt-5">
+                  <a
+                    href="/downloads/rds-group-company-profile.pdf"
+                    download="RDS-Group-Company-Profile.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 font-heading text-xs font-semibold tracking-wide text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#17191D]"
+                  >
+                    <FileDown className="h-4 w-4" />
+                    <span>Download Company Profile (PDF)</span>
+                  </a>
+                </div>
               </div>
 
               {/* Dedicated Avelora Interior Studio Contact Card */}
@@ -235,6 +249,18 @@ export default function ContactPage() {
                       {aveloraEmail}
                     </a>
                   </p>
+                </div>
+                <div className="mt-5 border-t border-[#E0D6C7] pt-5">
+                  <a
+                    href="/downloads/avelora-interior-solutions-profile.pdf"
+                    download="Avelora-Interior-Solutions-Profile.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#6E4F3A] px-5 py-3 font-heading text-xs font-semibold tracking-wide text-[#FCFBF8] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#583E2C]"
+                  >
+                    <FileDown className="h-4 w-4 text-[#D8B46C]" />
+                    <span>Download Avelora Profile (PDF)</span>
+                  </a>
                 </div>
               </div>
             </aside>

@@ -8,6 +8,7 @@ import {
   CommentOutlined,
   DashboardOutlined,
   GlobalOutlined,
+  HomeOutlined,
   InboxOutlined,
   LogoutOutlined,
   PictureOutlined,
@@ -24,6 +25,7 @@ const { Header, Sider, Content } = Layout;
 const NAV_ITEMS = [
   { key: '/admin/dashboard', icon: <DashboardOutlined />, label: 'Dashboard', perm: 'dashboard:read' },
   { key: '/admin/projects', icon: <ProjectOutlined />, label: 'Projects', perm: 'projects:read' },
+  { key: '/admin/avelora-projects', icon: <HomeOutlined />, label: 'Avelora Projects', perm: 'projects:read' },
   { key: '/admin/enquiries', icon: <InboxOutlined />, label: 'Enquiries', perm: 'enquiries:read' },
   { key: '/admin/media', icon: <PictureOutlined />, label: 'Media Library', perm: 'media:read' },
   { key: '/admin/companies', icon: <BankOutlined />, label: 'Companies', perm: 'companies:read' },

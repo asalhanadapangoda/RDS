@@ -74,6 +74,7 @@ export default function AppRoutes() {
         <Route path="/businesses/avelora" element={<AveloraPage />} />
         <Route path="/businesses/avelora/about" element={<AveloraPage />} />
         <Route path="/businesses/avelora/services" element={<AveloraPage />} />
+        <Route path="/businesses/avelora/design-directions" element={<AveloraPage />} />
         <Route path="/businesses/avelora/projects" element={<AveloraPage />} />
         <Route path="/businesses/avelora/furniture" element={<AveloraPage />} />
         <Route path="/businesses/avelora/contact" element={<Navigate to="/contact" replace />} />

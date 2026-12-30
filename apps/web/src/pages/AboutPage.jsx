@@ -5,6 +5,7 @@ import {
   Building2,
   CheckCircle2,
   Compass,
+  FileDown,
   Quote,
   Target,
 } from 'lucide-react';
@@ -212,6 +213,19 @@ export default function AboutPage() {
                         </div>
                       ))}
                     </dl>
+                  </div>
+
+                  <div className="mt-7 border-t border-[#E2E8F2] pt-5">
+                    <a
+                      href="/downloads/rds-group-company-profile.pdf"
+                      download="RDS-Group-Company-Profile.pdf"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#253B55] px-5 py-3 font-heading text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1B2D42]"
+                    >
+                      <FileDown className="h-4 w-4 text-[#D4AF37]" />
+                      <span>Download Company Profile (PDF)</span>
+                    </a>
                   </div>
                 </div>
               </ScrollReveal>

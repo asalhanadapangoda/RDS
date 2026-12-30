@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Button,
   Card,
+  Empty,
   Form,
   Input,
   InputNumber,
   message,
   Modal,
+  Segmented,
   Select,
   Space,
   Switch,
@@ -15,15 +18,19 @@ import {
   Tag,
   Typography,
 } from 'antd';
-import { EyeOutlined, PlusOutlined } from '@ant-design/icons';
+import { EyeOutlined, PictureOutlined, PlusOutlined } from '@ant-design/icons';
 import { CONTENT_STATUS_LIST, PROJECT_STATE_LIST } from '@rds/shared';
 import apiClient, { extractApiError } from '../../lib/apiClient.js';
 
-export default function AdminProjectsPage() {
+export default function AdminProjectsPage({ divisionSlug = null }) {
   const queryClient = useQueryClient();
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [selectedUnit, setSelectedUnit] = useState(divisionSlug || 'all');
   const [form] = Form.useForm();
+
+  const isAveloraOnly = divisionSlug === 'avelora';
+  const activeUnitSlug = divisionSlug || selectedUnit;
 
   const { data: projectsRes, isLoading } = useQuery({
     queryKey: ['admin', 'projects'],
@@ -78,13 +85,25 @@ export default function AdminProjectsPage() {
     onError: (err) => message.error(extractApiError(err)),
   });
 
+  const allProjects = useMemo(() => projectsRes?.data || [], [projectsRes?.data]);
+
+  const filteredProjects = useMemo(() => {
+    if (!activeUnitSlug || activeUnitSlug === 'all') return allProjects;
+    return allProjects.filter((p) => p.companyId?.slug === activeUnitSlug);
+  }, [allProjects, activeUnitSlug]);
+
   const openCreate = () => {
     setEditing(null);
     form.resetFields();
+    const targetCompany =
+      activeUnitSlug && activeUnitSlug !== 'all'
+        ? companies.find((c) => c.slug === activeUnitSlug)
+        : null;
     form.setFieldsValue({
+      companyId: targetCompany?._id || undefined,
       country: 'Sri Lanka',
       projectState: 'completed',
-      status: 'draft',
+      status: 'published',
       showClientName: true,
       showContractValue: false,
       featured: false,
@@ -120,19 +139,70 @@ export default function AdminProjectsPage() {
     setModalOpen(true);
   };
 
+  const segmentedOptions = useMemo(() => {
+    const base = [{ label: `All (${allProjects.length})`, value: 'all' }];
+    companies.forEach((c) => {
+      const count = allProjects.filter((p) => p.companyId?.slug === c.slug).length;
+      base.push({ label: `${c.name} (${count})`, value: c.slug });
+    });
+    return base;
+  }, [allProjects, companies]);
+
   return (
     <Card
-      title={<Typography.Title level={4} style={{ margin: 0 }}>Project Portfolio Management</Typography.Title>}
+      title={
+        <div className="flex flex-col gap-0.5 py-1">
+          <Typography.Title level={4} style={{ margin: 0 }}>
+            {isAveloraOnly ? 'Avelora Interior Projects' : 'Project Portfolio Management'}
+          </Typography.Title>
+          {isAveloraOnly ? (
+            <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+              Dedicated portfolio manager for Avelora Interior Solutions. Published projects appear
+              automatically on the Avelora studio page.
+            </Typography.Text>
+          ) : null}
+        </div>
+      }
       extra={
-        <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>
-          New Project
-        </Button>
+        <Space>
+          <Link to="/admin/media">
+            <Button icon={<PictureOutlined />}>Upload Photos</Button>
+          </Link>
+          <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>
+            {isAveloraOnly ? 'Add Avelora Project' : 'New Project'}
+          </Button>
+        </Space>
       }
     >
+      {!divisionSlug && companies.length > 0 ? (
+        <div className="mb-4 overflow-x-auto pb-1">
+          <Segmented
+            value={selectedUnit}
+            onChange={(val) => setSelectedUnit(String(val))}
+            options={segmentedOptions}
+          />
+        </div>
+      ) : null}
+
       <Table
         rowKey="_id"
         loading={isLoading}
-        dataSource={projectsRes?.data || []}
+        dataSource={filteredProjects}
+        locale={{
+          emptyText: (
+            <Empty
+              description={
+                isAveloraOnly
+                  ? 'No Avelora interior projects added yet.'
+                  : 'No projects found for this business unit.'
+              }
+            >
+              <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>
+                {isAveloraOnly ? 'Add First Avelora Project' : 'Add Project'}
+              </Button>
+            </Empty>
+          ),
+        }}
         scroll={{ x: 960 }}
         columns={[
           { title: 'Project Title', dataIndex: 'title', width: 260 },
@@ -184,7 +254,13 @@ export default function AdminProjectsPage() {
       />
 
       <Modal
-        title={editing ? `Edit Project: ${editing.title}` : 'Create New Project'}
+        title={
+          editing
+            ? `Edit Project: ${editing.title}`
+            : isAveloraOnly
+              ? 'Add Avelora Interior Project'
+              : 'Create New Project'
+        }
         open={modalOpen}
         width={820}
         onCancel={() => setModalOpen(false)}
