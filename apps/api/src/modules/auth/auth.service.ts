@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import argon2 from "argon2";
 import type { Request } from "express";
 import jwt, { type SignOptions } from "jsonwebtoken";
+import mongoose from "mongoose";
 import { Resend } from "resend";
 import { env } from "../../config/env.js";
 import { logger } from "../../config/logger.js";
@@ -242,7 +243,7 @@ export async function confirmPasswordReset(
   const tokenHash = hashToken(rawToken);
   const user = await UserModel.findOne({
     passwordResetTokenHash: tokenHash,
-    passwordResetExpiresAt: { $gt: new Date() },
+    passwordResetExpiresAt: mongoose.trusted({ $gt: new Date() }),
     isActive: true,
   }).select("+passwordHash +refreshTokens +passwordResetTokenHash +passwordResetExpiresAt");
 

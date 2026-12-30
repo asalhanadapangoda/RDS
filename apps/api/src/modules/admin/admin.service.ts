@@ -1,5 +1,6 @@
 import type { PublicationStatus } from "@rds/shared-types";
 import type { Request } from "express";
+import mongoose from "mongoose";
 import { generateSignedUploadParams, isCloudinaryConfigured } from "../../config/cloudinary.js";
 import type { AuthUser } from "../../middleware/auth.js";
 import { AppError } from "../../middleware/error-handler.js";
@@ -35,7 +36,9 @@ function assertProjectScope(user: AuthUser, project: { id: string; businessId: {
 
 async function revalidateProjectSurfaces(project: IProject): Promise<void> {
   const [pillars, business] = await Promise.all([
-    CorePillarModel.find({ _id: { $in: project.corePillarIds } }).select("slug").lean(),
+    CorePillarModel.find({ _id: mongoose.trusted({ $in: project.corePillarIds }) })
+      .select("slug")
+      .lean(),
     BusinessModel.findById(project.businessId).select("slug").lean(),
   ]);
 
@@ -93,9 +96,9 @@ export async function listAdminProjects(
 ) {
   const filter: Record<string, unknown> = {};
   if (user.role === "business_manager") {
-    filter.businessId = { $in: user.assignedBusinessIds };
+    filter.businessId = mongoose.trusted({ $in: user.assignedBusinessIds });
   } else if (user.role === "project_manager") {
-    filter._id = { $in: user.assignedProjectIds };
+    filter._id = mongoose.trusted({ $in: user.assignedProjectIds });
   }
   if (query.status) {
     filter.status = query.status;

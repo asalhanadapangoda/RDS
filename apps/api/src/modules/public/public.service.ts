@@ -1,5 +1,5 @@
 import type { ProjectFilterQuery } from "@rds/validation";
-import type { SortOrder } from "mongoose";
+import mongoose, { type SortOrder } from "mongoose";
 import { AppError } from "../../middleware/error-handler.js";
 import {
   ArticleModel,
@@ -172,8 +172,8 @@ export async function listPublishedProjects(query: ProjectFilterQuery) {
     const startOfYear = new Date(Date.UTC(query.year, 0, 1));
     const endOfYear = new Date(Date.UTC(query.year + 1, 0, 1));
     filter.$or = [
-      { completedAt: { $gte: startOfYear, $lt: endOfYear } },
-      { expectedCompletionAt: { $gte: startOfYear, $lt: endOfYear } },
+      { completedAt: mongoose.trusted({ $gte: startOfYear, $lt: endOfYear }) },
+      { expectedCompletionAt: mongoose.trusted({ $gte: startOfYear, $lt: endOfYear }) },
     ];
   }
 
@@ -225,9 +225,9 @@ export async function getPublishedProjectBySlug(slug: string) {
   }
 
   const related = await ProjectModel.find({
-    _id: { $ne: project._id },
+    _id: mongoose.trusted({ $ne: project._id }),
     publicationStatus: "published",
-    corePillarIds: { $in: project.corePillarIds },
+    corePillarIds: mongoose.trusted({ $in: project.corePillarIds }),
   })
     .sort({ featured: -1, displayOrder: 1 })
     .limit(4)
