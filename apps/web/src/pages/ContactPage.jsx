@@ -95,7 +95,7 @@ export default function ContactPage() {
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noreferrer' : undefined}
-                className="group flex flex-col justify-between rounded-2xl border border-[#DCE4F2] bg-gradient-to-br from-white via-[#FAFCFF] to-[#EEF3FB] p-6 shadow-[0_14px_34px_-18px_rgba(23,25,29,0.16)] transition-all duration-300 hover:-translate-y-1 hover:border-[#253B55]/35 hover:shadow-[0_22px_46px_-18px_rgba(23,25,29,0.22)]"
+                className="group flex flex-col justify-between rounded-2xl border border-[#E5E3DC] bg-white p-6 shadow-[0_14px_34px_-18px_rgba(23,25,29,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-[#253B55]/35 hover:shadow-[0_22px_46px_-18px_rgba(23,25,29,0.2)]"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#253B55]/10 text-[#253B55] transition-colors duration-300 group-hover:bg-[#253B55] group-hover:text-[#D4AF37]">

@@ -20,7 +20,7 @@ import apiClient, { extractApiError } from '../../lib/apiClient.js';
 
 export default function EnquiryForm({
   defaultBusinessUnit = BUSINESS_UNIT_SLUGS.RDS_BUILDING_CONSTRUCTORS,
-  defaultService = 'General Enquiry',
+  defaultService = '',
   sourcePage = '/contact',
 }) {
   const [files, setFiles] = useState([]);
@@ -117,16 +117,19 @@ export default function EnquiryForm({
 
   if (receipt) {
     return (
-      <div className="rounded-3xl border border-[#DCE4F2] bg-gradient-to-br from-white via-[#F8FAFE] to-[#EAF0FA] p-8 shadow-[0_24px_60px_-24px_rgba(23,25,29,0.14)] sm:p-11">
+      <div className="rounded-3xl border border-[#E5E3DC] bg-white p-8 shadow-[0_18px_46px_-22px_rgba(23,25,29,0.14)] sm:p-11">
         <div className="flex flex-col items-start gap-5 sm:flex-row">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1E6B45]/10 text-[#1E6B45]">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#1E6B45]/10 text-[#1E6B45]">
             <CheckCircle2 className="h-6 w-6" />
           </div>
           <div className="space-y-4">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#F4F3EF] px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
+              Enquiry Logged
+            </span>
             <h3 className="font-heading text-2xl font-bold tracking-tight text-[#17191D] sm:text-3xl">
-              Thank you — we&apos;ve received your message.
+              Thank you — we&apos;ve received your enquiry.
             </h3>
-            <div className="inline-flex items-center gap-3 rounded-xl border border-[#DCE4F2] bg-white px-4 py-2.5">
+            <div className="inline-flex items-center gap-3 rounded-xl border border-[#E5E3DC] bg-[#FAF9F6] px-4 py-2.5">
               <span className="text-xs text-[#5B6470]">Reference ID:</span>
               <strong className="tabular-nums-engineering font-heading text-sm font-bold text-[#17191D]">
                 {receipt.referenceCode}
@@ -141,14 +144,14 @@ export default function EnquiryForm({
               </button>
             </div>
             <p className="text-sm leading-relaxed text-[#4C5562]">
-              Our team will review your enquiry and get back to you shortly.
+              Our team will review your submission and get back to you shortly.
             </p>
             <button
               type="button"
               onClick={() => setReceipt(null)}
-              className="focus-ring-brand inline-flex items-center justify-center rounded-full bg-[#253B55] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#1B2D42]"
+              className="focus-ring-brand inline-flex items-center justify-center rounded-xl bg-[#253B55] px-7 py-3 font-heading text-sm font-semibold text-white transition hover:bg-[#1B2D42]"
             >
-              Send Another Message
+              Send Another Enquiry
             </button>
           </div>
         </div>
@@ -157,28 +160,32 @@ export default function EnquiryForm({
   }
 
   const inputStyle = (hasError) =>
-    `w-full rounded-xl border bg-white px-4 py-3.5 text-sm text-[#17191D] placeholder:text-[#7E8899] transition-all duration-200 focus:outline-none focus:ring-4 ${
+    `w-full rounded-xl border bg-[#FAF9F6] px-4 py-3.5 text-sm text-[#17191D] placeholder:text-[#7E8899] transition-all duration-200 focus:bg-white focus:outline-none focus:ring-4 ${
       hasError
         ? 'border-[#C62828] focus:border-[#C62828] focus:ring-[#C62828]/10'
-        : 'border-[#D8E0EE] hover:border-[#B5C2D8] focus:border-[#253B55] focus:ring-[#253B55]/10'
+        : 'border-[#E5E3DC] hover:border-[#C7C4B9] focus:border-[#253B55] focus:ring-[#253B55]/10'
     }`;
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="flex h-full flex-col justify-between rounded-3xl border border-[#DCE4F2] bg-gradient-to-br from-white via-[#F8FAFE] to-[#EAF0FA] p-8 shadow-[0_24px_60px_-24px_rgba(23,25,29,0.14)] sm:p-11"
+      className="flex h-full flex-col justify-between rounded-3xl border border-[#E5E3DC] bg-white p-8 shadow-[0_18px_46px_-22px_rgba(23,25,29,0.14)] sm:p-11"
     >
       <div>
-        {/* Clean Minimal Header */}
-      <div className="mb-8">
-        <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#17191D] sm:text-[2.2rem]">
-          Book an appointment
-        </h2>
-        <p className="mt-2 text-sm text-[#5B6470]">
-          Come meet us — tell us about your project and we&apos;ll get right back to you.
-        </p>
-      </div>
+        {/* RDS Brand Header */}
+        <div className="mb-7">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#F4F3EF] px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+            Project Consultation
+          </span>
+          <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight text-[#17191D] sm:text-3xl">
+            Send Us Your Project Enquiry
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#5B6470]">
+            Share your requirements and our engineering or interior team will respond promptly.
+          </p>
+        </div>
 
       {/* Hidden Honeypot Anti-Spam Field */}
       <div className="hidden" aria-hidden="true">
@@ -252,6 +259,56 @@ export default function EnquiryForm({
           </div>
         </div>
 
+        {/* Service & Estimated Budget */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="serviceCategory"
+              className="mb-1.5 block text-xs font-semibold text-[#17191D]"
+            >
+              Service
+            </label>
+            <select
+              id="serviceCategory"
+              className={inputStyle(Boolean(errors.serviceCategory))}
+              {...register('serviceCategory')}
+            >
+              <option value="">Choose a service</option>
+              <option value="Pre-Engineered Steel Buildings">Pre-Engineered Steel Buildings</option>
+              <option value="Structural Steel Fabrication">Structural Steel Fabrication</option>
+              <option value="Roofing and Wall Cladding">Roofing and Wall Cladding</option>
+              <option value="Mezzanine Floors and Staircases">Mezzanine Floors and Staircases</option>
+              <option value="Civil and Turnkey Construction">Civil and Turnkey Construction</option>
+              <option value="Crane, Erection and Logistics">Crane, Erection and Logistics</option>
+              <option value="Avelora Interior Solutions">Avelora Interior Solutions</option>
+              <option value="Custom Furniture & Kitchens">Custom Furniture &amp; Kitchens</option>
+              <option value="General Consultation">General Consultation</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="estimatedSize"
+              className="mb-1.5 block text-xs font-semibold text-[#17191D]"
+            >
+              Estimated budget <span className="font-normal text-[#7E8899]">(optional)</span>
+            </label>
+            <select
+              id="estimatedSize"
+              className={inputStyle(false)}
+              {...register('estimatedSize')}
+            >
+              <option value="">Choose a range</option>
+              <option value="Under LKR 5M">Under LKR 5 Million</option>
+              <option value="LKR 5M – 20M">LKR 5M – 20M</option>
+              <option value="LKR 20M – 50M">LKR 20M – 50M</option>
+              <option value="LKR 50M – 150M">LKR 50M – 150M</option>
+              <option value="Above LKR 150M">Above LKR 150M</option>
+              <option value="To be discussed">To be discussed</option>
+            </select>
+          </div>
+        </div>
+
         {/* Message */}
         <div>
           <label htmlFor="projectDescription" className="sr-only">
@@ -274,15 +331,15 @@ export default function EnquiryForm({
 
         {/* Matching Rounded Attachment Field */}
         <div>
-          <label className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-[#C7D3E6] bg-white px-4 py-3.5 text-sm text-[#5B6470] transition-all duration-200 hover:border-[#253B55] hover:bg-[#FAFBFD] hover:text-[#17191D]">
+          <label className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-[#D2CFC5] bg-[#FAF9F6] px-4 py-3.5 text-sm text-[#5B6470] transition-all duration-200 hover:border-[#253B55] hover:bg-white hover:text-[#17191D]">
             <span className="flex min-w-0 items-center gap-2.5">
-              <Paperclip className="h-4 w-4 shrink-0 text-[#253B55]" />
+              <Paperclip className="h-4 w-4 shrink-0 text-[#8C6D14]" />
               <span className="truncate">
                 Attach drawings or documents{' '}
                 <span className="text-xs text-[#8A94A6]">(optional, PDF/JPG/PNG/DOCX)</span>
               </span>
             </span>
-            <span className="shrink-0 rounded-lg bg-[#EEF3FB] px-3 py-1 text-xs font-semibold text-[#253B55] transition group-hover:bg-[#253B55] group-hover:text-white">
+            <span className="shrink-0 rounded-lg bg-[#F4F3EF] px-3 py-1 text-xs font-semibold text-[#253B55] transition group-hover:bg-[#253B55] group-hover:text-white">
               Browse
             </span>
             <input
@@ -338,12 +395,12 @@ export default function EnquiryForm({
       ) : null}
       </div>
 
-      {/* Full-Width Pill Submit Button */}
+      {/* Full-Width Rounded RDS Submit Button */}
       <div className="mt-7">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="focus-ring-brand inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#253B55] px-8 py-4 font-heading text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(37,59,85,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1B2D42] disabled:cursor-not-allowed disabled:opacity-60"
+          className="focus-ring-brand inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#253B55] px-8 py-4 font-heading text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(37,59,85,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1B2D42] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? (
             <>
