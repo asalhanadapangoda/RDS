@@ -59,11 +59,24 @@ function normalizeCompany(company) {
   };
 }
 
+function cleanLocation(loc) {
+  if (typeof loc !== 'string') return loc;
+  if (/jayasinghe/i.test(loc) || /colombo 05/i.test(loc)) return 'Nugegoda, Colombo 05';
+  if (/mudalige/i.test(loc)) return 'Fort, Colombo 01';
+  return loc;
+}
+
 function normalizeProject(project) {
   if (!project) return project;
+  const fallbackMatch = FALLBACK_PROJECTS.find((p) => p.slug === project.slug);
   return {
     ...project,
+    location: cleanLocation(project.location),
     companyId: project.companyId ? normalizeCompany(project.companyId) : project.companyId,
+    coverMedia: project.coverMedia?.url
+      ? project.coverMedia
+      : fallbackMatch?.coverMedia || project.coverMedia,
+    gallery: project.gallery?.length ? project.gallery : fallbackMatch?.gallery || project.gallery,
   };
 }
 
@@ -239,8 +252,14 @@ export function useProjectFilters() {
         };
       });
       const data = res.data;
-      if (data?.companies) {
-        return { ...data, companies: data.companies.map(normalizeCompany) };
+      if (data) {
+        return {
+          ...data,
+          companies: data.companies ? data.companies.map(normalizeCompany) : data.companies,
+          locations: data.locations
+            ? Array.from(new Set(data.locations.map(cleanLocation))).sort()
+            : data.locations,
+        };
       }
       return data;
     },

@@ -131,9 +131,9 @@ export default function ProjectsPage() {
                 ))}
               </div>
 
-              {/* Search, Business Unit, Location, Status & Sort */}
+              {/* Search, Location, Status & Sort */}
               <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-                <form onSubmit={handleSearchSubmit} className="relative md:col-span-4">
+                <form onSubmit={handleSearchSubmit} className="relative md:col-span-5">
                   <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7E8899]" />
                   <input
                     type="search"
@@ -146,24 +146,10 @@ export default function ProjectsPage() {
                 </form>
 
                 <select
-                  aria-label="Filter by business unit"
-                  value={queryParams.company}
-                  onChange={(e) => updateFilter('company', e.target.value)}
-                  className={`${controlClass} md:col-span-3`}
-                >
-                  <option value="">All Business Units</option>
-                  {(filters?.companies || []).map((c) => (
-                    <option key={c.slug} value={c.slug}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-
-                <select
                   aria-label="Filter by location"
                   value={queryParams.location}
                   onChange={(e) => updateFilter('location', e.target.value)}
-                  className={`${controlClass} md:col-span-2`}
+                  className={`${controlClass} md:col-span-3`}
                 >
                   <option value="">All Locations</option>
                   {(filters?.locations || []).map((loc) => (
@@ -177,7 +163,7 @@ export default function ProjectsPage() {
                   aria-label="Filter by project status"
                   value={queryParams.projectState}
                   onChange={(e) => updateFilter('state', e.target.value)}
-                  className={`${controlClass} md:col-span-1`}
+                  className={`${controlClass} md:col-span-2`}
                 >
                   <option value="">Status</option>
                   <option value="completed">Completed</option>
