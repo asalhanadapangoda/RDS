@@ -195,10 +195,10 @@ export default function GroupPage() {
             return (
               <div
                 key={unit.slug}
-                className={`grid grid-cols-1 border lg:grid-cols-12 ${
+                className={`grid grid-cols-1 overflow-hidden rounded-3xl border shadow-[0_18px_46px_-22px_rgba(23,25,29,0.14)] lg:grid-cols-12 ${
                   isAvelora
                     ? 'border-[#D8CEC0] bg-[#F7F3EC]'
-                    : 'border-[#DDDBD4] bg-[#F4F3EF]'
+                    : 'border-[#E5E3DC] bg-white'
                 }`}
               >
                 <div className="flex flex-col justify-between p-8 sm:p-10 lg:col-span-7">
@@ -246,7 +246,7 @@ export default function GroupPage() {
                     title={unit.name}
                     subtitle={unit.tagline}
                     badge={isAvelora ? 'Interior Design' : 'RDS Engineering'}
-                    aspect="h-full min-h-[260px]"
+                    aspect="h-[260px] sm:h-[310px] lg:h-[340px]"
                   />
                 </div>
               </div>

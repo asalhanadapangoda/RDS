@@ -9,11 +9,13 @@ export default function ContactPage() {
   const { data: settings } = useSiteSettings();
   const contact = settings?.globalContact || {};
 
-  const officeAddress =
+  const officeAddress = (
     contact.registeredOffice ||
-    'No. 494/1/D, 10th Mile Post Road, Werahera, Boralesgamuwa, Sri Lanka';
-  const workshopAddress =
-    contact.workshopAddress || 'No. 245, Moragahahena Gonapola Road, Thalagala, Sri Lanka';
+    'No. 494/1/D, 10th Mile Post Road, Werahera, Boralesgamuwa, Sri Lanka'
+  ).replace(/Sri Lanka/g, 'Sri\u00A0Lanka');
+  const workshopAddress = (
+    contact.workshopAddress || 'No. 245, Moragahahena Gonapola Road, Thalagala, Sri Lanka'
+  ).replace(/Sri Lanka/g, 'Sri\u00A0Lanka');
   const phone = contact.phone || '077 2177729';
   const phoneE164 = contact.phoneE164 || '+94772177729';
   const email = contact.email || 'rdsconstructionpvt@gmail.com';
@@ -117,12 +119,12 @@ export default function ContactPage() {
 
       {/* Main Enquiry Form + Detailed Offices */}
       <section className="section-spacing bg-[#F4F3EF]">
-        <div className="container-architectural grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="container-architectural grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
+          <div className="flex flex-col lg:col-span-7">
             <EnquiryForm sourcePage="/contact" />
           </div>
 
-          <aside className="space-y-6 lg:col-span-5">
+          <aside className="flex flex-col justify-between gap-6 lg:col-span-5">
             <div className="rounded-3xl border border-[#2E343E] bg-gradient-to-br from-[#17191D] via-[#1C212A] to-[#253B55]/70 p-8 text-white shadow-[0_24px_60px_-24px_rgba(23,25,29,0.45)] sm:p-9">
               <p className="text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase">
                 RDS Building Constructors

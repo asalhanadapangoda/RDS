@@ -167,9 +167,10 @@ export default function EnquiryForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-3xl border border-[#DCE4F2] bg-gradient-to-br from-white via-[#F8FAFE] to-[#EAF0FA] p-8 shadow-[0_24px_60px_-24px_rgba(23,25,29,0.14)] sm:p-11"
+      className="flex h-full flex-col justify-between rounded-3xl border border-[#DCE4F2] bg-gradient-to-br from-white via-[#F8FAFE] to-[#EAF0FA] p-8 shadow-[0_24px_60px_-24px_rgba(23,25,29,0.14)] sm:p-11"
     >
-      {/* Clean Minimal Header */}
+      <div>
+        {/* Clean Minimal Header */}
       <div className="mb-8">
         <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#17191D] sm:text-[2.2rem]">
           Book an appointment
@@ -271,11 +272,19 @@ export default function EnquiryForm({
           ) : null}
         </div>
 
-        {/* Subtle Optional File Attachment Control */}
-        <div className="pt-1">
-          <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[#5B6470] transition hover:text-[#253B55]">
-            <Paperclip className="h-3.5 w-3.5" />
-            <span>Attach drawings or documents (optional, PDF/JPG/PNG/DOCX)</span>
+        {/* Matching Rounded Attachment Field */}
+        <div>
+          <label className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-[#C7D3E6] bg-white px-4 py-3.5 text-sm text-[#5B6470] transition-all duration-200 hover:border-[#253B55] hover:bg-[#FAFBFD] hover:text-[#17191D]">
+            <span className="flex min-w-0 items-center gap-2.5">
+              <Paperclip className="h-4 w-4 shrink-0 text-[#253B55]" />
+              <span className="truncate">
+                Attach drawings or documents{' '}
+                <span className="text-xs text-[#8A94A6]">(optional, PDF/JPG/PNG/DOCX)</span>
+              </span>
+            </span>
+            <span className="shrink-0 rounded-lg bg-[#EEF3FB] px-3 py-1 text-xs font-semibold text-[#253B55] transition group-hover:bg-[#253B55] group-hover:text-white">
+              Browse
+            </span>
             <input
               type="file"
               multiple
@@ -327,6 +336,7 @@ export default function EnquiryForm({
           <span>{submitError}</span>
         </div>
       ) : null}
+      </div>
 
       {/* Full-Width Pill Submit Button */}
       <div className="mt-7">

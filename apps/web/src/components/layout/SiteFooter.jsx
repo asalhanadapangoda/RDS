@@ -109,16 +109,20 @@ export default function SiteFooter({ isAvelora = false }) {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" />
                 <span>
                   <strong className="block text-white">Registered Office</strong>
-                  {contact.registeredOffice ||
-                    'No. 494/1/D, 10th Mile Post Road, Werahera, Boralesgamuwa, Sri Lanka'}
+                  {(
+                    contact.registeredOffice ||
+                    'No. 494/1/D, 10th Mile Post Road, Werahera, Boralesgamuwa, Sri Lanka'
+                  ).replace(/Sri Lanka/g, 'Sri\u00A0Lanka')}
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" />
                 <span>
                   <strong className="block text-white">14,000 sq.ft Fabrication Workshop</strong>
-                  {contact.workshopAddress ||
-                    'No. 245, Moragahahena Gonapola Road, Thalagala, Sri Lanka'}
+                  {(
+                    contact.workshopAddress ||
+                    'No. 245, Moragahahena Gonapola Road, Thalagala, Sri Lanka'
+                  ).replace(/Sri Lanka/g, 'Sri\u00A0Lanka')}
                 </span>
               </li>
               <li className="flex items-center gap-3">

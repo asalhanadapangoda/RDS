@@ -468,66 +468,87 @@ export default function HomePage() {
             }
           />
 
-          {/* Flagship Lead Project (8 / 4 Split) */}
+          {/* Flagship Lead Project (7 / 5 Modern Split) */}
           {featuredProjects[0] ? (
             <ScrollReveal className="mt-12">
               <Link
                 to={`/projects/${featuredProjects[0].slug}`}
-                className="group grid grid-cols-1 border border-[#DDDBD4] bg-[#F4F3EF] transition hover:border-[#253B55] lg:grid-cols-12"
+                className="group grid grid-cols-1 overflow-hidden rounded-3xl border border-[#E5E3DC] bg-gradient-to-br from-white via-[#FAFCFF] to-[#F1F5FB] shadow-[0_22px_56px_-22px_rgba(23,25,29,0.18)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#253B55]/35 hover:shadow-[0_32px_68px_-22px_rgba(23,25,29,0.24)] lg:grid-cols-12"
               >
-                <div className="lg:col-span-8">
+                <div className="relative overflow-hidden lg:col-span-7">
                   <ArchitecturalMediaFrame
                     media={featuredProjects[0].coverMedia}
                     title={featuredProjects[0].title}
                     subtitle={`${featuredProjects[0].location} · ${featuredProjects[0].areaDisplay ||
                       formatAreaSqFt(featuredProjects[0].buildingAreaSqFt)
                       }`}
-                    badge={featuredProjects[0].projectState}
-                    aspect="aspect-[16/10]"
+                    aspect="h-[280px] sm:h-[360px] lg:h-[430px]"
+                    imageClassName="transition-transform duration-700 ease-out group-hover:scale-105"
                   />
+                  {featuredProjects[0].projectState ? (
+                    <span className="absolute top-5 left-5 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#253B55] capitalize shadow-sm backdrop-blur-sm">
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${featuredProjects[0].projectState === 'completed'
+                          ? 'bg-[#1E6B45]'
+                          : 'bg-[#D4AF37]'
+                          }`}
+                      />
+                      {featuredProjects[0].projectState}
+                    </span>
+                  ) : null}
                 </div>
-                <div className="flex flex-col justify-between p-8 lg:col-span-4 lg:p-10">
+
+                <div className="flex flex-col justify-between p-8 lg:col-span-5 lg:p-11">
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center gap-2">
                       {(featuredProjects[0].categoryIds || []).map((c) => (
                         <span
                           key={c.slug}
-                          className="border border-[#DDDBD4] bg-white px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#253B55] uppercase"
+                          className="rounded-full border border-[#DCE4F2] bg-white px-3 py-1 text-[11px] font-semibold text-[#253B55]"
                         >
                           {c.name}
                         </span>
                       ))}
+                      {featuredProjects[0].areaDisplay || featuredProjects[0].buildingAreaSqFt ? (
+                        <span className="tabular-nums-engineering rounded-full bg-[#D4AF37]/15 px-3 py-1 text-[11px] font-bold text-[#8C6D14]">
+                          {featuredProjects[0].areaDisplay ||
+                            formatAreaSqFt(featuredProjects[0].buildingAreaSqFt)}
+                        </span>
+                      ) : null}
                     </div>
-                    <h3 className="font-heading text-2xl font-semibold text-[#17191D] group-hover:text-[#253B55]">
+
+                    <h3 className="font-heading text-2xl leading-snug font-bold tracking-tight text-[#17191D] transition-colors group-hover:text-[#253B55] sm:text-3xl">
                       {featuredProjects[0].title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#3E4652]">
+
+                    <p className="text-sm leading-relaxed text-[#4C5562] sm:text-base">
                       {featuredProjects[0].overview}
                     </p>
                   </div>
 
-                  <div className="mt-8 space-y-2 border-t border-[#DDDBD4] pt-5 text-xs text-[#5B6470]">
-                    {featuredProjects[0].clientName ? (
-                      <p>
-                        <strong className="text-[#17191D]">Client:</strong>{' '}
-                        {featuredProjects[0].clientName}
-                      </p>
-                    ) : null}
-                    <p className="flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-[#8C6D14]" />
-                      <span>{featuredProjects[0].location}</span>
-                    </p>
-                    {featuredProjects[0].areaDisplay || featuredProjects[0].buildingAreaSqFt ? (
-                      <p className="tabular-nums-engineering font-semibold text-[#253B55]">
-                        Scale:{' '}
-                        {featuredProjects[0].areaDisplay ||
-                          formatAreaSqFt(featuredProjects[0].buildingAreaSqFt)}
-                      </p>
-                    ) : null}
-                    <span className="inline-flex items-center gap-1.5 pt-2 font-semibold tracking-[0.12em] text-[#17191D] uppercase">
-                      View Case Study
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
+                  <div className="mt-8 space-y-4 border-t border-[#E4E7EE] pt-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#5B6470]">
+                      {featuredProjects[0].clientName ? (
+                        <span>
+                          <strong className="text-[#17191D]">Client:</strong>{' '}
+                          {featuredProjects[0].clientName}
+                        </span>
+                      ) : null}
+                      <span className="inline-flex items-center gap-1.5 font-medium text-[#17191D]">
+                        <MapPin className="h-3.5 w-3.5 text-[#8C6D14]" />
+                        <span>{featuredProjects[0].location}</span>
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="inline-flex items-center gap-2 font-heading text-sm font-bold text-[#253B55] transition-colors group-hover:text-[#17191D]">
+                        <span>View Case Study</span>
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4F2] bg-white text-[#253B55] transition-all duration-300 group-hover:border-[#253B55] group-hover:bg-[#253B55] group-hover:text-[#D4AF37]">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
                   </div>
                 </div>
               </Link>
@@ -535,7 +556,7 @@ export default function HomePage() {
           ) : null}
 
           {/* Asymmetric Secondary Editorial Pairs */}
-          <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-12">
+          <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-12">
             {featuredProjects.slice(1, 5).map((project, index) => {
               const spanClass =
                 index === 0 || index === 3 ? 'md:col-span-7' : 'md:col-span-5';
@@ -543,32 +564,55 @@ export default function HomePage() {
                 <ScrollReveal key={project.slug} delay={index * 0.08} className={spanClass}>
                   <Link
                     to={`/projects/${project.slug}`}
-                    className="group flex h-full flex-col border border-[#DDDBD4] bg-white transition hover:border-[#253B55]"
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_14px_36px_-18px_rgba(23,25,29,0.16)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#253B55]/35 hover:shadow-[0_24px_50px_-18px_rgba(23,25,29,0.22)]"
                   >
-                    <ArchitecturalMediaFrame
-                      media={project.coverMedia}
-                      title={project.title}
-                      subtitle={project.location}
-                      badge={project.projectState}
-                      aspect="aspect-[16/10]"
-                    />
+                    <div className="relative overflow-hidden">
+                      <ArchitecturalMediaFrame
+                        media={project.coverMedia}
+                        title={project.title}
+                        subtitle={project.location}
+                        aspect="h-[240px] sm:h-[270px]"
+                        imageClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      {project.projectState ? (
+                        <span className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#253B55] capitalize shadow-sm backdrop-blur-sm">
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${project.projectState === 'completed'
+                              ? 'bg-[#1E6B45]'
+                              : 'bg-[#D4AF37]'
+                              }`}
+                          />
+                          {project.projectState}
+                        </span>
+                      ) : null}
+                    </div>
+
                     <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-[0.14em] text-[#8C6D14] uppercase">
                           <span>{project.categoryIds?.[0]?.name || 'Structural Steel'}</span>
-                          <span className="tabular-nums-engineering text-[#253B55]">
-                            {project.areaDisplay || formatAreaSqFt(project.buildingAreaSqFt)}
-                          </span>
+                          {project.areaDisplay || project.buildingAreaSqFt ? (
+                            <span className="tabular-nums-engineering rounded-full bg-[#F4F3EF] px-2.5 py-0.5 text-[11px] font-semibold text-[#253B55] normal-case tracking-normal">
+                              {project.areaDisplay || formatAreaSqFt(project.buildingAreaSqFt)}
+                            </span>
+                          ) : null}
                         </div>
-                        <h3 className="font-heading text-xl font-semibold text-[#17191D] group-hover:text-[#253B55]">
+                        <h3 className="font-heading text-xl font-bold text-[#17191D] transition-colors group-hover:text-[#253B55]">
                           {project.title}
                         </h3>
-                        <p className="line-clamp-2 text-sm text-[#5B6470]">{project.overview}</p>
+                        <p className="line-clamp-2 text-sm leading-relaxed text-[#5B6470]">
+                          {project.overview}
+                        </p>
                       </div>
-                      <div className="mt-5 flex items-center justify-between border-t border-[#DDDBD4] pt-4 text-xs text-[#5B6470]">
-                        <span>{project.location}</span>
-                        <span className="font-semibold text-[#17191D] group-hover:text-[#253B55]">
-                          Case Study &rarr;
+
+                      <div className="mt-5 flex items-center justify-between border-t border-[#ECEBE6] pt-4 text-xs text-[#5B6470]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin className="h-3.5 w-3.5 text-[#8C6D14]" />
+                          <span>{project.location}</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-[#253B55] transition-colors group-hover:text-[#17191D]">
+                          <span>Case Study</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
                       </div>
                     </div>
@@ -583,8 +627,17 @@ export default function HomePage() {
       {/* ============================================================
           SECTION 06: OUR FACILITIES (14,000 SQ.FT WORKSHOP)
          ============================================================ */}
-      <section className="section-spacing bg-[#17191D] text-white">
-        <div className="container-architectural">
+      <section className="section-spacing relative overflow-hidden bg-[#17191D] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#253B55]/30 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/4 h-80 w-80 rounded-full bg-[#D4AF37]/8 blur-3xl"
+        />
+
+        <div className="container-architectural relative z-10">
           <SectionHeader
             eyebrow="Manufacturing & Facilities"
             title="14,000 sq.ft In-House Steel Fabrication Workshop"
@@ -597,59 +650,101 @@ export default function HomePage() {
             }
           />
 
-          <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <ArchitecturalMediaFrame
-                media={workshop?.gallery?.[0]}
-                title="Thalagala Fabrication Plant — 14,000 sq.ft"
-                subtitle="No. 245, Moragahahena Gonapola Road, Thalagala, Sri Lanka"
-                badge="In-House Manufacturing"
-                aspect="aspect-[16/10]"
-              />
-            </div>
+          <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-12">
+            {/* Rounded Workshop Feature Frame */}
+            <ScrollReveal className="lg:col-span-7">
+              <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#20242B] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.65)]">
+                <ArchitecturalMediaFrame
+                  media={workshop?.gallery?.[0]}
+                  title="Thalagala Fabrication Plant — 14,000 sq.ft"
+                  subtitle="No. 245, Moragahahena Gonapola Road, Thalagala, Sri Lanka"
+                  aspect="h-[300px] sm:h-[380px] lg:h-[450px]"
+                  imageClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17191D]/80 via-transparent to-[#17191D]/25"
+                />
+                <span className="absolute top-5 left-5 z-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#17191D]/65 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#D4AF37] uppercase backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+                  In-House Manufacturing · 14,000 sq.ft
+                </span>
+                <div className="absolute right-5 bottom-5 left-5 z-10 flex flex-wrap items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#17191D]/70 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                    <MapPin className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    <span>Thalagala, Sri Lanka</span>
+                  </span>
+                </div>
+              </div>
+            </ScrollReveal>
 
-            <div className="flex flex-col justify-between border border-[#2E343E] bg-[#20242B] p-8 lg:col-span-5">
-              <div className="space-y-4">
-                <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.16em] text-[#D4AF37] uppercase">
-                  <Factory className="h-4 w-4" />
-                  <span>Workshop Equipment</span>
-                </div>
-                <p className="text-sm leading-relaxed text-[#A7ADB4]">
-                  Equipped for end-to-end structural steel fabrication and paired with our dedicated
-                  site lifting and erection fleet.
-                </p>
-                <div className="grid grid-cols-2 gap-3 pt-2">
-                  {(workshop?.equipmentList || []).map((eq) => (
-                    <div
-                      key={eq.name}
-                      className="flex items-center gap-2 border border-[#2E343E] bg-[#17191D] px-3 py-2.5 text-xs text-white"
-                    >
-                      <Wrench className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]" />
-                      <span>{eq.name}</span>
+            {/* Modern Dark Glass Equipment Panel */}
+            <ScrollReveal delay={0.08} className="lg:col-span-5">
+              <div className="flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-gradient-to-br from-[#21262E] via-[#1C212A] to-[#253B55]/45 p-7 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.5)] sm:p-9">
+                <div className="space-y-5">
+                  <div className="flex items-center gap-3.5">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D4AF37]/15 text-[#D4AF37]">
+                      <Factory className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="text-[11px] font-semibold tracking-[0.18em] text-[#D4AF37] uppercase">
+                        In-House Fleet
+                      </p>
+                      <h3 className="font-heading text-lg font-bold text-white">
+                        Workshop Equipment
+                      </h3>
                     </div>
-                  ))}
+                  </div>
+
+                  <p className="text-sm leading-relaxed text-[#B9C0C9]">
+                    Equipped for end-to-end structural steel fabrication and paired with our
+                    dedicated site lifting and erection fleet.
+                  </p>
+
+                  <div className="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">
+                    {(workshop?.equipmentList || []).map((eq) => (
+                      <div
+                        key={eq.name}
+                        className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 text-xs font-medium text-white transition hover:border-[#D4AF37]/40 hover:bg-white/[0.08]"
+                      >
+                        <Wrench className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]" />
+                        <span>{eq.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-7 flex items-start gap-2.5 border-t border-white/10 pt-5 text-xs text-[#B9C0C9]">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" />
+                  <span>
+                    <strong className="text-white">Plant Address:</strong> No. 245, Moragahahena
+                    Gonapola Road, Thalagala,{' '}
+                    <span className="whitespace-nowrap">Sri Lanka</span>
+                  </span>
                 </div>
               </div>
-              <div className="mt-8 border-t border-[#2E343E] pt-5 text-xs text-[#A7ADB4]">
-                <strong className="text-white">Plant Address:</strong> No. 245, Moragahahena
-                Gonapola Road, Thalagala, Sri Lanka
-              </div>
-            </div>
+            </ScrollReveal>
           </div>
 
-          {/* 6 Fabrication Process Strip */}
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {(workshop?.processes || []).map((proc) => (
-              <div
-                key={proc.title}
-                className="border border-[#2E343E] bg-[#20242B]/80 p-5"
-              >
-                <p className="tabular-nums-engineering text-xs font-semibold text-[#D4AF37]">
-                  0{proc.order}
-                </p>
-                <h3 className="mt-2 font-heading text-sm font-semibold text-white">{proc.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#A7ADB4]">{proc.description}</p>
-              </div>
+          {/* 6 Modern Fabrication Process Cards */}
+          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+            {(workshop?.processes || []).map((proc, idx) => (
+              <ScrollReveal key={proc.title} delay={idx * 0.05} className="h-full">
+                <div className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/45 hover:bg-white/[0.08]">
+                  <div>
+                    <span className="tabular-nums-engineering inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#D4AF37]/15 font-heading text-xs font-bold text-[#D4AF37] transition-colors group-hover:bg-[#D4AF37] group-hover:text-[#17191D]">
+                      0{proc.order}
+                    </span>
+                    <h3 className="mt-4 font-heading text-sm font-bold text-white">
+                      {proc.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#A7ADB4]">
+                      {proc.description}
+                    </p>
+                  </div>
+                  <div className="mt-4 h-[2px] w-6 rounded-full bg-[#D4AF37]/40 transition-all duration-300 group-hover:w-12 group-hover:bg-[#D4AF37]" />
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -706,9 +801,8 @@ export default function HomePage() {
                   ) : null}
 
                   <ol
-                    className={`grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7 ${
-                      rowIdx === 1 ? 'mt-6 lg:mt-0' : ''
-                    }`}
+                    className={`grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7 ${rowIdx === 1 ? 'mt-6 lg:mt-0' : ''
+                      }`}
                   >
                     {rowStages.map((stage, localIdx) => {
                       const idx = rowIdx * 4 + localIdx;

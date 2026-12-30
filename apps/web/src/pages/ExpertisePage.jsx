@@ -342,7 +342,7 @@ export default function ExpertisePage() {
                       title={pillar.title}
                       subtitle={pillar.applications || pillar.scope}
                       badge={`Pillar ${num}`}
-                      aspect="h-full min-h-[280px]"
+                      aspect="h-[260px] sm:h-[310px] lg:h-[350px]"
                       imageClassName="transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>

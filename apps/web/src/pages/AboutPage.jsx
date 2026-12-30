@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Award, Building2, CheckCircle2, Compass, Target } from 'lucide-react';
+import { Award, Building2, CheckCircle2, Compass, Quote, Target } from 'lucide-react';
 import { buildBreadcrumbJsonLd } from '@rds/shared';
+import ScrollReveal from '../components/motion/ScrollReveal.jsx';
 import SeoHead from '../components/seo/SeoHead.jsx';
 import { SITE_URL } from '../components/seo/headContext.js';
 import Button from '../components/ui/Button.jsx';
@@ -34,6 +35,15 @@ export default function AboutPage() {
         ? 'Our Story | About RDS Group'
         : 'About RDS Group of Companies';
 
+  const coreValues = mainCompany.coreValues || [
+    'Quality excellence',
+    'Integrity',
+    'Safety',
+    'Innovation',
+    'Timely delivery',
+    'Customer satisfaction',
+  ];
+
   return (
     <>
       <SeoHead
@@ -46,31 +56,43 @@ export default function AboutPage() {
         ])}
       />
 
-      {/* Page Hero */}
-      <section className="bg-architectural-grid-dark bg-[#17191D] py-20 text-white">
-        <div className="container-architectural space-y-6">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
-            About RDS Group
-          </p>
-          <h1 className="max-w-3xl font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl">
+      {/* Modern Ambient Dark Hero */}
+      <section className="relative overflow-hidden bg-[#17191D] py-20 text-white lg:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#253B55]/35 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-3xl"
+        />
+
+        <div className="container-architectural relative z-10 space-y-6">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+            <span>About RDS Group</span>
+          </div>
+
+          <h1 className="max-w-3xl font-heading text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
             Engineering Strength. Building Excellence.
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-[#A7ADB4] sm:text-lg">
+
+          <p className="max-w-2xl text-base leading-relaxed text-[#B9C0C9] sm:text-lg">
             {mainCompany.overview}
           </p>
 
-          {/* Sub-route Navigation */}
-          <nav aria-label="About sections" className="flex flex-wrap gap-2 pt-4">
+          {/* Modern Pill Sub-route Navigation */}
+          <nav aria-label="About sections" className="flex flex-wrap gap-2.5 pt-3">
             {ABOUT_TABS.map((tab) => {
               const active = location.pathname === tab.to;
               return (
                 <Link
                   key={tab.to}
                   to={tab.to}
-                  className={`border px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition ${
+                  className={`rounded-full px-5 py-2 text-xs font-semibold transition-all ${
                     active
-                      ? 'border-[#D4AF37] bg-[#D4AF37] text-[#17191D]'
-                      : 'border-[#2E343E] text-[#A7ADB4] hover:border-white hover:text-white'
+                      ? 'bg-[#D4AF37] text-[#17191D] shadow-sm'
+                      : 'border border-white/15 bg-white/5 text-[#D8DEE6] hover:border-white/40 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -82,146 +104,174 @@ export default function AboutPage() {
       </section>
 
       {/* Main Content */}
-      <section className="section-spacing bg-white">
-        <div className="container-architectural space-y-16">
-          {/* Story & Corporate Credentials */}
+      <section className="section-spacing bg-[#F4F3EF]">
+        <div className="container-architectural space-y-10">
+          {/* Story & Verified Corporate Profile */}
           {!isLeadership && !isVision ? (
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-              <div className="space-y-5 lg:col-span-7">
-                <p className="text-xs font-semibold tracking-[0.18em] text-[#8C6D14] uppercase">
-                  Our Story &amp; Approach
-                </p>
-                <h2 className="font-heading text-3xl font-semibold text-[#17191D]">
-                  From Engineering Concept Through Fabrication, Erection &amp; Handover
-                </h2>
-                <p className="text-base leading-relaxed text-[#3E4652]">
-                  RDS Building Constructors provides customised structural steel,
-                  pre-engineered building, civil construction, roofing and cladding solutions across
-                  Sri Lanka. By integrating in-house engineering coordination with our 14,000 sq.ft
-                  Thalagala fabrication plant and dedicated heavy lifting resources, we maintain
-                  strict quality and schedule discipline on every contract.
-                </p>
-                <p className="text-base leading-relaxed text-[#3E4652]">
-                  Beyond industrial and commercial steel construction, RDS Group operates dedicated
-                  specialist units—RDS Roofing, RDS Heavy Solutions, and Avelora Interior
-                  Solutions—delivering a cohesive lifecycle partner for developers, manufacturers,
-                  and hospitality brands.
-                </p>
-              </div>
-
-              <div className="border border-[#DDDBD4] bg-[#F4F3EF] p-8 lg:col-span-5">
-                <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#253B55] uppercase">
-                  <Building2 className="h-4 w-4" />
-                  <span>Verified Corporate Profile</span>
+            <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12">
+              <ScrollReveal className="lg:col-span-7">
+                <div className="flex h-full flex-col justify-between rounded-3xl border border-[#E5E3DC] bg-white p-8 shadow-[0_18px_46px_-22px_rgba(23,25,29,0.14)] sm:p-10">
+                  <div className="space-y-4">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#F4F3EF] px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
+                      Our Story &amp; Approach
+                    </span>
+                    <h2 className="font-heading text-2xl leading-snug font-bold tracking-tight text-[#17191D] sm:text-3xl">
+                      From Engineering Concept Through Fabrication, Erection &amp; Handover
+                    </h2>
+                    <p className="text-base leading-relaxed text-[#4C5562]">
+                      RDS Building Constructors provides customised structural steel, pre-engineered
+                      building, civil construction, roofing and cladding solutions across Sri Lanka.
+                      By integrating in-house engineering coordination with our 14,000 sq.ft
+                      Thalagala fabrication plant and dedicated heavy lifting resources, we maintain
+                      strict quality and schedule discipline on every contract.
+                    </p>
+                    <p className="text-base leading-relaxed text-[#4C5562]">
+                      Beyond industrial and commercial steel construction, RDS Group operates
+                      dedicated specialist units—RDS Roofing, RDS Heavy Solutions, and Avelora
+                      Interior Solutions—delivering a cohesive lifecycle partner for developers,
+                      manufacturers, and hospitality brands.
+                    </p>
+                  </div>
                 </div>
-                <dl className="mt-6 space-y-4 text-sm">
-                  <div className="border-b border-[#DDDBD4] pb-3">
-                    <dt className="text-xs text-[#5B6470]">Registered Entity</dt>
-                    <dd className="font-semibold text-[#17191D]">
-                      RDS Building Constructors
-                    </dd>
-                  </div>
-                  <div className="border-b border-[#DDDBD4] pb-3">
-                    <dt className="text-xs text-[#5B6470]">Registered Office</dt>
-                    <dd className="font-semibold text-[#17191D]">
-                      Werahera, Boralesgamuwa, Sri Lanka
-                    </dd>
-                  </div>
-                  <div className="border-b border-[#DDDBD4] pb-3">
-                    <dt className="text-xs text-[#5B6470]">Banking Partners</dt>
-                    <dd className="font-semibold text-[#17191D]">
-                      Hatton National Bank · Sampath Bank
-                    </dd>
-                  </div>
+              </ScrollReveal>
+
+              <ScrollReveal delay={0.08} className="lg:col-span-5">
+                <div className="flex h-full flex-col justify-between rounded-3xl border border-[#DCE4F2] bg-gradient-to-br from-white via-[#FAFCFF] to-[#EEF3FB] p-8 shadow-[0_18px_46px_-22px_rgba(23,25,29,0.14)] sm:p-10">
                   <div>
-                    <dt className="text-xs text-[#5B6470]">Fabrication Plant</dt>
-                    <dd className="font-semibold text-[#17191D]">
-                      14,000 sq.ft · Thalagala, Sri Lanka
-                    </dd>
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#253B55]/10 text-[#253B55]">
+                        <Building2 className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <p className="text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
+                          Corporate Facts
+                        </p>
+                        <h3 className="font-heading text-lg font-bold text-[#17191D]">
+                          Verified Corporate Profile
+                        </h3>
+                      </div>
+                    </div>
+
+                    <dl className="mt-7 space-y-4 text-sm">
+                      {[
+                        { dt: 'Primary Entity', dd: 'RDS Building Constructors' },
+                        { dt: 'Registered Office', dd: 'Werahera, Boralesgamuwa, Sri\u00A0Lanka' },
+                        { dt: 'Banking Partners', dd: 'Hatton National Bank · Sampath Bank' },
+                        { dt: 'Fabrication Plant', dd: '14,000 sq.ft · Thalagala, Sri\u00A0Lanka' },
+                      ].map((row, idx, arr) => (
+                        <div
+                          key={row.dt}
+                          className={
+                            idx < arr.length - 1 ? 'border-b border-[#E2E8F2] pb-3.5' : ''
+                          }
+                        >
+                          <dt className="text-xs font-medium text-[#5B6470]">{row.dt}</dt>
+                          <dd className="mt-0.5 font-heading font-bold text-[#17191D]">{row.dd}</dd>
+                        </div>
+                      ))}
+                    </dl>
                   </div>
-                </dl>
-              </div>
+                </div>
+              </ScrollReveal>
             </div>
           ) : null}
 
-          {/* Leadership Section */}
+          {/* Executive Leadership Section */}
           {!isStory && !isVision && md ? (
-            <div className="border border-[#DDDBD4] bg-[#F4F3EF] p-8 sm:p-12">
-              <p className="text-xs font-semibold tracking-[0.18em] text-[#8C6D14] uppercase">
-                Executive Leadership
-              </p>
-              <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
-                <div className="space-y-2 lg:col-span-4">
-                  <h2 className="font-heading text-2xl font-semibold text-[#17191D]">{md.name}</h2>
-                  <p className="text-sm font-medium text-[#253B55]">{md.role}</p>
-                  <p className="pt-2 text-sm leading-relaxed text-[#5B6470]">{md.bio}</p>
-                </div>
-                <div className="border-t border-[#DDDBD4] pt-6 lg:col-span-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-                  <p className="text-xs font-semibold tracking-[0.14em] text-[#5B6470] uppercase">
-                    Managing Director&apos;s Message
-                  </p>
-                  <blockquote className="mt-4 font-heading text-xl leading-relaxed font-medium text-[#17191D] sm:text-2xl">
-                    &ldquo;{md.messageQuote}&rdquo;
-                  </blockquote>
+            <ScrollReveal>
+              <div className="rounded-3xl border border-[#E5E3DC] bg-white p-8 shadow-[0_18px_46px_-22px_rgba(23,25,29,0.14)] sm:p-11">
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                  <div className="space-y-4 lg:col-span-4">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#F4F3EF] px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
+                      Executive Leadership
+                    </span>
+                    <div className="flex items-center gap-4 pt-1">
+                      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#253B55] font-heading text-lg font-bold text-[#D4AF37]">
+                        {(md.name || 'MD')
+                          .replace(/^Mr\.?\s*/i, '')
+                          .split(' ')
+                          .slice(0, 2)
+                          .map((w) => w[0])
+                          .join('')}
+                      </span>
+                      <div>
+                        <h2 className="font-heading text-xl font-bold text-[#17191D]">{md.name}</h2>
+                        <p className="text-xs font-semibold text-[#253B55]">{md.role}</p>
+                      </div>
+                    </div>
+                    <p className="text-sm leading-relaxed text-[#5B6470]">{md.bio}</p>
+                  </div>
+
+                  <div className="relative rounded-2xl border border-[#ECE4CE] bg-gradient-to-br from-[#FEFDF9] to-[#F7F2E4] p-7 lg:col-span-8 sm:p-9">
+                    <Quote className="h-8 w-8 text-[#D4AF37]/50" />
+                    <p className="mt-3 text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
+                      Managing Director&apos;s Message
+                    </p>
+                    <blockquote className="mt-3 font-heading text-xl leading-relaxed font-semibold text-[#17191D] sm:text-2xl">
+                      &ldquo;{md.messageQuote}&rdquo;
+                    </blockquote>
+                  </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           ) : null}
 
           {/* Vision, Mission & Core Values */}
           {!isStory && !isLeadership ? (
-            <div className="space-y-10">
+            <div className="space-y-8">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div className="border border-[#DDDBD4] bg-[#17191D] p-8 text-white sm:p-10">
-                  <Compass className="h-6 w-6 text-[#D4AF37]" />
-                  <p className="mt-4 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase">
-                    Our Vision
-                  </p>
-                  <p className="mt-3 font-heading text-2xl leading-snug font-semibold text-white">
-                    {mainCompany.vision ||
-                      'To become a trusted leader in innovative steel building and engineering solutions in Sri Lanka.'}
-                  </p>
-                </div>
+                <ScrollReveal className="h-full">
+                  <div className="flex h-full flex-col justify-between rounded-3xl border border-[#2E343E] bg-gradient-to-br from-[#17191D] via-[#1C212A] to-[#253B55]/85 p-8 text-white shadow-[0_24px_60px_-24px_rgba(23,25,29,0.4)] sm:p-10">
+                    <div>
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D4AF37]/15 text-[#D4AF37]">
+                        <Compass className="h-6 w-6" />
+                      </span>
+                      <p className="mt-5 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase">
+                        Our Vision
+                      </p>
+                      <p className="mt-3 font-heading text-2xl leading-snug font-bold text-white">
+                        {mainCompany.vision ||
+                          'To become a trusted leader in innovative steel building and engineering solutions in Sri Lanka.'}
+                      </p>
+                    </div>
+                  </div>
+                </ScrollReveal>
 
-                <div className="border border-[#DDDBD4] bg-[#253B55] p-8 text-white sm:p-10">
-                  <Target className="h-6 w-6 text-[#D4AF37]" />
-                  <p className="mt-4 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase">
-                    Our Mission
-                  </p>
-                  <p className="mt-3 font-heading text-2xl leading-snug font-semibold text-white">
-                    {mainCompany.mission ||
-                      'To deliver high-quality, cost-effective construction solutions through professional engineering, efficient fabrication and responsible project management.'}
-                  </p>
-                </div>
+                <ScrollReveal delay={0.08} className="h-full">
+                  <div className="flex h-full flex-col justify-between rounded-3xl border border-[#253B55] bg-gradient-to-br from-[#253B55] via-[#1E334B] to-[#17191D] p-8 text-white shadow-[0_24px_60px_-24px_rgba(23,25,29,0.4)] sm:p-10">
+                    <div>
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D4AF37]/15 text-[#D4AF37]">
+                        <Target className="h-6 w-6" />
+                      </span>
+                      <p className="mt-5 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase">
+                        Our Mission
+                      </p>
+                      <p className="mt-3 font-heading text-2xl leading-snug font-bold text-white">
+                        {mainCompany.mission ||
+                          'To deliver high-quality, cost-effective construction solutions through professional engineering, efficient fabrication and responsible project management.'}
+                      </p>
+                    </div>
+                  </div>
+                </ScrollReveal>
               </div>
 
-              <div>
-                <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[#8C6D14] uppercase">
+              {/* Core Values */}
+              <div className="rounded-3xl border border-[#E5E3DC] bg-white p-8 shadow-[0_18px_46px_-22px_rgba(23,25,29,0.12)] sm:p-10">
+                <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-[#8C6D14] uppercase">
                   <Award className="h-4 w-4" />
                   <span>Core Values</span>
                 </div>
                 <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {(
-                    mainCompany.coreValues || [
-                      'Quality excellence',
-                      'Integrity',
-                      'Safety',
-                      'Innovation',
-                      'Timely delivery',
-                      'Customer satisfaction',
-                    ]
-                  ).map((val, idx) => (
+                  {coreValues.map((val, idx) => (
                     <div
                       key={val}
-                      className="flex items-center gap-4 border border-[#DDDBD4] bg-[#F4F3EF] p-5"
+                      className="group flex items-center gap-4 rounded-2xl border border-[#ECEAE4] bg-[#FAF9F6] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#253B55]/35 hover:bg-white hover:shadow-md"
                     >
-                      <span className="tabular-nums-engineering text-xs font-bold text-[#8C6D14]">
+                      <span className="tabular-nums-engineering flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#253B55] font-heading text-xs font-bold text-white transition-colors group-hover:bg-[#D4AF37] group-hover:text-[#17191D]">
                         0{idx + 1}
                       </span>
-                      <span className="font-heading text-base font-semibold text-[#17191D]">
-                        {val}
-                      </span>
-                      <CheckCircle2 className="ml-auto h-4 w-4 text-[#253B55]" />
+                      <span className="font-heading text-base font-bold text-[#17191D]">{val}</span>
+                      <CheckCircle2 className="ml-auto h-4 w-4 shrink-0 text-[#253B55]" />
                     </div>
                   ))}
                 </div>
@@ -229,13 +279,30 @@ export default function AboutPage() {
             </div>
           ) : null}
 
-          <div className="flex flex-wrap gap-4 border-t border-[#DDDBD4] pt-8">
-            <Button to="/projects" withArrow>
-              Explore Our Projects
-            </Button>
-            <Button to="/contact" variant="outlineLight">
-              Request a Consultation
-            </Button>
+          {/* Modern Bottom CTA Banner */}
+          <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#17191D] via-[#1E2530] to-[#253B55] p-8 text-white shadow-[0_24px_60px_-24px_rgba(23,25,29,0.45)] sm:p-12">
+            <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+              <div className="max-w-2xl space-y-2.5">
+                <p className="text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
+                  Work With RDS Group
+                </p>
+                <h2 className="font-heading text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  Ready to Discuss Your Next Structural or Interior Project?
+                </h2>
+                <p className="text-sm leading-relaxed text-[#CBD3DD] sm:text-base">
+                  Explore our delivered portfolio or book a direct consultation with our engineering
+                  team.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Button to="/projects" variant="gold" size="lg" withArrow>
+                  Explore Our Projects
+                </Button>
+                <Button to="/contact" variant="outlineDark" size="lg">
+                  Request a Consultation
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </section>

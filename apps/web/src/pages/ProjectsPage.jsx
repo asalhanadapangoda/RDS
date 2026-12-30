@@ -241,7 +241,7 @@ export default function ProjectsPage() {
                             variant={isAveloraProject ? 'avelora' : 'rds'}
                             title={project.title}
                             subtitle={project.location}
-                            aspect="aspect-[16/10]"
+                            aspect="h-[230px] sm:h-[240px]"
                             imageClassName="transition-transform duration-700 ease-out group-hover:scale-105"
                           />
                           {project.projectState ? (
