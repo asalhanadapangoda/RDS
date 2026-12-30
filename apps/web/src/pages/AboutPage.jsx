@@ -1,12 +1,20 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Award, Building2, CheckCircle2, Compass, Quote, Target } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  Building2,
+  CheckCircle2,
+  Compass,
+  Quote,
+  Target,
+} from 'lucide-react';
 import { buildBreadcrumbJsonLd } from '@rds/shared';
 import AnimatedCounter from '../components/motion/AnimatedCounter.jsx';
 import ScrollReveal from '../components/motion/ScrollReveal.jsx';
 import SeoHead from '../components/seo/SeoHead.jsx';
 import { SITE_URL } from '../components/seo/headContext.js';
 import Button from '../components/ui/Button.jsx';
-import { FALLBACK_SITE_SETTINGS } from '../lib/fallbackData.js';
+import { FALLBACK_COMPANIES, FALLBACK_SITE_SETTINGS } from '../lib/fallbackData.js';
 import { useCompanies, useSiteSettings, useTeam } from '../lib/queries.js';
 
 const ABOUT_TABS = [
@@ -30,6 +38,7 @@ export default function AboutPage() {
   const mainCompany =
     companies.find((c) => c.slug === 'rds-building-constructors') || companies[0] || {};
   const md = team.find((m) => m.isLeadership) || team[0];
+  const divisionList = companies.length ? companies : FALLBACK_COMPANIES;
 
   const isStory = location.pathname.endsWith('/our-story');
   const isLeadership = location.pathname.endsWith('/leadership');
@@ -153,7 +162,7 @@ export default function AboutPage() {
                     </h2>
                     <p className="text-base leading-relaxed text-[#4C5562]">
                       RDS Building Constructors provides customised structural steel, pre-engineered
-                      building, civil construction, roofing and cladding solutions across Sri Lanka.
+                      building, civil construction, roofing and cladding solutions across Sri&#160;Lanka.
                       By integrating in-house engineering coordination with our 14,000 sq.ft
                       Thalagala fabrication plant and dedicated heavy lifting resources, we maintain
                       strict quality and schedule discipline on every contract.
@@ -207,6 +216,71 @@ export default function AboutPage() {
                 </div>
               </ScrollReveal>
             </div>
+          ) : null}
+
+          {/* Group Architecture — Four Specialist Businesses Under One Roof */}
+          {!isLeadership && !isVision ? (
+            <ScrollReveal>
+              <div className="rounded-3xl border border-[#E5E3DC] bg-white p-8 shadow-[0_18px_46px_-22px_rgba(23,25,29,0.12)] sm:p-10">
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#F4F3EF] px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
+                      Group Architecture
+                    </span>
+                    <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight text-[#17191D] sm:text-3xl">
+                      Four Specialist Businesses Under One Roof
+                    </h2>
+                  </div>
+                  <Button to="/our-group" variant="outlineLight" size="sm" withArrow>
+                    Group Overview
+                  </Button>
+                </div>
+
+                <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {divisionList.map((unit) => {
+                    const fallbackUnit = FALLBACK_COMPANIES.find((c) => c.slug === unit.slug);
+                    const thumbUrl =
+                      unit.heroMedia?.secureUrl ||
+                      unit.heroMedia?.url ||
+                      fallbackUnit?.heroMedia?.secureUrl;
+                    return (
+                      <Link
+                        key={unit.slug}
+                        to={`/businesses/${unit.slug}`}
+                        className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5E3DC] bg-[#FAF9F6] transition-all duration-300 hover:-translate-y-1 hover:border-[#253B55]/35 hover:bg-white hover:shadow-lg"
+                      >
+                        <div>
+                          <div className="h-[130px] w-full overflow-hidden bg-[#17191D]">
+                            {thumbUrl ? (
+                              <img
+                                src={thumbUrl}
+                                alt={unit.name}
+                                loading="lazy"
+                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
+                            ) : null}
+                          </div>
+                          <div className="p-5">
+                            <h3 className="font-heading text-base font-bold text-[#17191D] transition-colors group-hover:text-[#253B55]">
+                              {unit.name}
+                            </h3>
+                            <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#5B6470]">
+                              {unit.shortDescription}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="border-t border-[#ECEAE4] px-5 py-3">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#253B55]">
+                            <span>Explore</span>
+                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                          </span>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </ScrollReveal>
           ) : null}
 
           {/* Executive Leadership Section */}
@@ -314,8 +388,8 @@ export default function AboutPage() {
 
           {/* Modern Bottom CTA Banner */}
           <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#17191D] via-[#1E2530] to-[#253B55] p-8 text-white shadow-[0_24px_60px_-24px_rgba(23,25,29,0.45)] sm:p-12">
-            <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-              <div className="max-w-2xl space-y-2.5">
+            <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center lg:gap-10">
+              <div className="min-w-0 flex-1 max-w-xl space-y-2.5">
                 <p className="text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
                   Work With RDS Group
                 </p>
@@ -327,11 +401,11 @@ export default function AboutPage() {
                   team.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3">
-                <Button to="/projects" variant="gold" size="lg" withArrow>
+              <div className="flex shrink-0 flex-wrap items-center gap-3 sm:flex-nowrap">
+                <Button to="/projects" variant="gold" size="lg" withArrow className="whitespace-nowrap">
                   Explore Our Projects
                 </Button>
-                <Button to="/contact" variant="outlineDark" size="lg">
+                <Button to="/contact" variant="outlineDark" size="lg" className="whitespace-nowrap">
                   Request a Consultation
                 </Button>
               </div>
