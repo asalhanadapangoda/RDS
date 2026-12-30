@@ -3,7 +3,31 @@ import { ArrowUpRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { BUSINESS_UNIT_SLUGS } from '@rds/shared';
 import ArchitecturalMediaFrame from '../components/media/ArchitecturalMediaFrame.jsx';
 import SeoHead from '../components/seo/SeoHead.jsx';
+import { FALLBACK_PILLARS } from '../lib/fallbackData.js';
 import { useCompany, useProjects } from '../lib/queries.js';
+
+const AVELORA_STYLE_MEDIA = {
+  'luxury-residence': {
+    secureUrl: '/media/avelora/style-luxury-residence.jpg',
+    altText: 'Luxury Residence Interior Design',
+  },
+  'modern-classic': {
+    secureUrl: '/media/avelora/style-modern-classic.jpg',
+    altText: 'Modern Classic Interior Design',
+  },
+  'modern-and-elegant': {
+    secureUrl: '/media/avelora/style-modern-and-elegant.jpg',
+    altText: 'Modern & Elegant Interior Design',
+  },
+  'modern-contemporary': {
+    secureUrl: '/media/avelora/style-modern-contemporary.jpg',
+    altText: 'Modern Contemporary Interior Design',
+  },
+  'modern-minimalist': {
+    secureUrl: '/media/avelora/style-modern-minimalist.jpg',
+    altText: 'Modern Minimalist Interior Design',
+  },
+};
 
 const AVELORA_TABS = [
   { to: '/businesses/avelora', label: 'Studio Overview' },
@@ -57,6 +81,9 @@ export default function AveloraPage() {
   const whyChooseUs = meta.whyChooseUs || [];
   const designStyles = meta.designStyles || [];
   const aveloraProjects = aveloraProjectsRes?.items || [];
+  const aveloraCoreService =
+    avelora?.services?.find((s) => s.slug === 'avelora-interior-solutions') ||
+    FALLBACK_PILLARS.find((s) => s.slug === 'avelora-interior-solutions');
 
   const path = location.pathname;
   const section = path.endsWith('/about')
@@ -87,17 +114,23 @@ export default function AveloraPage() {
 
       {/* Avelora Warm Luxury Studio Hero */}
       <section className="page-subhero border-b border-[#463A32] bg-[#261E19] text-[#FCFBF8]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#6E4F3A]/35 blur-3xl"
+        <img
+          src={avelora?.heroMedia?.secureUrl || '/media/heroes/avelora-interior.jpg'}
+          alt="Avelora Interior Solutions — bespoke luxury interior architecture"
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-[#B8924A]/15 blur-3xl"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#261E19]/95 via-[#261E19]/80 to-[#261E19]/40"
         />
-        <div className="container-architectural relative z-10 space-y-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#261E19]/70 via-transparent to-[#261E19]/40"
+        />
+        <div className="container-architectural relative z-10 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#B8924A]/35 bg-[#B8924A]/10 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#D8B46C] uppercase backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#B8924A]/40 bg-[#261E19]/70 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#D8B46C] uppercase backdrop-blur-md">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B8924A]" />
               <span>Avelora Interior Solutions</span>
             </div>
@@ -107,41 +140,23 @@ export default function AveloraPage() {
                 alt="Avelora Official Emblem"
                 width={96}
                 height={28}
-                className="h-6 w-auto object-contain"
+                className="h-5 w-auto object-contain"
               />
             </div>
           </div>
-          <h1 className="max-w-3xl font-heading text-4xl leading-[1.08] font-bold tracking-tight text-[#FCFBF8] sm:text-5xl lg:text-6xl">
+
+          <h1 className="max-w-3xl font-heading text-3xl leading-[1.1] font-bold tracking-tight text-[#FCFBF8] sm:text-4xl lg:text-[2.85rem]">
             Transforming Spaces Into Timeless Living &amp; Working Experiences.
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-[#C9BFB3] sm:text-lg">
+
+          <p className="max-w-2xl text-sm leading-relaxed text-[#E3D8CC] sm:text-base">
             {avelora?.tagline || 'Premium, Affordable, & Hassle-Free Interior Design'} — tailored
             residential, commercial, and hospitality interiors with bespoke custom furniture under
             one roof.
           </p>
 
-          {/* Architectural Material Palette Strip */}
-          <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] tracking-[0.14em] text-[#C9BFB3] uppercase">
-            <span className="inline-flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full border border-white/20 bg-[#F7F3EC]" /> Warm
-              Cream
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full border border-white/20 bg-[#EAE2D6]" />{' '}
-              Travertine
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full border border-white/20 bg-[#6E4F3A]" /> Natural
-              Walnut
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full border border-white/20 bg-[#B8924A]" /> Brushed
-              Brass
-            </span>
-          </div>
-
           {/* Avelora Sub-Navigation */}
-          <nav aria-label="Avelora studio sections" className="flex flex-wrap gap-2 pt-2">
+          <nav aria-label="Avelora studio sections" className="flex flex-wrap gap-2 pt-1">
             {AVELORA_TABS.map((tab) => {
               const active = path === tab.to;
               return (
@@ -151,7 +166,7 @@ export default function AveloraPage() {
                   className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                     active
                       ? 'bg-[#B8924A] text-[#261E19] shadow-sm'
-                      : 'border border-white/15 bg-white/5 text-[#D8CFC5] hover:border-white/40 hover:bg-white/10 hover:text-white'
+                      : 'border border-white/20 bg-[#261E19]/55 text-[#E3D8CC] backdrop-blur-md hover:border-white/50 hover:bg-white/15 hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -236,6 +251,62 @@ export default function AveloraPage() {
           {/* SERVICES SECTION */}
           {section === 'home' || section === 'services' ? (
             <div className="space-y-8">
+              {/* Featured Core Service 07 Showcase (matching RDS Group Business Units) */}
+              {aveloraCoreService ? (
+                <div className="rounded-3xl border border-[#DFD5C7] bg-[#FCFBF8] p-6 shadow-[0_18px_46px_-22px_rgba(38,30,25,0.12)] sm:p-10">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6DAC8] pb-6">
+                    <h2 className="font-heading text-2xl font-bold tracking-tight text-[#261E19] sm:text-3xl">
+                      Core Services
+                    </h2>
+                  </div>
+
+                  <div className="mt-6">
+                    <div className="relative flex min-h-[230px] flex-col justify-between overflow-hidden rounded-3xl bg-[#261E19] p-6 text-[#FCFBF8] shadow-[0_24px_56px_-22px_rgba(38,30,25,0.5)] sm:min-h-[260px] sm:p-8">
+                      <img
+                        src={
+                          aveloraCoreService.coverMedia?.secureUrl ||
+                          '/media/heroes/avelora-interior.jpg'
+                        }
+                        alt={aveloraCoreService.title}
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#261E19]/95 via-[#261E19]/50 to-[#261E19]/20"
+                      />
+                      <div className="relative z-10 flex items-center justify-end gap-4">
+                        <Link
+                          to="/businesses/avelora/services"
+                          aria-label={`Inspect ${aveloraCoreService.title}`}
+                          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all hover:scale-105 hover:border-[#B8924A] hover:bg-[#B8924A] hover:text-[#261E19]"
+                        >
+                          <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                      </div>
+
+                      <div className="relative z-10 mt-auto max-w-xl space-y-2.5 pt-6">
+                        <div className="h-[2px] w-10 rounded-full bg-[#B8924A]" />
+                        <h3 className="font-heading text-2xl leading-tight font-bold tracking-tight text-[#FCFBF8] sm:text-3xl">
+                          {aveloraCoreService.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-[#E3D8CC] sm:text-base">
+                          {aveloraCoreService.summary}
+                        </p>
+                        <div className="pt-2">
+                          <Link
+                            to="/contact"
+                            className="inline-flex items-center gap-2 rounded-xl bg-[#B8924A] px-5 py-2.5 font-heading text-xs font-semibold text-[#261E19] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#CCA65A]"
+                          >
+                            <span>Enquire Now</span>
+                            <ArrowUpRight className="h-4 w-4" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+
               <div className="max-w-2xl space-y-3">
                 <p className="text-xs font-semibold tracking-[0.18em] text-[#7D5E22] uppercase">
                   Interior Design Services
@@ -355,27 +426,37 @@ export default function AveloraPage() {
               ) : null}
 
               {/* Verified Avelora Design Style Showcases */}
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {designStyles.map((style, idx) => (
-                  <div
-                    key={style.slug}
-                    className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DFD5C7] bg-[#FCFBF8] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
-                  >
-                    <ArchitecturalMediaFrame
-                      variant="avelora"
-                      title={style.name}
-                      subtitle="Avelora Signature Direction"
-                      badge={`Style 0${idx + 1}`}
-                      aspect="h-[190px]"
-                    />
-                    <div className="space-y-2 p-6">
-                      <h3 className="font-heading text-lg font-bold text-[#261E19]">
-                        {style.name}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-[#63564B]">{style.description}</p>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
+                {designStyles.map((style, idx) => {
+                  const styleMedia = style.coverMedia?.secureUrl
+                    ? style.coverMedia
+                    : AVELORA_STYLE_MEDIA[style.slug] || null;
+                  const spanClass =
+                    designStyles.length === 5 && idx >= 3 ? 'lg:col-span-3' : 'lg:col-span-2';
+                  return (
+                    <div
+                      key={style.slug}
+                      className={`group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DFD5C7] bg-[#FCFBF8] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#B8924A]/60 hover:shadow-lg ${spanClass}`}
+                    >
+                      <ArchitecturalMediaFrame
+                        media={styleMedia}
+                        variant="avelora"
+                        title={style.name}
+                        subtitle="Avelora Signature Direction"
+                        badge={`Style 0${idx + 1}`}
+                        aspect={designStyles.length === 5 && idx >= 3 ? 'h-[230px] sm:h-[260px]' : 'h-[210px] sm:h-[230px]'}
+                      />
+                      <div className="space-y-2 p-6">
+                        <h3 className="font-heading text-lg font-bold text-[#261E19] transition-colors group-hover:text-[#6E4F3A]">
+                          {style.name}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-[#63564B]">
+                          {style.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           ) : null}

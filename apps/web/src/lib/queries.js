@@ -49,14 +49,75 @@ function cleanRdsName(str) {
     : str;
 }
 
+const UNIT_FEATURED_PROJECT_SLUGS = {
+  'rds-roofing': [
+    'dpmc-lanka-storage-ranna',
+    'rg-brothers-warehouse-hunupitiya',
+    'rg-brothers-food-storage-elakanda',
+  ],
+  'rds-heavy-solutions': [
+    'colombo-hotel-project-colombo-01',
+    'magna-wealth-steel-building-nugegoda',
+    'amagi-hotel-tangalle',
+  ],
+};
+
+function getFallbackProjectsForCompany(slug) {
+  const curatedSlugs = UNIT_FEATURED_PROJECT_SLUGS[slug];
+  if (curatedSlugs) {
+    return curatedSlugs
+      .map((s) => FALLBACK_PROJECTS.find((p) => p.slug === s))
+      .filter(Boolean);
+  }
+  return FALLBACK_PROJECTS.filter((p) => p.companyId?.slug === slug).slice(0, 6);
+}
+
 function normalizeCompany(company) {
   if (!company) return company;
   const fallbackMatch = FALLBACK_COMPANIES.find((c) => c.slug === company.slug);
+  let normalizedServices = company.services;
+
+  if (company.slug === 'rds-roofing') {
+    const roofingService = FALLBACK_PILLARS.find((s) => s.slug === 'roofing-and-wall-cladding');
+    const existing = Array.isArray(company.services) ? company.services : [];
+    const hasRoofing = existing.some((s) => s.slug === 'roofing-and-wall-cladding');
+    if (roofingService && !hasRoofing) {
+      normalizedServices = [roofingService, ...existing];
+    }
+  } else if (company.slug === 'rds-heavy-solutions') {
+    const heavyService = FALLBACK_PILLARS.find((s) => s.slug === 'crane-erection-and-logistics');
+    const existing = Array.isArray(company.services) ? company.services : [];
+    const hasHeavy = existing.some((s) => s.slug === 'crane-erection-and-logistics');
+    if (heavyService && !hasHeavy) {
+      normalizedServices = [heavyService, ...existing];
+    }
+  } else if (company.slug === 'avelora') {
+    const aveloraService = FALLBACK_PILLARS.find((s) => s.slug === 'avelora-interior-solutions');
+    const existing = Array.isArray(company.services) ? company.services : [];
+    const hasAvelora = existing.some((s) => s.slug === 'avelora-interior-solutions');
+    if (aveloraService && !hasAvelora) {
+      normalizedServices = [aveloraService, ...existing];
+    }
+  }
+
+  let normalizedFeaturedProjects = company.featuredProjects;
+  if (
+    Array.isArray(company.featuredProjects) &&
+    company.featuredProjects.length === 0 &&
+    UNIT_FEATURED_PROJECT_SLUGS[company.slug]
+  ) {
+    normalizedFeaturedProjects = getFallbackProjectsForCompany(company.slug);
+  }
+
   return {
     ...company,
     name: cleanRdsName(company.name),
     legalName: cleanRdsName(company.legalName),
     overview: cleanRdsName(company.overview),
+    ...(normalizedServices !== undefined ? { services: normalizedServices } : {}),
+    ...(normalizedFeaturedProjects !== undefined
+      ? { featuredProjects: normalizedFeaturedProjects }
+      : {}),
     heroMedia:
       company.heroMedia?.secureUrl || company.heroMedia?.url
         ? company.heroMedia
@@ -109,8 +170,17 @@ export function useCompany(slug) {
         if (!company) return null;
         return {
           ...company,
-          services: slug === 'rds-building-constructors' ? FALLBACK_PILLARS : [],
-          featuredProjects: FALLBACK_PROJECTS.filter((p) => p.companyId?.slug === slug).slice(0, 6),
+          services:
+            slug === 'rds-building-constructors'
+              ? FALLBACK_PILLARS
+              : slug === 'rds-roofing'
+                ? FALLBACK_PILLARS.filter((s) => s.slug === 'roofing-and-wall-cladding')
+                : slug === 'rds-heavy-solutions'
+                  ? FALLBACK_PILLARS.filter((s) => s.slug === 'crane-erection-and-logistics')
+                  : slug === 'avelora'
+                    ? FALLBACK_PILLARS.filter((s) => s.slug === 'avelora-interior-solutions')
+                    : [],
+          featuredProjects: getFallbackProjectsForCompany(slug),
         };
       });
       return normalizeCompany(res.data);

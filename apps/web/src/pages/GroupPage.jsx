@@ -1,12 +1,15 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
 import ArchitecturalMediaFrame from '../components/media/ArchitecturalMediaFrame.jsx';
 import SeoHead from '../components/seo/SeoHead.jsx';
 import Button from '../components/ui/Button.jsx';
+import { FALLBACK_COMPANIES, FALLBACK_PILLARS } from '../lib/fallbackData.js';
 import { useCompanies, useCompany } from '../lib/queries.js';
 
 export default function GroupPage() {
   const { slug } = useParams();
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const { data: companies = [] } = useCompanies();
   const { data: businessDetail } = useCompany(slug);
 
@@ -117,27 +120,168 @@ export default function GroupPage() {
               </div>
             </div>
 
-            {businessDetail.services?.length ? (
-              <div className="space-y-6">
-                <h2 className="font-heading text-2xl font-bold tracking-tight text-[#17191D]">
-                  Core Services
-                </h2>
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                  {businessDetail.services.map((svc) => (
-                    <Link
-                      key={svc.slug}
-                      to={svc.pillarNumber ? `/services/${svc.slug}` : '/contact'}
-                      className="group rounded-2xl border border-[#E5E3DC] bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#253B55]/35 hover:shadow-md"
+            {businessDetail.services?.length ? (() => {
+              const servicesList = businessDetail.services;
+              const safeIdx = Math.min(activeServiceIdx, servicesList.length - 1);
+              const activeSvc = servicesList[safeIdx] || servicesList[0];
+              const fallbackSvc = FALLBACK_PILLARS.find((s) => s.slug === activeSvc?.slug);
+              const fallbackCompany = FALLBACK_COMPANIES.find((c) => c.slug === businessDetail.slug);
+              const activeMediaUrl =
+                fallbackSvc?.coverMedia?.secureUrl ||
+                activeSvc?.coverMedia?.secureUrl ||
+                activeSvc?.coverMedia?.url ||
+                activeSvc?.heroMedia?.secureUrl ||
+                activeSvc?.heroMedia?.url ||
+                businessDetail.heroMedia?.secureUrl ||
+                fallbackCompany?.heroMedia?.secureUrl;
+              const activeHref =
+                activeSvc?.slug === 'avelora-interior-solutions'
+                  ? '/businesses/avelora'
+                  : activeSvc?.pillarNumber
+                    ? `/services/${activeSvc.slug}`
+                    : '/contact';
+
+              const isSingleService = servicesList.length === 1;
+
+              return (
+                <div className="rounded-3xl border border-[#E5E3DC] bg-white p-6 shadow-[0_18px_46px_-22px_rgba(23,25,29,0.12)] sm:p-10">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#ECEAE4] pb-6">
+                    <h2 className="font-heading text-2xl font-bold tracking-tight text-[#17191D] sm:text-3xl">
+                      Core Services
+                    </h2>
+                    {!isSingleService ? (
+                      <span className="tabular-nums-engineering rounded-full bg-[#F4F3EF] px-3.5 py-1 text-xs font-semibold text-[#253B55]">
+                        {servicesList.length} Services
+                      </span>
+                    ) : null}
+                  </div>
+
+                  <div
+                    className={`mt-7 grid grid-cols-1 items-stretch gap-6 ${
+                      isSingleService ? '' : 'lg:grid-cols-12'
+                    }`}
+                  >
+                    {/* Left Interactive Service Selector Stack (only when multiple services exist) */}
+                    {!isSingleService ? (
+                      <div className="flex flex-col justify-between gap-2.5 lg:col-span-5">
+                        {servicesList.map((svc, idx) => {
+                          const isActive = idx === safeIdx;
+                          const num = String(svc.pillarNumber || idx + 1).padStart(2, '0');
+                          return (
+                            <button
+                              key={svc.slug}
+                              type="button"
+                              onMouseEnter={() => setActiveServiceIdx(idx)}
+                              onClick={() => setActiveServiceIdx(idx)}
+                              className={`group relative flex w-full items-center justify-between gap-4 rounded-2xl border px-5 py-4 text-left transition-all duration-300 ${
+                                isActive
+                                  ? 'border-[#253B55] bg-gradient-to-r from-[#17191D] via-[#1E2530] to-[#253B55] text-white shadow-[0_14px_34px_-16px_rgba(23,25,29,0.55)]'
+                                  : 'border-[#ECEAE4] bg-[#FAF9F6] text-[#17191D] hover:border-[#253B55]/35 hover:bg-white'
+                              }`}
+                            >
+                              <div className="flex min-w-0 items-center gap-3.5">
+                                <span
+                                  className={`tabular-nums-engineering flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-heading text-xs font-bold transition-colors ${
+                                    isActive
+                                      ? 'bg-[#D4AF37] text-[#17191D]'
+                                      : 'bg-[#253B55]/10 text-[#253B55] group-hover:bg-[#253B55] group-hover:text-[#D4AF37]'
+                                  }`}
+                                >
+                                  {num}
+                                </span>
+                                <span className="truncate font-heading text-sm font-bold sm:text-base">
+                                  {svc.title}
+                                </span>
+                              </div>
+                              <ArrowRight
+                                className={`h-4 w-4 shrink-0 transition-transform duration-300 ${
+                                  isActive
+                                    ? 'translate-x-0.5 text-[#D4AF37]'
+                                    : 'text-[#8C96A5] group-hover:translate-x-0.5 group-hover:text-[#253B55]'
+                                }`}
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : null}
+
+                    {/* Full-Bleed Visual Spotlight Stage */}
+                    <div
+                      className={`relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#17191D] text-white shadow-[0_24px_56px_-22px_rgba(23,25,29,0.55)] ${
+                        isSingleService
+                          ? 'min-h-[230px] p-6 sm:min-h-[260px] sm:p-8'
+                          : 'min-h-[360px] p-7 sm:p-9 lg:col-span-7 lg:min-h-[440px]'
+                      }`}
                     >
-                      <h3 className="font-heading text-lg font-bold text-[#17191D] transition-colors group-hover:text-[#253B55]">
-                        {svc.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#5B6470]">{svc.summary}</p>
-                    </Link>
-                  ))}
+                      {activeMediaUrl ? (
+                        <img
+                          key={activeMediaUrl}
+                          src={activeMediaUrl}
+                          alt={activeSvc.title}
+                          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-all duration-700"
+                        />
+                      ) : null}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17191D]/95 via-[#17191D]/55 to-[#17191D]/25"
+                      />
+                      {!isSingleService ? (
+                        <span
+                          aria-hidden="true"
+                          className="tabular-nums-engineering pointer-events-none absolute right-6 bottom-2 font-heading text-[7rem] leading-none font-extrabold text-white/[0.08] select-none sm:text-[9rem]"
+                        >
+                          {String(activeSvc.pillarNumber || safeIdx + 1).padStart(2, '0')}
+                        </span>
+                      ) : null}
+
+                      <div
+                        className={`relative z-10 flex items-center gap-4 ${
+                          isSingleService ? 'justify-end' : 'justify-between'
+                        }`}
+                      >
+                        {!isSingleService ? (
+                          <span className="tabular-nums-engineering inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#17191D]/65 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-[#D4AF37] uppercase backdrop-blur-md">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+                            Service {String(activeSvc.pillarNumber || safeIdx + 1).padStart(2, '0')}
+                          </span>
+                        ) : null}
+                        <Link
+                          to={activeHref}
+                          aria-label={`Inspect ${activeSvc.title}`}
+                          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all hover:scale-105 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#17191D]"
+                        >
+                          <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                      </div>
+
+                      <div
+                        className={`relative z-10 mt-auto max-w-xl space-y-2.5 ${
+                          isSingleService ? 'pt-6' : 'pt-16'
+                        }`}
+                      >
+                        <div className="h-[2px] w-10 rounded-full bg-[#D4AF37]" />
+                        <h3 className="font-heading text-2xl leading-tight font-bold tracking-tight text-white sm:text-3xl">
+                          {activeSvc.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-[#D8DEE6] sm:text-base">
+                          {activeSvc.summary}
+                        </p>
+                        <div className="pt-2">
+                          <Link
+                            to={activeHref}
+                            className="inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-5 py-2.5 font-heading text-xs font-semibold text-[#17191D] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#C39F2D]"
+                          >
+                            <span>Explore Service</span>
+                            <ArrowUpRight className="h-4 w-4" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ) : null}
+              );
+            })() : null}
 
             {businessDetail.featuredProjects?.length ? (
               <div className="space-y-6">

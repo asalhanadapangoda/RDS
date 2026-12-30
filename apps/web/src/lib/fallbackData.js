@@ -276,30 +276,50 @@ export const FALLBACK_COMPANIES = [
         {
           slug: 'luxury-residence',
           name: 'Luxury Residence Interior Design',
+          coverMedia: {
+            secureUrl: '/media/avelora/style-luxury-residence.jpg',
+            altText: 'Luxury Residence Interior Design — modern tropical-luxury master suite with walnut slatted wall and travertine accents',
+          },
           description:
             'Sophisticated modern residences featuring spacious bedrooms, refined layouts, curated materials, and effortless contemporary luxury.',
         },
         {
           slug: 'modern-classic',
           name: 'Modern Classic Interior Design',
+          coverMedia: {
+            secureUrl: '/media/avelora/style-modern-classic.jpg',
+            altText: 'Modern Classic Interior Design — serene ivory paneled living room with boucle seating and brass chandelier',
+          },
           description:
             'Timeless architectural balance pairing refined detailing, warm finishes, and serene spatial harmony.',
         },
         {
           slug: 'modern-and-elegant',
           name: 'Modern & Elegant Interior Design',
+          coverMedia: {
+            secureUrl: '/media/avelora/style-modern-and-elegant.jpg',
+            altText: 'Modern & Elegant Interior Design — boutique hospitality lounge and walnut dining suite with marble and brass partition',
+          },
           description:
             'Thoughtfully composed living and hospitality environments where understated elegance meets everyday functionality.',
         },
         {
           slug: 'modern-contemporary',
           name: 'Modern Contemporary Interior Design',
+          coverMedia: {
+            secureUrl: '/media/avelora/style-modern-contemporary.jpg',
+            altText: 'Modern Contemporary Interior Design — sunlit open-plan living and kitchen with floating timber staircase and travertine island',
+          },
           description:
             'Clean architectural lines designed to maximize natural light, spatial flow, and tactile warmth.',
         },
         {
           slug: 'modern-minimalist',
           name: 'Modern Minimalist Interior Design',
+          coverMedia: {
+            secureUrl: '/media/avelora/style-modern-minimalist.jpg',
+            altText: 'Modern Minimalist Interior Design — calm limewash and natural oak living sanctuary with soft diffused daylight',
+          },
           description:
             'Calm, uncluttered interiors celebrating natural wood textures, neutral palettes, and purposeful proportion.',
         },
