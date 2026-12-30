@@ -2,34 +2,34 @@
 node_modules/
 .pnpm-store/
 
-# Build outputs
+# Build & Cache Outputs
 dist/
 build/
-.next/
-out/
 .turbo/
-*.tsbuildinfo
+.vite/
+coverage/
+playwright-report/
+test-results/
 
-# Environment files (never commit real secrets)
+# Environment & Secrets (Never commit real credentials)
 .env
 .env.local
 .env.*.local
 !.env.example
 
-# Logs & debugging
-logs/
+# Logs
 *.log
 npm-debug.log*
 pnpm-debug.log*
-
-# Testing & coverage
-coverage/
-playwright-report/
-test-results/
 
 # OS & Editor
 .DS_Store
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea/
+
+# Temporary media downloads
+tmp/
+uploads/

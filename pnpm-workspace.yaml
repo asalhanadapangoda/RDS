@@ -1,14 +1,8 @@
 packages:
-  - "apps/*"
-  - "packages/*"
-
-overrides:
-  postcss: ">=8.5.18"
-  tinypool: ">=2.1.2"
-
+  - 'apps/api'
+  - 'apps/web'
+  - 'packages/*'
 allowBuilds:
-  argon2: true
+  '@scarf/scarf': false
   esbuild: true
-  sharp: true
-  "@tailwindcss/oxide": true
-  "@scarf/scarf": false
+  mongodb-memory-server: true

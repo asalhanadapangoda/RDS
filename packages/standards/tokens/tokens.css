@@ -1,0 +1,143 @@
+/**
+ * RDS Group & Avelora Interior Solutions — Dual-Brand CSS Design Tokens
+ * Default scope (:root) = RDS Group Corporate Architectural Identity
+ * Sub-brand scope ([data-brand="avelora"]) = Avelora Interior Solutions Warm Luxury Identity
+ */
+
+:root {
+  /* Core Brand Palette — RDS Group */
+  --rds-charcoal: #17191d;
+  --rds-charcoal-elevated: #20242b;
+  --rds-charcoal-soft: #2a3039;
+  --rds-steel-blue: #253b55;
+  --rds-steel-blue-hover: #1d2f45;
+  --rds-steel-blue-light: #335073;
+  --rds-steel-mist: #e9eef4;
+  --rds-silver-grey: #a7adb4;
+  --rds-slate-muted: #5b6470;
+  --rds-slate-body: #3e4652;
+  --rds-gold: #d4af37;
+  --rds-gold-text: #8c6d14;
+  --rds-gold-soft: #fbf6e6;
+  --rds-white: #ffffff;
+  --rds-off-white: #f4f3ef;
+  --rds-border-light: #dddbd4;
+  --rds-border-dark: #2e343e;
+
+  /* Semantic Surface & Text Tokens (Active Brand Layer) */
+  --brand-bg-primary: var(--rds-white);
+  --brand-bg-secondary: var(--rds-off-white);
+  --brand-bg-dark: var(--rds-charcoal);
+  --brand-bg-dark-elevated: var(--rds-charcoal-elevated);
+  --brand-accent: var(--rds-steel-blue);
+  --brand-accent-hover: var(--rds-steel-blue-hover);
+  --brand-highlight: var(--rds-gold);
+  --brand-highlight-text: var(--rds-gold-text);
+  --brand-text-heading: var(--rds-charcoal);
+  --brand-text-body: var(--rds-slate-body);
+  --brand-text-muted: var(--rds-slate-muted);
+  --brand-text-on-dark: var(--rds-white);
+  --brand-text-muted-on-dark: var(--rds-silver-grey);
+  --brand-border: var(--rds-border-light);
+  --brand-border-on-dark: var(--rds-border-dark);
+  --brand-focus-ring: #253b55;
+
+  /* Status Tokens */
+  --status-success: #1e6b45;
+  --status-warning: #9a6300;
+  --status-danger: #a62828;
+
+  /* Typography */
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Layout & Structural Geometry */
+  --container-max: 1360px;
+  --container-narrow: 960px;
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Subtle Architectural Elevation (No Heavy Drop Shadows) */
+  --shadow-hairline: 0 1px 0 rgba(23, 25, 29, 0.08);
+  --shadow-card: 0 12px 32px -16px rgba(23, 25, 29, 0.14);
+  --shadow-floating: 0 24px 48px -20px rgba(23, 25, 29, 0.24);
+
+  /* Motion Curves */
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-editorial: 750ms;
+}
+
+/* Dedicated Warm Interior-Design Brand Scope: Avelora Interior Solutions */
+[data-brand='avelora'] {
+  --avelora-cream: #f7f3ec;
+  --avelora-travertine: #eae2d6;
+  --avelora-walnut: #6e4f3a;
+  --avelora-walnut-hover: #583e2c;
+  --avelora-espresso: #261e19;
+  --avelora-espresso-elevated: #332923;
+  --avelora-clay: #63564b;
+  --avelora-sand-border: #d8cec0;
+  --avelora-dark-border: #463a32;
+  --avelora-brass: #b8924a;
+  --avelora-brass-text: #7d5e22;
+
+  --brand-bg-primary: var(--avelora-cream);
+  --brand-bg-secondary: var(--avelora-travertine);
+  --brand-bg-dark: var(--avelora-espresso);
+  --brand-bg-dark-elevated: var(--avelora-espresso-elevated);
+  --brand-accent: var(--avelora-walnut);
+  --brand-accent-hover: var(--avelora-walnut-hover);
+  --brand-highlight: var(--avelora-brass);
+  --brand-highlight-text: var(--avelora-brass-text);
+  --brand-text-heading: var(--avelora-espresso);
+  --brand-text-body: #3c312a;
+  --brand-text-muted: var(--avelora-clay);
+  --brand-text-on-dark: #fcfbf8;
+  --brand-text-muted-on-dark: #c9bfb3;
+  --brand-border: var(--avelora-sand-border);
+  --brand-border-on-dark: var(--avelora-dark-border);
+  --brand-focus-ring: #6e4f3a;
+}
+
+/* Architectural Blueprint Grid Subtle Texture */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(167, 173, 180, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 173, 180, 0.12) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(167, 173, 180, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 173, 180, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Tabular Numerals for Engineering Dimensions & Stats */
+.tabular-nums-engineering {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Keyboard Focus Visibility (WCAG 2.2) */
+.focus-ring-brand:focus-visible {
+  outline: 2px solid var(--brand-focus-ring);
+  outline-offset: 3px;
+}
+
+/* Global Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

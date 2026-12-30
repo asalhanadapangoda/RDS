@@ -1,0 +1,11 @@
+{
+  "name": "@rds/standards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared design tokens, CSS theme layers, and code quality standards for RDS Group",
+  "exports": {
+    "./tokens": "./tokens/design-tokens.js",
+    "./tokens.css": "./tokens/tokens.css"
+  }
+}

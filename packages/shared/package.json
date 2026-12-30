@@ -1,0 +1,16 @@
+{
+  "name": "@rds/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared pure-JS constants, RBAC rules, Zod validators, and SEO helpers for RDS Group",
+  "exports": {
+    ".": "./src/index.js",
+    "./constants": "./src/constants.js",
+    "./validators": "./src/validators.js",
+    "./utils": "./src/utils.js"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
