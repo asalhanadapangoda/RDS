@@ -29,7 +29,7 @@ describe('Phase 12 — RDS Group Frontend Component & Route Tests', () => {
   it('renders Homepage hero, verified metrics, 6 pillars, 8 stages, and Avelora banner', () => {
     renderApp('/');
     expect(screen.getByText(/ENGINEERING STRENGTH\./i)).toBeInTheDocument();
-    expect(screen.getByText(/Seven Integrated Engineering & Design Pillars/i)).toBeInTheDocument();
+    expect(screen.getByText(/Integrated Engineering & Design Services/i)).toBeInTheDocument();
     expect(screen.getByText(/14,000 sq\.ft In-House Steel Fabrication Workshop/i)).toBeInTheDocument();
     expect(screen.getByText(/Eight Disciplined Stages from Concept to Handover/i)).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /Avelora Interior Solutions/i }).length).toBeGreaterThan(0);

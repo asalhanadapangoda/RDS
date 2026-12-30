@@ -51,11 +51,16 @@ function cleanRdsName(str) {
 
 function normalizeCompany(company) {
   if (!company) return company;
+  const fallbackMatch = FALLBACK_COMPANIES.find((c) => c.slug === company.slug);
   return {
     ...company,
     name: cleanRdsName(company.name),
     legalName: cleanRdsName(company.legalName),
     overview: cleanRdsName(company.overview),
+    heroMedia:
+      company.heroMedia?.secureUrl || company.heroMedia?.url
+        ? company.heroMedia
+        : fallbackMatch?.heroMedia || company.heroMedia,
   };
 }
 
@@ -73,9 +78,10 @@ function normalizeProject(project) {
     ...project,
     location: cleanLocation(project.location),
     companyId: project.companyId ? normalizeCompany(project.companyId) : project.companyId,
-    coverMedia: project.coverMedia?.url
-      ? project.coverMedia
-      : fallbackMatch?.coverMedia || project.coverMedia,
+    coverMedia:
+      project.coverMedia?.secureUrl || project.coverMedia?.url
+        ? project.coverMedia
+        : fallbackMatch?.coverMedia || project.coverMedia,
     gallery: project.gallery?.length ? project.gallery : fallbackMatch?.gallery || project.gallery,
   };
 }
@@ -113,12 +119,25 @@ export function useCompany(slug) {
   });
 }
 
+function normalizeService(service) {
+  if (!service) return service;
+  const fallbackMatch = FALLBACK_PILLARS.find((p) => p.slug === service.slug);
+  return {
+    ...service,
+    coverMedia:
+      service.coverMedia?.secureUrl || service.coverMedia?.url
+        ? service.coverMedia
+        : fallbackMatch?.coverMedia || service.coverMedia,
+  };
+}
+
 export function useServices(params = {}) {
   return useQuery({
     queryKey: ['public', 'services', params],
     queryFn: async () => {
       const res = await fetchWithFallback('/services', params, () => FALLBACK_PILLARS);
-      const list = res.data?.length ? res.data : FALLBACK_PILLARS;
+      const rawList = res.data?.length ? res.data : FALLBACK_PILLARS;
+      const list = rawList.map(normalizeService);
       if (params.pillarsOnly && !list.some((s) => s.slug === 'avelora-interior-solutions')) {
         const aveloraPillar = FALLBACK_PILLARS.find((s) => s.slug === 'avelora-interior-solutions');
         if (aveloraPillar) return [...list, aveloraPillar];
@@ -140,7 +159,7 @@ export function useService(slug) {
         undefined,
         () => FALLBACK_PILLARS.find((s) => s.slug === slug) || null
       );
-      return res.data;
+      return normalizeService(res.data);
     },
     staleTime: 5 * 60 * 1000,
   });
@@ -295,7 +314,14 @@ export function useFacilities() {
     queryKey: ['public', 'facilities'],
     queryFn: async () => {
       const res = await fetchWithFallback('/facilities', undefined, FALLBACK_FACILITIES);
-      return res.data?.length ? res.data : FALLBACK_FACILITIES;
+      const list = res.data?.length ? res.data : FALLBACK_FACILITIES;
+      return list.map((fac) => {
+        const fb = FALLBACK_FACILITIES.find((f) => f.slug === fac.slug || f.type === fac.type);
+        return {
+          ...fac,
+          gallery: fb?.gallery?.length ? fb.gallery : fac.gallery,
+        };
+      });
     },
     staleTime: 5 * 60 * 1000,
     placeholderData: FALLBACK_FACILITIES,

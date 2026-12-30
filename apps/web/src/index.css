@@ -75,6 +75,23 @@
   }
 }
 
+.page-subhero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 22rem;
+  padding-block: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .page-subhero {
+    height: 28rem;
+    min-height: 28rem;
+    padding-block: 0;
+  }
+}
+
 @keyframes rds-partner-marquee {
   0% {
     transform: translate3d(0, 0, 0);

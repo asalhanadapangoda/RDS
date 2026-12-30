@@ -27,7 +27,7 @@ const STATIC_PUBLIC_ROUTES = [
   '/about/our-story',
   '/about/leadership',
   '/about/vision-and-mission',
-  '/core-pillars',
+  '/services',
   '/projects',
   
   '/our-process',
@@ -88,7 +88,9 @@ async function discoverRoutes() {
   const routeSet = new Set(STATIC_PUBLIC_ROUTES);
 
   // Add deterministic fallback dynamic routes
-  for (const p of FALLBACK_PILLARS) routeSet.add(`/core-pillars/${p.slug}`);
+  for (const p of FALLBACK_PILLARS) {
+    if (!p.customRoute) routeSet.add(`/services/${p.slug}`);
+  }
   for (const proj of FALLBACK_PROJECTS) routeSet.add(`/projects/${proj.slug}`);
   for (const cmp of FALLBACK_COMPANIES) routeSet.add(`/businesses/${cmp.slug}`);
 

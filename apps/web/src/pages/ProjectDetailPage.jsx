@@ -89,7 +89,7 @@ export default function ProjectDetailPage() {
       />
 
       {/* Modern Ambient Dark Hero */}
-      <section className="relative overflow-hidden bg-[#17191D] py-16 text-white lg:py-22">
+      <section className="page-subhero bg-[#17191D] text-white">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#253B55]/35 blur-3xl"

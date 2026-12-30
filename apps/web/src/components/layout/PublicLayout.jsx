@@ -6,7 +6,7 @@ import SiteHeader from './SiteHeader.jsx';
 export default function PublicLayout() {
   const location = useLocation();
   const isAvelora = location.pathname.startsWith('/businesses/avelora');
-  const isHome = location.pathname === '/';
+  const hasFullBleedHero = location.pathname === '/' || location.pathname === '/contact';
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -26,7 +26,7 @@ export default function PublicLayout() {
 
       <SiteHeader isAvelora={isAvelora} />
 
-      <main id="main-content" className={isHome ? 'flex-1' : 'flex-1 pt-24'}>
+      <main id="main-content" className={hasFullBleedHero ? 'flex-1' : 'flex-1 pt-24'}>
         <Outlet />
       </main>
 

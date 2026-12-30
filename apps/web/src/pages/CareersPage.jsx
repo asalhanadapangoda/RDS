@@ -38,11 +38,16 @@ export default function CareersPage() {
         path="/careers"
       />
 
-      <section className="bg-architectural-grid-dark bg-[#17191D] py-20 text-white">
-        <div className="container-architectural space-y-5">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
-            Careers at RDS Group
-          </p>
+      <section className="page-subhero bg-[#17191D] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#253B55]/35 blur-3xl"
+        />
+        <div className="container-architectural relative z-10 space-y-6">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+            <span>Careers at RDS Group</span>
+          </div>
           <h1 className="max-w-3xl font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl">
             Build Complex Structures With People Who Care About Craft.
           </h1>

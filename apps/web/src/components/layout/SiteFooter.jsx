@@ -82,17 +82,17 @@ export default function SiteFooter({ isAvelora = false }) {
                 </Link>
               </li>
               <li className="pt-2">
-                <Link to="/core-pillars/pre-engineered-steel-buildings" className="transition hover:text-white">
+                <Link to="/services/pre-engineered-steel-buildings" className="transition hover:text-white">
                   Pre-Engineered Steel Buildings
                 </Link>
               </li>
               <li>
-                <Link to="/core-pillars/structural-steel-fabrication" className="transition hover:text-white">
+                <Link to="/services/structural-steel-fabrication" className="transition hover:text-white">
                   Structural Steel Fabrication
                 </Link>
               </li>
               <li>
-                <Link to="/core-pillars/civil-and-turnkey-construction" className="transition hover:text-white">
+                <Link to="/services/civil-and-turnkey-construction" className="transition hover:text-white">
                   Civil &amp; Turnkey Construction
                 </Link>
               </li>

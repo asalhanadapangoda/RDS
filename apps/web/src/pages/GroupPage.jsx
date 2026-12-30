@@ -19,19 +19,27 @@ export default function GroupPage() {
           path={`/businesses/${businessDetail.slug}`}
         />
 
-        <section className="bg-architectural-grid-dark bg-[#17191D] py-20 text-white">
-          <div className="container-architectural space-y-5">
-            <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase">
-              <Link to="/our-group" className="hover:underline">
+        <section className="page-subhero bg-[#17191D] text-white">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#253B55]/35 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-3xl"
+          />
+          <div className="container-architectural relative z-10 space-y-6">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase backdrop-blur-sm">
+              <Link to="/our-group" className="transition hover:text-white">
                 RDS Group Companies
               </Link>
-              <span>/</span>
+              <span className="text-white/35">/</span>
               <span>Business Unit</span>
             </div>
-            <h1 className="max-w-3xl font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            <h1 className="max-w-3xl font-heading text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               {businessDetail.name}
             </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-[#A7ADB4] sm:text-lg">
+            <p className="max-w-2xl text-base leading-relaxed text-[#B9C0C9] sm:text-lg">
               {businessDetail.tagline || businessDetail.shortDescription}
             </p>
           </div>
@@ -108,7 +116,7 @@ export default function GroupPage() {
                   {businessDetail.services.map((svc) => (
                     <Link
                       key={svc.slug}
-                      to={svc.pillarNumber ? `/core-pillars/${svc.slug}` : '/contact'}
+                      to={svc.pillarNumber ? `/services/${svc.slug}` : '/contact'}
                       className="group border border-[#DDDBD4] bg-[#F4F3EF] p-6 transition hover:border-[#253B55] hover:bg-white"
                     >
                       <h3 className="font-heading text-lg font-semibold text-[#17191D] group-hover:text-[#253B55]">
@@ -173,15 +181,24 @@ export default function GroupPage() {
         path="/our-group"
       />
 
-      <section className="bg-architectural-grid-dark bg-[#17191D] py-20 text-white">
-        <div className="container-architectural space-y-5">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
-            RDS Group of Companies
-          </p>
-          <h1 className="max-w-3xl font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl">
+      <section className="page-subhero bg-[#17191D] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#253B55]/35 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-3xl"
+        />
+        <div className="container-architectural relative z-10 space-y-6">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+            <span>RDS Group of Companies</span>
+          </div>
+          <h1 className="max-w-3xl font-heading text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
             Four Specialist Businesses. One Integrated Group.
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-[#A7ADB4] sm:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-[#B9C0C9] sm:text-lg">
             Each division brings dedicated technical mastery and operational leadership while
             sharing RDS Group&apos;s commitment to engineering quality and client trust.
           </p>

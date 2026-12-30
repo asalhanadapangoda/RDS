@@ -32,21 +32,21 @@ export default function ExpertisePage() {
     return (
       <>
         <SeoHead
-          title={`${detailService.title} | RDS Core Pillars`}
+          title={`${detailService.title} | RDS Services`}
           description={detailService.summary}
-          path={`/core-pillars/${detailService.slug}`}
+          path={`/services/${detailService.slug}`}
           jsonLd={[
             buildBreadcrumbJsonLd(SITE_URL, [
               { name: 'Home', path: '/' },
-              { name: 'Core Pillars', path: '/core-pillars' },
-              { name: detailService.title, path: `/core-pillars/${detailService.slug}` },
+              { name: 'Services', path: '/services' },
+              { name: detailService.title, path: `/services/${detailService.slug}` },
             ]),
             buildFaqJsonLd(detailService.faqItems || []),
           ]}
         />
 
         {/* Modern Ambient Dark Hero */}
-        <section className="relative overflow-hidden bg-[#17191D] py-20 text-white lg:py-24">
+        <section className="page-subhero bg-[#17191D] text-white">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#253B55]/35 blur-3xl"
@@ -58,11 +58,11 @@ export default function ExpertisePage() {
 
           <div className="container-architectural relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase backdrop-blur-sm">
-              <Link to="/core-pillars" className="transition hover:text-white">
-                Core Pillars
+              <Link to="/services" className="transition hover:text-white">
+                Services
               </Link>
               <span className="text-white/35">/</span>
-              <span className="tabular-nums-engineering">Pillar {pillarNum}</span>
+              <span className="tabular-nums-engineering">Service {pillarNum}</span>
             </div>
 
             <h1 className="max-w-3xl font-heading text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -94,7 +94,7 @@ export default function ExpertisePage() {
                   media={detailService.coverMedia}
                   title={detailService.title}
                   subtitle={detailService.applications || detailService.scope}
-                  badge={`Pillar ${pillarNum} · RDS Building Constructors`}
+                  badge={`Service ${pillarNum} · RDS Building Constructors`}
                   aspect="aspect-[16/9]"
                 />
               </div>
@@ -183,7 +183,7 @@ export default function ExpertisePage() {
                 <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
                   {prevPillar ? (
                     <Link
-                      to={prevPillar.customRoute || `/core-pillars/${prevPillar.slug}`}
+                      to={prevPillar.customRoute || `/services/${prevPillar.slug}`}
                       className="group flex items-center gap-4 rounded-2xl border border-[#E5E3DC] bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#253B55]/35 hover:shadow-md"
                     >
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F4F3EF] text-[#253B55] transition group-hover:bg-[#253B55] group-hover:text-white">
@@ -191,7 +191,7 @@ export default function ExpertisePage() {
                       </span>
                       <div className="min-w-0">
                         <p className="text-[10px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
-                          Previous Pillar
+                          Previous Service
                         </p>
                         <p className="truncate font-heading text-sm font-bold text-[#17191D]">
                           {prevPillar.title}
@@ -204,12 +204,12 @@ export default function ExpertisePage() {
 
                   {nextPillar ? (
                     <Link
-                      to={nextPillar.customRoute || `/core-pillars/${nextPillar.slug}`}
+                      to={nextPillar.customRoute || `/services/${nextPillar.slug}`}
                       className="group flex items-center justify-between gap-4 rounded-2xl border border-[#E5E3DC] bg-white p-5 text-right transition-all hover:-translate-y-0.5 hover:border-[#253B55]/35 hover:shadow-md"
                     >
                       <div className="min-w-0 flex-1">
                         <p className="text-[10px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
-                          Next Pillar
+                          Next Service
                         </p>
                         <p className="truncate font-heading text-sm font-bold text-[#17191D]">
                           {nextPillar.title}
@@ -246,7 +246,7 @@ export default function ExpertisePage() {
 
               <div className="rounded-3xl border border-[#E5E3DC] bg-white p-6 shadow-[0_18px_46px_-22px_rgba(23,25,29,0.14)]">
                 <p className="px-2 text-[11px] font-semibold tracking-[0.18em] text-[#8C6D14] uppercase">
-                  All Seven Core Pillars
+                  All Services
                 </p>
                 <ul className="mt-4 space-y-1.5">
                   {pillars.map((p, idx) => {
@@ -255,7 +255,7 @@ export default function ExpertisePage() {
                     return (
                       <li key={p.slug}>
                         <Link
-                          to={p.customRoute || `/core-pillars/${p.slug}`}
+                          to={p.customRoute || `/services/${p.slug}`}
                           className={`flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-xs transition-all ${
                             isActive
                               ? 'bg-[#253B55] font-semibold text-white shadow-sm'
@@ -291,13 +291,13 @@ export default function ExpertisePage() {
   return (
     <>
       <SeoHead
-        title="Core Pillars | RDS Group"
-        description="Explore the seven core pillars of RDS Group: Pre-Engineered Steel Buildings, Structural Steel Fabrication, Roofing & Cladding, Mezzanines, Civil Turnkey, Crane Erection, and Avelora Interior Solutions."
-        path="/core-pillars"
+        title="Services | RDS Group"
+        description="Explore the integrated engineering and design services of RDS Group: Pre-Engineered Steel Buildings, Structural Steel Fabrication, Roofing & Cladding, Mezzanines, Civil Turnkey, Crane Erection, and Avelora Interior Solutions."
+        path="/services"
       />
 
       {/* Modern Ambient Dark Hero */}
-      <section className="relative overflow-hidden bg-[#17191D] py-20 text-white lg:py-24">
+      <section className="page-subhero bg-[#17191D] text-white">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#253B55]/35 blur-3xl"
@@ -310,11 +310,11 @@ export default function ExpertisePage() {
         <div className="container-architectural relative z-10 space-y-6">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
-            <span>RDS Group</span>
+            <span>RDS Group Services</span>
           </div>
 
           <h1 className="max-w-3xl font-heading text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Seven Core Engineering &amp; Design Pillars
+            Integrated Engineering &amp; Design Services
           </h1>
 
           <p className="max-w-2xl text-base leading-relaxed text-[#B9C0C9] sm:text-lg">
@@ -341,7 +341,7 @@ export default function ExpertisePage() {
                       variant={isAveloraPillar ? 'avelora' : 'rds'}
                       title={pillar.title}
                       subtitle={pillar.applications || pillar.scope}
-                      badge={`Pillar ${num}`}
+                      badge={`Service ${num}`}
                       aspect="h-[260px] sm:h-[310px] lg:h-[350px]"
                       imageClassName="transition-transform duration-700 ease-out group-hover:scale-105"
                     />
@@ -350,8 +350,8 @@ export default function ExpertisePage() {
                   <div className="flex flex-col justify-between p-8 lg:col-span-7 lg:p-11">
                     <div className="space-y-4">
                       <span className="tabular-nums-engineering inline-flex items-center gap-2 rounded-full bg-[#F4F3EF] px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#8C6D14] uppercase">
-                        Pillar {num} ·{' '}
-                        {isAveloraPillar ? 'Interior Architecture' : 'Core Engineering'}
+                        Service {num} ·{' '}
+                        {isAveloraPillar ? 'Interior Architecture' : 'Engineering Service'}
                       </span>
 
                       <h2 className="font-heading text-2xl font-bold tracking-tight text-[#17191D] transition-colors group-hover:text-[#253B55] sm:text-3xl">
@@ -376,7 +376,7 @@ export default function ExpertisePage() {
                     </div>
 
                     <div className="mt-8 flex flex-wrap gap-3">
-                      <Button to={pillar.customRoute || `/core-pillars/${pillar.slug}`} withArrow>
+                      <Button to={pillar.customRoute || `/services/${pillar.slug}`} withArrow>
                         {isAveloraPillar ? 'Explore Avelora Studio' : 'View Specifications'}
                       </Button>
                       <Button to="/contact" variant="outlineLight">

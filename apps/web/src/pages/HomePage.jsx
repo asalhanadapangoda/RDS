@@ -345,111 +345,111 @@ export default function HomePage() {
       <section className="section-spacing bg-[#F4F3EF]">
         <div className="container-architectural">
           <SectionHeader
-            eyebrow="Core Pillars"
-            title="Seven Integrated Engineering & Design Pillars"
+            eyebrow="Services"
+            title="Integrated Engineering & Design Services"
             description="Complete structural steel, civil construction, heavy erection, and bespoke interior architecture with single-point accountability."
             action={
-              <Button to="/core-pillars" variant="outlineLight" withArrow>
-                All Core Pillars
-              </Button>
+                <Button to="/services" variant="outlineLight" withArrow>
+                  All Services
+                </Button>
             }
           />
 
-          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
-            {pillars.map((pillar, idx) => {
-              const num = `0${pillar.pillarNumber || idx + 1}`;
-              const bentoSpan = [
-                'lg:col-span-7',
-                'lg:col-span-5',
-                'lg:col-span-5',
-                'lg:col-span-7',
-                'lg:col-span-4',
-                'lg:col-span-4',
-                'lg:col-span-4',
-              ][idx % 7];
-              const isAveloraPillar = pillar.slug === 'avelora-interior-solutions';
-              const targetHref = pillar.customRoute || `/core-pillars/${pillar.slug}`;
+                <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
+                  {pillars.map((pillar, idx) => {
+                    const num = `0${pillar.pillarNumber || idx + 1}`;
+                    const bentoSpan = [
+                      'lg:col-span-7',
+                      'lg:col-span-5',
+                      'lg:col-span-5',
+                      'lg:col-span-7',
+                      'lg:col-span-4',
+                      'lg:col-span-4',
+                      'lg:col-span-4',
+                    ][idx % 7];
+                    const isAveloraPillar = pillar.slug === 'avelora-interior-solutions';
+                    const targetHref = pillar.customRoute || `/services/${pillar.slug}`;
 
-              return (
-                <ScrollReveal
-                  key={pillar.slug}
-                  delay={(idx % 3) * 0.06}
-                  className={`${bentoSpan} h-full`}
-                >
-                  <Link
-                    to={targetHref}
-                    className={`group focus-ring-brand relative flex min-h-[380px] h-full flex-col justify-between overflow-hidden rounded-2xl border p-7 shadow-[0_18px_44px_-18px_rgba(23,25,29,0.42)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF37]/60 hover:shadow-[0_28px_60px_-18px_rgba(23,25,29,0.55)] sm:min-h-[410px] sm:p-8 ${isAveloraPillar
-                      ? 'border-[#B8924A]/35 bg-gradient-to-br from-[#2B221C] via-[#3A2C22] to-[#17191D]'
-                      : 'border-[#2A2F38]/20 bg-[#17191D]'
-                      }`}
-                  >
-                    {/* Full-Bleed Architectural Photograph */}
-                    {pillar.coverMedia?.url ? (
-                      <img
-                        src={pillar.coverMedia.url}
-                        alt={pillar.coverMedia.altText || pillar.title}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                    ) : null}
+                    return (
+                      <ScrollReveal
+                        key={pillar.slug}
+                        delay={(idx % 3) * 0.06}
+                        className={`${bentoSpan} h-full`}
+                      >
+                        <Link
+                          to={targetHref}
+                          className={`group focus-ring-brand relative flex min-h-[380px] h-full flex-col justify-between overflow-hidden rounded-2xl border p-7 shadow-[0_18px_44px_-18px_rgba(23,25,29,0.42)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF37]/60 hover:shadow-[0_28px_60px_-18px_rgba(23,25,29,0.55)] sm:min-h-[410px] sm:p-8 ${isAveloraPillar
+                            ? 'border-[#B8924A]/35 bg-gradient-to-br from-[#2B221C] via-[#3A2C22] to-[#17191D]'
+                            : 'border-[#2A2F38]/20 bg-[#17191D]'
+                            }`}
+                        >
+                          {/* Full-Bleed Architectural Photograph */}
+                          {pillar.coverMedia?.secureUrl || pillar.coverMedia?.url ? (
+                            <img
+                              src={pillar.coverMedia.secureUrl || pillar.coverMedia.url}
+                              alt={pillar.coverMedia.altText || pillar.title}
+                              loading="lazy"
+                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                            />
+                          ) : null}
 
-                    {/* Editorial Dark Gradient Scrim */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#17191D]/95 via-[#17191D]/55 to-[#17191D]/20 transition-opacity duration-500 group-hover:from-[#17191D]/90"
-                    />
+                          {/* Editorial Dark Gradient Scrim */}
+                          <div
+                            aria-hidden="true"
+                            className="absolute inset-0 bg-gradient-to-t from-[#17191D]/95 via-[#17191D]/55 to-[#17191D]/20 transition-opacity duration-500 group-hover:from-[#17191D]/90"
+                          />
 
-                    {/* Subtle Architectural Watermark Number */}
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute right-5 bottom-2 font-heading text-8xl leading-none font-extrabold tracking-tighter text-white/[0.06] transition-transform duration-500 group-hover:-translate-y-2 group-hover:text-[#D4AF37]/[0.12] sm:text-9xl"
-                    >
-                      {num}
-                    </span>
+                          {/* Subtle Architectural Watermark Number */}
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute right-5 bottom-2 font-heading text-8xl leading-none font-extrabold tracking-tighter text-white/[0.06] transition-transform duration-500 group-hover:-translate-y-2 group-hover:text-[#D4AF37]/[0.12] sm:text-9xl"
+                          >
+                            {num}
+                          </span>
 
-                    {/* Top Floating Controls */}
-                    <div className="relative z-10 flex items-center justify-between gap-4">
-                      <span className="tabular-nums-engineering inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#17191D]/60 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.2em] text-[#D4AF37] uppercase backdrop-blur-md">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
-                        Pillar {num}
-                      </span>
-
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-[#D4AF37] group-hover:bg-[#D4AF37] group-hover:text-[#17191D]">
-                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </span>
-                    </div>
-
-                    {/* Bottom Editorial Content Overlay */}
-                    <div className="relative z-10 mt-auto pt-16">
-                      <div className="h-[2px] w-9 bg-[#D4AF37] transition-all duration-500 group-hover:w-20" />
-
-                      <h3 className="mt-4 font-heading text-2xl leading-tight font-bold tracking-tight text-white sm:text-[1.65rem]">
-                        {pillar.title}
-                      </h3>
-
-                      <p className="mt-2.5 max-w-xl line-clamp-2 text-sm leading-relaxed text-[#D8DEE6]">
-                        {pillar.summary}
-                      </p>
-
-                      {pillar.deliverables?.length ? (
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {pillar.deliverables.slice(0, 2).map((item) => (
-                            <span
-                              key={item}
-                              className="max-w-full truncate rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm"
-                            >
-                              {item}
+                          {/* Top Floating Controls */}
+                          <div className="relative z-10 flex items-center justify-between gap-4">
+                            <span className="tabular-nums-engineering inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#17191D]/60 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.2em] text-[#D4AF37] uppercase backdrop-blur-md">
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+                              Service {num}
                             </span>
-                          ))}
-                        </div>
-                      ) : null}
-                    </div>
-                  </Link>
-                </ScrollReveal>
-              );
-            })}
-          </div>
-        </div>
+
+                            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-[#D4AF37] group-hover:bg-[#D4AF37] group-hover:text-[#17191D]">
+                              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            </span>
+                          </div>
+
+                          {/* Bottom Editorial Content Overlay */}
+                          <div className="relative z-10 mt-auto pt-16">
+                            <div className="h-[2px] w-9 bg-[#D4AF37] transition-all duration-500 group-hover:w-20" />
+
+                            <h3 className="mt-4 font-heading text-2xl leading-tight font-bold tracking-tight text-white sm:text-[1.65rem]">
+                              {pillar.title}
+                            </h3>
+
+                            <p className="mt-2.5 max-w-xl line-clamp-2 text-sm leading-relaxed text-[#D8DEE6]">
+                              {pillar.summary}
+                            </p>
+
+                            {pillar.deliverables?.length ? (
+                              <div className="mt-5 flex flex-wrap gap-2">
+                                {pillar.deliverables.slice(0, 2).map((item) => (
+                                  <span
+                                    key={item}
+                                    className="max-w-full truncate rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm"
+                                  >
+                                    {item}
+                                  </span>
+                                ))}
+                              </div>
+                            ) : null}
+                          </div>
+                        </Link>
+                      </ScrollReveal>
+                    );
+                  })}
+                </div>
+              </div>
       </section>
 
       {/* ============================================================
@@ -900,7 +900,11 @@ export default function HomePage() {
           <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-4">
             {companies.map((unit, idx) => {
               const fallbackUnit = FALLBACK_COMPANIES.find((c) => c.slug === unit.slug);
-              const coverMedia = unit.heroMedia?.url ? unit.heroMedia : fallbackUnit?.heroMedia;
+              const coverMedia =
+                unit.heroMedia?.secureUrl || unit.heroMedia?.url
+                  ? unit.heroMedia
+                  : fallbackUnit?.heroMedia;
+              const coverUrl = coverMedia?.secureUrl || coverMedia?.url;
               const pillLabels = {
                 'rds-building-constructors': 'Steel & Turnkey',
                 'rds-roofing': 'Roofing & Cladding',
@@ -917,10 +921,10 @@ export default function HomePage() {
                     className="group focus-ring-brand flex h-full flex-col overflow-hidden rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_12px_36px_-14px_rgba(23,25,29,0.14)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#253B55]/30 hover:shadow-[0_24px_48px_-16px_rgba(23,25,29,0.22)]"
                   >
                     {/* Top Visual Banner with Floating White Pill Badge */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#17191D]">
-                      {coverMedia?.url ? (
+                    <div className="relative h-[220px] w-full overflow-hidden bg-[#17191D] sm:h-[240px]">
+                      {coverUrl ? (
                         <img
-                          src={coverMedia.url}
+                          src={coverUrl}
                           alt={coverMedia.altText || unit.name}
                           loading="lazy"
                           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -928,7 +932,7 @@ export default function HomePage() {
                       ) : null}
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#17191D]/80 via-[#17191D]/45 to-[#17191D]/25"
+                        className="absolute inset-0 bg-gradient-to-t from-[#17191D]/85 via-[#17191D]/20 to-[#17191D]/10"
                       />
 
                       {/* Top-Left White Pill Tag */}
@@ -936,11 +940,12 @@ export default function HomePage() {
                         {pillLabel}
                       </span>
 
-                      {/* Centered Division Brand Overlay */}
-                      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-                        <span className="text-[10px] font-bold tracking-[0.28em] text-[#D4AF37] uppercase">
-                          {unit.slug === 'avelora' ? 'Interior Studio' : 'RDS Group'}                        </span>
-                        <span className="mt-1 font-heading text-lg font-extrabold tracking-tight text-white drop-shadow-sm sm:text-xl">
+                      {/* Bottom-Left Division Brand Overlay (keeps photo subject unobstructed) */}
+                      <div className="pointer-events-none absolute right-4 bottom-4 left-4 flex flex-col">
+                        <span className="text-[10px] font-bold tracking-[0.26em] text-[#D4AF37] uppercase drop-shadow-sm">
+                          {unit.slug === 'avelora' ? 'Interior Studio' : 'RDS Group'}
+                        </span>
+                        <span className="mt-0.5 font-heading text-lg font-extrabold tracking-tight text-white drop-shadow-sm sm:text-xl">
                           {shortWordmark}
                         </span>
                       </div>

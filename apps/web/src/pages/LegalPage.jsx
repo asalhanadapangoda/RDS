@@ -13,12 +13,19 @@ export default function LegalPage({ type = 'privacy' }) {
         path={path}
       />
 
-      <section className="bg-[#17191D] py-16 text-white">
-        <div className="container-architectural max-w-4xl">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
-            Legal &amp; Governance
-          </p>
-          <h1 className="mt-3 font-heading text-3xl font-bold text-white sm:text-5xl">{title}</h1>
+      <section className="page-subhero bg-[#17191D] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#253B55]/35 blur-3xl"
+        />
+        <div className="container-architectural relative z-10 max-w-4xl space-y-5">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-[#D4AF37] uppercase backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+            <span>Legal &amp; Governance</span>
+          </div>
+          <h1 className="font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            {title}
+          </h1>
         </div>
       </section>
 

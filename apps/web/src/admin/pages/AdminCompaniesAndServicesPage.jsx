@@ -124,7 +124,7 @@ export function AdminServicesPage() {
 
   return (
     <Card
-      title={<Typography.Title level={4} style={{ margin: 0 }}>Services &amp; Core Engineering Pillars</Typography.Title>}
+      title={<Typography.Title level={4} style={{ margin: 0 }}>Services Management</Typography.Title>}
       extra={
         <Button
           type="primary"
@@ -187,7 +187,7 @@ export function AdminServicesPage() {
           <Form.Item name="slug" label="Slug" rules={[{ required: true }]}>
             <Input />
           </Form.Item>
-          <Form.Item name="pillarNumber" label="Core Pillar Number (1–6 for RDS Pillars)">
+          <Form.Item name="pillarNumber" label="Service Order Number (1–7)">
             <InputNumber min={1} max={20} style={{ width: '100%' }} />
           </Form.Item>
           <Form.Item name="summary" label="Summary" rules={[{ required: true }]}>

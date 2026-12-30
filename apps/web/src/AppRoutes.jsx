@@ -25,9 +25,9 @@ function AdminLoadingFallback() {
   );
 }
 
-function LegacyExpertiseRedirect() {
+function LegacyServiceRedirect() {
   const { slug } = useParams();
-  return <Navigate to={slug ? `/core-pillars/${slug}` : '/core-pillars'} replace />;
+  return <Navigate to={slug ? `/services/${slug}` : '/services'} replace />;
 }
 
 export default function AppRoutes() {
@@ -53,11 +53,13 @@ export default function AppRoutes() {
         <Route path="/about/leadership" element={<AboutPage />} />
         <Route path="/about/vision-and-mission" element={<AboutPage />} />
 
-        {/* Core Pillars (6 Engineering Pillars) */}
-        <Route path="/core-pillars" element={<ExpertisePage />} />
-        <Route path="/core-pillars/:slug" element={<ExpertisePage />} />
-        <Route path="/expertise" element={<Navigate to="/core-pillars" replace />} />
-        <Route path="/expertise/:slug" element={<LegacyExpertiseRedirect />} />
+        {/* Services */}
+        <Route path="/services" element={<ExpertisePage />} />
+        <Route path="/services/:slug" element={<ExpertisePage />} />
+        <Route path="/core-pillars" element={<Navigate to="/services" replace />} />
+        <Route path="/core-pillars/:slug" element={<LegacyServiceRedirect />} />
+        <Route path="/expertise" element={<Navigate to="/services" replace />} />
+        <Route path="/expertise/:slug" element={<LegacyServiceRedirect />} />
 
         {/* Projects Portfolio & Case Studies */}
         <Route path="/projects" element={<ProjectsPage />} />

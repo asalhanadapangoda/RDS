@@ -3,13 +3,13 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
 import BrandLogo from '../ui/BrandLogo.jsx';
 
-const CORE_PILLAR_LINKS = [
-  { to: '/core-pillars/pre-engineered-steel-buildings', label: 'Pre-Engineered Steel Buildings' },
-  { to: '/core-pillars/structural-steel-fabrication', label: 'Structural Steel Fabrication' },
-  { to: '/core-pillars/roofing-and-wall-cladding', label: 'Roofing & Wall Cladding' },
-  { to: '/core-pillars/mezzanine-floors-and-staircases', label: 'Mezzanine Floors & Staircases' },
-  { to: '/core-pillars/civil-and-turnkey-construction', label: 'Civil & Turnkey Construction' },
-  { to: '/core-pillars/crane-erection-and-logistics', label: 'Crane, Erection & Logistics' },
+const SERVICE_LINKS = [
+  { to: '/services/pre-engineered-steel-buildings', label: 'Pre-Engineered Steel Buildings' },
+  { to: '/services/structural-steel-fabrication', label: 'Structural Steel Fabrication' },
+  { to: '/services/roofing-and-wall-cladding', label: 'Roofing & Wall Cladding' },
+  { to: '/services/mezzanine-floors-and-staircases', label: 'Mezzanine Floors & Staircases' },
+  { to: '/services/civil-and-turnkey-construction', label: 'Civil & Turnkey Construction' },
+  { to: '/services/crane-erection-and-logistics', label: 'Crane, Erection & Logistics' },
   { to: '/businesses/avelora', label: 'Avelora Interior Solutions' },
 ];
 
@@ -50,7 +50,7 @@ export default function SiteHeader({ isAvelora = false }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const isCorePillarsActive = location.pathname.startsWith('/core-pillars');
+  const isServicesActive = location.pathname.startsWith('/services');
   const isGroupActive =
     location.pathname === '/our-group' || location.pathname.startsWith('/businesses/');
 
@@ -88,31 +88,31 @@ export default function SiteHeader({ isAvelora = false }) {
             About
           </NavLink>
 
-          {/* Core Pillars Dropdown */}
+          {/* Services Dropdown */}
           <div
             className="relative"
-            onMouseEnter={() => setOpenMenu('core-pillars')}
+            onMouseEnter={() => setOpenMenu('services')}
             onMouseLeave={() => setOpenMenu(null)}
           >
             <Link
-              to="/core-pillars"
+              to="/services"
               className={`relative inline-flex items-center gap-1 py-1.5 text-sm transition-colors ${
-                isCorePillarsActive
+                isServicesActive
                   ? 'font-semibold text-[#17191D] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2.5px] after:rounded-full after:bg-[#D4AF37]'
                   : 'font-medium text-[#3E4652] hover:text-[#17191D]'
               }`}
             >
-              <span>Core Pillars</span>
+              <span>Services</span>
               <ChevronDown className="h-3.5 w-3.5 opacity-75" />
             </Link>
-            {openMenu === 'core-pillars' ? (
+            {openMenu === 'services' ? (
               <div className="absolute top-full left-0 pt-3">
                 <div className="w-80 rounded-xl border border-[#E6E5E0] bg-white p-2.5 shadow-[0_20px_50px_-14px_rgba(23,25,29,0.22)]">
                   <p className="px-3 pb-2 text-[10px] font-semibold tracking-[0.18em] text-[#8C6D14] uppercase">
-                    Seven Core Pillars
+                    Our Services
                   </p>
                   <ul className="space-y-0.5">
-                    {CORE_PILLAR_LINKS.map((item, idx) => (
+                    {SERVICE_LINKS.map((item, idx) => (
                       <li key={item.to}>
                         <Link
                           to={item.to}
@@ -218,7 +218,7 @@ export default function SiteHeader({ isAvelora = false }) {
             {[
               { to: '/', label: 'Home' },
               { to: '/about', label: 'About RDS Group' },
-              { to: '/core-pillars', label: 'Core Pillars' },
+              { to: '/services', label: 'Services' },
               { to: '/projects', label: 'Project Portfolio' },
               { to: '/our-process', label: '8-Stage Delivery Process' },
               { to: '/our-group', label: 'Group Companies' },

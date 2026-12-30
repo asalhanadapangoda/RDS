@@ -1,11 +1,13 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Award, Building2, CheckCircle2, Compass, Quote, Target } from 'lucide-react';
 import { buildBreadcrumbJsonLd } from '@rds/shared';
+import AnimatedCounter from '../components/motion/AnimatedCounter.jsx';
 import ScrollReveal from '../components/motion/ScrollReveal.jsx';
 import SeoHead from '../components/seo/SeoHead.jsx';
 import { SITE_URL } from '../components/seo/headContext.js';
 import Button from '../components/ui/Button.jsx';
-import { useCompanies, useTeam } from '../lib/queries.js';
+import { FALLBACK_SITE_SETTINGS } from '../lib/fallbackData.js';
+import { useCompanies, useSiteSettings, useTeam } from '../lib/queries.js';
 
 const ABOUT_TABS = [
   { to: '/about', label: 'Overview' },
@@ -16,8 +18,14 @@ const ABOUT_TABS = [
 
 export default function AboutPage() {
   const location = useLocation();
+  const { data: settings } = useSiteSettings();
   const { data: companies = [] } = useCompanies();
   const { data: team = [] } = useTeam();
+
+  const rawStats = settings?.verifiedStats?.length
+    ? settings.verifiedStats
+    : FALLBACK_SITE_SETTINGS.verifiedStats;
+  const visibleStats = rawStats.filter((s) => s.visible !== false);
 
   const mainCompany =
     companies.find((c) => c.slug === 'rds-building-constructors') || companies[0] || {};
@@ -57,7 +65,7 @@ export default function AboutPage() {
       />
 
       {/* Modern Ambient Dark Hero */}
-      <section className="relative overflow-hidden bg-[#17191D] py-20 text-white lg:py-24">
+      <section className="page-subhero bg-[#17191D] text-white">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#253B55]/35 blur-3xl"
@@ -106,6 +114,31 @@ export default function AboutPage() {
       {/* Main Content */}
       <section className="section-spacing bg-[#F4F3EF]">
         <div className="container-architectural space-y-10">
+          {/* Company Key Numbers Strip */}
+          {visibleStats.length > 0 ? (
+            <ScrollReveal>
+              <div className="grid grid-cols-2 gap-6 rounded-3xl border border-[#2E343E] bg-gradient-to-br from-[#17191D] via-[#1C212A] to-[#253B55] p-8 text-white shadow-[0_24px_60px_-24px_rgba(23,25,29,0.4)] sm:p-10 lg:grid-cols-4">
+                {visibleStats.slice(0, 4).map((stat) => (
+                  <div
+                    key={stat.key}
+                    className="space-y-2 border-l-2 border-[#D4AF37]/60 pl-4 sm:pl-5"
+                  >
+                    <div className="font-heading text-3xl leading-none font-bold tracking-tight text-white sm:text-4xl">
+                      <AnimatedCounter
+                        value={stat.value}
+                        prefix={stat.prefix || ''}
+                        suffix={stat.suffix || ''}
+                      />
+                    </div>
+                    <p className="text-[11px] font-semibold tracking-[0.18em] text-[#CBD3DD] uppercase">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
+          ) : null}
+
           {/* Story & Verified Corporate Profile */}
           {!isLeadership && !isVision ? (
             <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12">

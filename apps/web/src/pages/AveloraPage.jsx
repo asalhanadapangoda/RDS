@@ -86,7 +86,7 @@ export default function AveloraPage() {
       />
 
       {/* Avelora Warm Luxury Studio Hero */}
-      <section className="border-b border-[#463A32] bg-[#261E19] py-20 text-[#FCFBF8] lg:py-24">
+      <section className="page-subhero border-b border-[#463A32] bg-[#261E19] text-[#FCFBF8]">
         <div className="container-architectural space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-[#B8924A] uppercase">

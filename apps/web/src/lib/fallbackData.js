@@ -135,7 +135,7 @@ export const FALLBACK_COMPANIES = [
     slug: 'rds-building-constructors',
     tagline: 'Engineering Strength. Building Excellence.',
     themeKey: 'rds-corporate',
-    heroMedia: img('b-35-ranna', 0),
+    heroMedia: img('wattala-hunupitiya', 0),
     shortDescription:
       'Customised structural steel, pre-engineered steel buildings, civil construction, roofing, and turnkey execution in Sri Lanka.',
     overview:
@@ -168,7 +168,12 @@ export const FALLBACK_COMPANIES = [
     slug: 'rds-roofing',
     tagline: 'Precision Roofing, Wall Cladding & Building Envelope Systems',
     themeKey: 'rds-corporate',
-    heroMedia: img('amagi-hotel-tangalle', 0),
+    heroMedia: {
+      _id: 'rds-roofing-hero',
+      secureUrl: '/media/heroes/pillar-roofing.jpg',
+      resourceType: 'image',
+      altText: 'RDS Roofing — colour-coated zinc-aluminium standing-seam roofing and architectural wall cladding',
+    },
     shortDescription:
       'Colour-coated zinc aluminium sheets, insulated roofing & wall panels, purlins, gutters, downpipes, ridge capping, and flashings.',
     overview:
@@ -186,7 +191,12 @@ export const FALLBACK_COMPANIES = [
     slug: 'rds-heavy-solutions',
     tagline: 'Heavy Machinery, Lifting, Transport & Structural Erection Logistics',
     themeKey: 'rds-corporate',
-    heroMedia: img('colombo-hotel-project', 0),
+    heroMedia: {
+      _id: 'rds-heavy-solutions-hero',
+      secureUrl: '/media/heroes/rds-heavy-solutions.jpg',
+      resourceType: 'image',
+      altText: 'RDS Heavy Solutions — mobile hydraulic crane hoisting a structural steel girder on site',
+    },
     shortDescription:
       'Heavy lifting equipment, specialized transport vehicles, chain blocks, and on-site structural steel erection teams.',
     overview:
@@ -205,7 +215,12 @@ export const FALLBACK_COMPANIES = [
     slug: 'avelora',
     tagline: 'Premium, Affordable, & Hassle-Free Interior Design',
     themeKey: 'avelora-luxury',
-    heroMedia: null,
+    heroMedia: {
+      _id: 'avelora-interior-hero',
+      secureUrl: '/media/heroes/avelora-interior.jpg',
+      resourceType: 'image',
+      altText: 'Avelora Interior Solutions — modern luxury walnut and travertine living and dining space',
+    },
     shortDescription:
       'Residential and commercial interior architecture, space planning, 3D visualization, turnkey implementation, and bespoke custom furniture.',
     overview:
@@ -350,7 +365,12 @@ export const FALLBACK_PILLARS = [
     slug: 'structural-steel-fabrication',
     title: 'Structural Steel Fabrication',
     category: 'Core Engineering Pillar',
-    coverMedia: img('magna-wealth-nugegoda', 0),
+    coverMedia: {
+      _id: 'pillar-fabrication-cover',
+      secureUrl: '/media/heroes/pillar-fabrication.jpg',
+      resourceType: 'image',
+      altText: 'RDS Structural Steel Fabrication — in-house MIG welding of heavy steel I-beam girders and gusset plates',
+    },
     summary:
       'Precision in-house fabrication of columns, rafters, trusses, beams, industrial platforms, and multi-storey steel structures.',
     applications: 'Multi-storey commercial frames, hotel superstructures, industrial plants, and bespoke assemblies.',
@@ -368,7 +388,12 @@ export const FALLBACK_PILLARS = [
     slug: 'roofing-and-wall-cladding',
     title: 'Roofing and Wall Cladding',
     category: 'Core Engineering Pillar',
-    coverMedia: img('amagi-hotel-tangalle', 0),
+    coverMedia: {
+      _id: 'pillar-roofing-cover',
+      secureUrl: '/media/heroes/pillar-roofing.jpg',
+      resourceType: 'image',
+      altText: 'RDS Roofing & Wall Cladding — colour-coated zinc-aluminium roofing and architectural cladding panels',
+    },
     summary:
       'Weatherproof zinc-aluminium roofing sheets, insulated panels, purlins, gutters, downpipes, ridge capping, and architectural flashings.',
     materials: 'Colour-coated zinc aluminium sheets, insulated roofing and wall panels.',
@@ -386,7 +411,12 @@ export const FALLBACK_PILLARS = [
     slug: 'mezzanine-floors-and-staircases',
     title: 'Mezzanine Floors and Staircases',
     category: 'Core Engineering Pillar',
-    coverMedia: img('colombo-hotel-project', 1),
+    coverMedia: {
+      _id: 'pillar-mezzanine-cover',
+      secureUrl: '/media/heroes/pillar-mezzanine.jpg',
+      resourceType: 'image',
+      altText: 'RDS Mezzanine Floors and Staircases — structural steel mezzanine deck, checkered steel treads, and industrial safety balustrade',
+    },
     summary:
       'Space-maximizing structural steel mezzanine decks, industrial access platforms, and engineered steel staircases.',
     scope: 'Custom structural steel mezzanine floors, industrial platforms, handrails, and staircases.',
@@ -402,7 +432,7 @@ export const FALLBACK_PILLARS = [
     slug: 'civil-and-turnkey-construction',
     title: 'Civil and Turnkey Construction',
     category: 'Core Engineering Pillar',
-    coverMedia: img('pattipola', 0),
+    coverMedia: img('b-35-ranna', 1),
     summary:
       'Integrated earthworks, reinforced concrete foundations, industrial floor slabs, masonry, and turnkey building execution.',
     scope: 'Earthworks, reinforced concrete foundations, floor slabs, masonry, and associated building works.',
@@ -419,7 +449,12 @@ export const FALLBACK_PILLARS = [
     slug: 'crane-erection-and-logistics',
     title: 'Crane, Erection and Logistics',
     category: 'Core Engineering Pillar',
-    coverMedia: img('colombo-hotel-project', 0),
+    coverMedia: {
+      _id: 'pillar-crane-cover',
+      secureUrl: '/media/heroes/rds-heavy-solutions.jpg',
+      resourceType: 'image',
+      altText: 'RDS Crane, Erection & Logistics — heavy hydraulic crane hoisting structural steel girder',
+    },
     summary:
       'Dedicated heavy lifting equipment, steel transport logistics, chain blocks, and safe on-site structural erection.',
     scope: 'Heavy lifting equipment, transport vehicles, chain blocks, and on-site steel erection services.',
@@ -435,7 +470,12 @@ export const FALLBACK_PILLARS = [
     customRoute: '/businesses/avelora',
     title: 'Avelora Interior Solutions',
     category: 'Interior Architecture & Furniture Pillar',
-    coverMedia: null,
+    coverMedia: {
+      _id: 'avelora-interior-pillar',
+      secureUrl: '/media/heroes/avelora-interior.jpg',
+      resourceType: 'image',
+      altText: 'Avelora Interior Solutions — modern luxury interior architecture and bespoke walnut furniture',
+    },
     summary:
       'Residential and commercial interior architecture, space planning, 3D visualization, turnkey implementation, and bespoke custom furniture.',
     scope:
@@ -905,7 +945,15 @@ export const FALLBACK_FACILITIES = [
     type: 'workshop',
     address: 'No. 245, Moragahahena Gonapola Road, Thalagala, Sri Lanka',
     areaSqFt: 14000,
-    gallery: [img('magna-wealth-nugegoda', 0), img('b-34-ranna', 1)].filter(Boolean),
+    gallery: [
+      {
+        _id: 'workshop-enhanced-hero',
+        secureUrl: '/media/heroes/workshop-enhanced.jpg',
+        resourceType: 'image',
+        altText: 'RDS 14,000 sq.ft Thalagala Steel Fabrication Workshop — enhanced structural steel frame',
+      },
+      img('b-34-ranna', 1),
+    ].filter(Boolean),
     summary:
       'Dedicated 14,000 sq.ft in-house structural steel fabrication facility executing cutting, drilling, welding, grinding, surface preparation, and painting.',
     processes: [
